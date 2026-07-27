@@ -8,6 +8,8 @@
 
 本仓库是独立 Baseline。Server 运行仿真，Client 提供固定运行环境，Baseline 源码通过
 挂载进入 Client。默认流程为到达货架、视觉检测可乐、抓取、抬起、退出货架，随后结束。
+固定 Baseline 使用原始货架布局，目标可乐为 `product_032`，位于货架 D、L2、C2，
+世界坐标约为 `[0.92, 3.243, 0.9235]`。
 
 ## 部署
 
@@ -45,8 +47,8 @@ docker run --rm -it \
   -e SUPERMARKET_ENABLE_LIDAR=1 \
   -e SUPERMARKET_USE_GS=1 \
   -e TORCH_EXTENSIONS_DIR=/root/.cache/torch_extensions \
-  -e SUPERMARKET_RANDOMIZE=1 \
-  -e SUPERMARKET_RANDOMIZE_OBSTACLES=1 \
+  -e SUPERMARKET_RANDOMIZE=0 \
+  -e SUPERMARKET_RANDOMIZE_OBSTACLES=0 \
   -e SUPERMARKET_TASKS=all \
   -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
   -v supermarket_sorting_cache:/root/.cache \
