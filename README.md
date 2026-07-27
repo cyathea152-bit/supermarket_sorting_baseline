@@ -7,9 +7,8 @@
 - ROS2：Humble
 
 本仓库是独立 Baseline。Server 运行仿真，Client 提供固定运行环境，Baseline 源码通过
-挂载进入 Client。默认流程为到达货架、视觉检测可乐、抓取、抬起、退出货架，随后结束。
-固定 Baseline 使用原始货架布局，目标可乐为 `product_032`，位于货架 D、L2、C2，
-世界坐标约为 `[0.92, 3.243, 0.9235]`。
+挂载进入 Client。固定 Baseline 用于验证一次抓取流程。正式任务中，选手需要在规定时间内
+尽可能多地完成商品抓取和放置。
 
 ## 部署
 
@@ -28,9 +27,7 @@ docker volume create supermarket_sorting_cache
 
 ## 固定 Baseline
 
-## 正式运行
-
-正式 Server 使用随机商品和随机障碍物：
+启动固定 Server：
 
 ```bash
 docker run --rm -it \
@@ -47,32 +44,40 @@ docker run --rm -it \
   -e SUPERMARKET_ENABLE_LIDAR=1 \
   -e SUPERMARKET_USE_GS=1 \
   -e TORCH_EXTENSIONS_DIR=/root/.cache/torch_extensions \
+  -e SUPERMARKET_FIXED_BASELINE=1 \
   -e SUPERMARKET_RANDOMIZE=0 \
   -e SUPERMARKET_RANDOMIZE_OBSTACLES=0 \
-  -e SUPERMARKET_TASKS=all \
+  -e SUPERMARKET_TASKS=product_032 \
   -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
   -v supermarket_sorting_cache:/root/.cache \
   crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:server \
   bash -lc "cd /workspace/supermarket_sorting_task && source /opt/ros/humble/setup.bash && python3 examples/supermarket_sorting/supermarket_sorting_server.py"
 ```
 
-正式 Client 挂载选手 Baseline，启动后保持运行：
+启动固定 Client，并挂载本仓库：
 
 ```bash
-docker run -dit \
+docker run --rm -dit \
   --gpus all \
   --network host \
   --ipc host \
   --name supermarket_sorting_client \
   -e ROS_DOMAIN_ID=99 \
   -e RMW_IMPLEMENTATION=rmw_cyclonedds_cpp \
-  -v /path/to/your_baseline:/workspace/baseline:rw \
+  -v "$(pwd)":/workspace/baseline:ro \
   crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:client
 ```
 
-选手程序通过 `docker exec` 在 Client 容器内启动。
+在 Client 中启动 Baseline：
 
-### Server
+```bash
+docker exec -it supermarket_sorting_client \
+  bash -lc 'cd /workspace/baseline && ./scripts/run_baseline.sh'
+```
+
+## 正式运行
+
+正式 Server 使用随机商品和随机障碍物：
 
 ```bash
 docker run --rm -it \
@@ -99,9 +104,7 @@ docker run --rm -it \
   bash -lc "cd /workspace/supermarket_sorting_task && source /opt/ros/humble/setup.bash && python3 examples/supermarket_sorting/supermarket_sorting_server.py"
 ```
 
-### Client
-
-在本仓库根目录执行：
+正式 Client 挂载选手 Baseline，启动后保持运行：
 
 ```bash
 docker run -dit \
@@ -111,16 +114,11 @@ docker run -dit \
   --name supermarket_sorting_client \
   -e ROS_DOMAIN_ID=99 \
   -e RMW_IMPLEMENTATION=rmw_cyclonedds_cpp \
-  -v "$(pwd)":/workspace/baseline:rw \
+  -v /path/to/your_baseline:/workspace/baseline:rw \
   crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:client
 ```
 
-### Baseline
-
-```bash
-docker exec -it supermarket_sorting_client \
-  bash -lc 'cd /workspace/baseline && ./scripts/run_baseline.sh'
-```
+选手程序通过 `docker exec` 在 Client 容器内启动。
 
 替换权重：
 
@@ -130,7 +128,7 @@ weights/kele.pt
 
 也可以设置 `SUPERMARKET_BASELINE_WEIGHTS=/workspace/baseline/weights/custom.pt`。
 
-## 随机任务 Server
+## 任务指令
 
 Server 每次启动会随机放置 45 个商品和通道内 5 个障碍物。障碍物保持箱体竖直，只随机
 改变平面偏航角，并通过路径检查保证货架入口至配送台入口存在通路。
