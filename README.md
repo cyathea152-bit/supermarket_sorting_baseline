@@ -26,6 +26,50 @@ docker volume create supermarket_sorting_cache
 
 ## 固定 Baseline
 
+## 正式运行
+
+正式 Server 使用随机商品和随机障碍物：
+
+```bash
+docker run --rm -it \
+  --gpus all \
+  --network host \
+  --ipc host \
+  --name supermarket_sorting_server \
+  -e DISPLAY=${DISPLAY} \
+  -e ROS_DOMAIN_ID=99 \
+  -e RMW_IMPLEMENTATION=rmw_cyclonedds_cpp \
+  -e MUJOCO_GL=glfw \
+  -e SUPERMARKET_HEADLESS=0 \
+  -e SUPERMARKET_ENABLE_RENDER=1 \
+  -e SUPERMARKET_ENABLE_LIDAR=1 \
+  -e SUPERMARKET_USE_GS=1 \
+  -e TORCH_EXTENSIONS_DIR=/root/.cache/torch_extensions \
+  -e SUPERMARKET_RANDOMIZE=1 \
+  -e SUPERMARKET_RANDOMIZE_OBSTACLES=1 \
+  -e SUPERMARKET_TASKS=all \
+  -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
+  -v supermarket_sorting_cache:/root/.cache \
+  crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:server \
+  bash -lc "cd /workspace/supermarket_sorting_task && source /opt/ros/humble/setup.bash && python3 examples/supermarket_sorting/supermarket_sorting_server.py"
+```
+
+正式 Client 挂载选手 Baseline，启动后保持运行：
+
+```bash
+docker run -dit \
+  --gpus all \
+  --network host \
+  --ipc host \
+  --name supermarket_sorting_client \
+  -e ROS_DOMAIN_ID=99 \
+  -e RMW_IMPLEMENTATION=rmw_cyclonedds_cpp \
+  -v /path/to/your_baseline:/workspace/baseline:rw \
+  crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:client
+```
+
+选手程序通过 `docker exec` 在 Client 容器内启动。
+
 ### Server
 
 ```bash
