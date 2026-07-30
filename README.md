@@ -15,8 +15,8 @@
 宿主机需要 Docker、NVIDIA Driver（Linux >= 570.26）、NVIDIA Container Toolkit 和
 NVIDIA GPU。下载离线镜像包：
 
-- [Server 镜像 tar（替换为百度网盘链接）](SERVER_TAR_BAIDU_LINK)
-- [Client 镜像 tar（替换为百度网盘链接）](CLIENT_TAR_BAIDU_LINK)
+- [Server 镜像 tar]链接: https://pan.baidu.com/s/1w6qeDOqi0hcLstdCetfGvQ 提取码: dhti 
+- [Client 镜像 tar]链接: https://pan.baidu.com/s/1oSuz6v0cloXq1Mg74gF0tQ 提取码: d64j 
 
 下载完成后，在 tar 文件所在目录加载镜像：
 
