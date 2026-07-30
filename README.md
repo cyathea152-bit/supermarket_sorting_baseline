@@ -13,11 +13,23 @@
 ## 部署
 
 宿主机需要 Docker、NVIDIA Driver（Linux >= 570.26）、NVIDIA Container Toolkit 和
-NVIDIA GPU。拉取固定镜像：
+NVIDIA GPU。下载离线镜像包：
+
+- [Server 镜像 tar（替换为百度网盘链接）](SERVER_TAR_BAIDU_LINK)
+- [Client 镜像 tar（替换为百度网盘链接）](CLIENT_TAR_BAIDU_LINK)
+
+下载完成后，在 tar 文件所在目录加载镜像：
 
 ```bash
-docker pull crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:server
-docker pull crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:client
+docker load -i supermarket_sorting_server.tar
+docker load -i supermarket_sorting_client.tar
+
+docker tag \
+  crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:server \
+  supermarket_sorting:server
+docker tag \
+  crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:client \
+  supermarket_sorting:client
 ```
 
 ```bash
@@ -50,7 +62,7 @@ docker run --rm -it \
   -e SUPERMARKET_TASKS=product_032 \
   -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
   -v supermarket_sorting_cache:/root/.cache \
-  crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:server \
+  supermarket_sorting:server \
   bash -lc "cd /workspace/supermarket_sorting_task && source /opt/ros/humble/setup.bash && python3 examples/supermarket_sorting/supermarket_sorting_server.py"
 ```
 
@@ -65,7 +77,7 @@ docker run --rm -dit \
   -e ROS_DOMAIN_ID=99 \
   -e RMW_IMPLEMENTATION=rmw_cyclonedds_cpp \
   -v "$(pwd)":/workspace/baseline:ro \
-  crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:client
+  supermarket_sorting:client
 ```
 
 在 Client 中启动 Baseline：
@@ -100,7 +112,7 @@ docker run --rm -it \
   -e SUPERMARKET_TASKS=all \
   -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
   -v supermarket_sorting_cache:/root/.cache \
-  crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:server \
+  supermarket_sorting:server \
   bash -lc "cd /workspace/supermarket_sorting_task && source /opt/ros/humble/setup.bash && python3 examples/supermarket_sorting/supermarket_sorting_server.py"
 ```
 
@@ -115,7 +127,7 @@ docker run -dit \
   -e ROS_DOMAIN_ID=99 \
   -e RMW_IMPLEMENTATION=rmw_cyclonedds_cpp \
   -v /path/to/your_baseline:/workspace/baseline:rw \
-  crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:client
+  supermarket_sorting:client
 ```
 
 选手程序通过 `docker exec` 在 Client 容器内启动。
