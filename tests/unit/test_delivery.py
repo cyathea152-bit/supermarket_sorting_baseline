@@ -11,6 +11,12 @@ from delivery import (
     DeliverySlotStatus,
     DeliveryVerification,
     DeliveryVerificationStatus,
+    DeliveryPlatformCalibrator,
+    DeliveryPlatformPose,
+    DeliveryPose,
+    PlatformAnchorProvenance,
+    PlatformDimensions,
+    PlatformObservation,
 )
 from navigation import generate_delivery_goal
 from semantic_map import ObjectInstance, ObjectStatus
@@ -93,6 +99,10 @@ def test_new_slot_occupancy_can_confirm_delivery():
         DeliveryEvidence(
             "kele-new", "slot_1", True, True, True, True, True,
             observed_instance_id="kele-new",
+            gripper_open_after=True,
+            arm_retreated=True,
+            observed_slot_id="slot_1",
+            platform_pose_matches=True,
         )
     )
     assert result.status is DeliveryVerificationStatus.CONFIRMED
@@ -125,3 +135,72 @@ def test_missing_platform_pose_is_explicit():
     result = generate_delivery_goal(platform(), instance_id="kele-1", delivery_slot_id="slot_1")
     assert not result.success
     assert result.reason == "DELIVERY_PLATFORM_POSE_UNKNOWN"
+
+
+def test_delivery_pose_has_provenance():
+    provenance = PlatformAnchorProvenance(
+        "PUBLIC_SENSOR_CALIBRATION", "m45 calibration capture", "run 1",
+        "RGB-D ROI plane and odom/FK",
+    )
+    anchor = DeliveryPlatformPose(
+        DeliveryPose(1.0, 2.0, 0.7, 0.0, 0.0, 0.2, "world"),
+        provenance.pose_source, 1.0, 0.9,
+        provenance.source_document, provenance.source_section,
+    )
+    assert anchor.source_document == "m45 calibration capture"
+
+
+def test_delivery_slots_generated_from_platform_pose():
+    slots = DeliveryPlatformCalibrator.generate_slots(
+        PlatformDimensions(0.8, 0.5, 0.08, 0.05),
+        allowed_family=("cylindrical_bottle",),
+    )
+    assert len(slots) == 5
+    assert len({(slot.pose.x, slot.pose.y) for slot in slots}) == 5
+
+
+def test_delivery_slots_inside_platform_bounds():
+    dimensions = PlatformDimensions(0.8, 0.5, 0.08, 0.05)
+    slots = DeliveryPlatformCalibrator.generate_slots(
+        dimensions, allowed_family=("cylindrical_bottle",),
+    )
+    DeliveryPlatformCalibrator.validate_slots(slots, dimensions)
+    assert all(abs(slot.pose.x) <= dimensions.width / 2 - dimensions.safe_margin for slot in slots)
+    assert all(abs(slot.pose.y) <= dimensions.depth / 2 - dimensions.safe_margin for slot in slots)
+
+
+def test_platform_pose_mismatch_blocks_place():
+    anchor = DeliveryPlatformPose(
+        DeliveryPose(1.0, 2.0, 0.7, 0.0, 0.0, 0.0, "world"),
+        "PUBLIC_SENSOR_CALIBRATION", 1.0, 0.9,
+    )
+    observation = PlatformObservation(
+        DeliveryPose(1.3, 2.0, 0.7, 0.0, 0.0, 0.0, "world"), 2.0, 0.9,
+    )
+    match = DeliveryPlatformCalibrator.validate_observation(anchor, observation)
+    assert not match.matches
+    result = DeliveryVerification().evaluate(
+        DeliveryEvidence("kele-1", "slot_1", True, True, True, True, True,
+                         gripper_open_after=True, arm_retreated=True,
+                         observed_slot_id="slot_1", platform_pose_matches=False)
+    )
+    assert result.reason == "DELIVERY_PLATFORM_MISMATCH"
+
+
+def test_wrong_slot_occupancy_not_confirmed():
+    result = DeliveryVerification().evaluate(
+        DeliveryEvidence("kele-1", "slot_1", True, True, True, True, True,
+                         gripper_open_after=True, arm_retreated=True,
+                         observed_slot_id="slot_2", platform_pose_matches=True)
+    )
+    assert result.status is DeliveryVerificationStatus.FAILED
+    assert result.reason == "WRONG_SLOT_OCCUPANCY"
+
+
+def test_confirmed_delivery_requires_robot_empty():
+    result = DeliveryVerification().evaluate(
+        DeliveryEvidence("kele-1", "slot_1", True, True, True, True, False,
+                         gripper_open_after=True, arm_retreated=True,
+                         observed_slot_id="slot_1", platform_pose_matches=True)
+    )
+    assert result.status is not DeliveryVerificationStatus.CONFIRMED

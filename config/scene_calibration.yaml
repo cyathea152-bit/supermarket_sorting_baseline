@@ -1,0 +1,9 @@
+delivery_platform:
+  world_pose: null
+  orientation: null
+  width: null
+  depth: null
+  confidence: 0.0
+  pose_source: PUBLIC_SENSOR_CALIBRATION_REQUIRED
+  calibrated_at: null
+  calibration_method: null

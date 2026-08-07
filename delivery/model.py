@@ -40,16 +40,23 @@ class DeliveryPlatformPose:
     source: str
     timestamp: float
     confidence: float
+    source_document: str | None = None
+    source_section: str | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.pose, DeliveryPose):
             raise TypeError("pose must be DeliveryPose")
         if not isinstance(self.source, str) or not self.source.strip():
             raise ValueError("delivery platform pose source must be explicit")
+        if self.source.upper() in {"UNKNOWN", "GUESSED", "INFERRED_FROM_TASK_ID"}:
+            raise ValueError("delivery platform pose source is not auditable")
         if not math.isfinite(self.timestamp) or self.timestamp < 0.0:
             raise ValueError("timestamp must be finite and non-negative")
         if not math.isfinite(self.confidence) or not 0.0 <= self.confidence <= 1.0:
             raise ValueError("confidence must be in [0, 1]")
+        for value in (self.source_document, self.source_section):
+            if value is not None and (not isinstance(value, str) or not value.strip()):
+                raise ValueError("delivery provenance fields must be non-empty when supplied")
 
 
 @dataclass

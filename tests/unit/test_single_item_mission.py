@@ -59,6 +59,10 @@ def confirmed_delivery(instance_id="kele-1", slot_id="slot_1"):
         DeliveryEvidence(
             instance_id, slot_id, True, True, True, True, True,
             observed_instance_id=instance_id,
+            gripper_open_after=True,
+            arm_retreated=True,
+            observed_slot_id=slot_id,
+            platform_pose_matches=True,
         )
     )
 

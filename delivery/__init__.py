@@ -15,10 +15,16 @@ from delivery.verification import (
     DeliveryVerificationResult,
     DeliveryVerificationStatus,
 )
+from delivery.calibration import (
+    DeliveryPlatformCalibrator, PlatformAnchorProvenance, PlatformDimensions,
+    PlatformMatchResult, PlatformObservation,
+)
 
 __all__ = [
     "DeliveryController", "DeliveryPhase", "DeliveryPlatformModel",
     "DeliveryPlatformPose", "DeliveryPose", "DeliverySlot", "DeliverySlotStatus",
     "DeliveryReservation", "DeliveryReservationManager", "DeliveryEvidence",
     "DeliveryVerification", "DeliveryVerificationResult", "DeliveryVerificationStatus",
+    "DeliveryPlatformCalibrator", "PlatformAnchorProvenance", "PlatformDimensions",
+    "PlatformMatchResult", "PlatformObservation",
 ]
