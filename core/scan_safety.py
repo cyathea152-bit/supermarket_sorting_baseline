@@ -78,6 +78,28 @@ class ScanSafetyDecision:
     def emergency(self) -> bool:
         return self.front_emergency or self.rear_emergency
 
+    def sector_distances(self) -> dict[str, float | None]:
+        """Low-cost structured distances for safety traces.
+
+        Cluster distance is preferred when present; otherwise the robust
+        sector distance is reported. Invalid/missing scan data remains None.
+        """
+        return {
+            f"{sector.name}_distance": (
+                sector.cluster_distance
+                if sector.cluster_distance is not None
+                else sector.robust_distance
+            )
+            for sector in (
+                self.front_center,
+                self.front_left,
+                self.front_right,
+                self.left_side,
+                self.right_side,
+                self.rear,
+            )
+        }
+
 
 def _angle_in_sector(angle: float, low: float, high: float) -> bool:
     return low <= angle <= high

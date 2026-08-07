@@ -72,3 +72,15 @@ def test_scan_slowdown_scales_forward_command():
     safety.set_velocity_override(VelocityOverride(linear_scale=decision.linear_scale))
     output = safety.tick(1.01)
     assert 0.0 < output.command.linear_x < 0.4
+
+
+def test_scan_sector_distances_logged():
+    decision = evaluate_scan(scan(range(175, 185), distance=0.9))
+    fields = decision.sector_distances()
+    assert set(fields) == {
+        "front_center_distance", "front_left_distance", "front_right_distance",
+        "left_side_distance", "right_side_distance", "rear_distance",
+    }
+    assert fields["front_center_distance"] == 0.9
+    invalid = evaluate_scan(SimpleNamespace(ranges=[]))
+    assert all(value is None for value in invalid.sector_distances().values())

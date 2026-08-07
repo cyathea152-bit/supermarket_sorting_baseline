@@ -342,6 +342,18 @@ class BaseCommandSupervisor(Node):
         message.linear.x = output.command.linear_x
         message.angular.z = output.command.angular_z
         self._publisher.publish(message)
+        scan_distances = (
+            self._scan_decision.sector_distances()
+            if self._scan_decision is not None
+            else {
+                "front_center_distance": None,
+                "front_left_distance": None,
+                "front_right_distance": None,
+                "left_side_distance": None,
+                "right_side_distance": None,
+                "rear_distance": None,
+            }
+        )
         self._trace_logger.emit(
             {
                 "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -363,6 +375,7 @@ class BaseCommandSupervisor(Node):
                     "odom_valid": self._health_snapshot.odom_valid,
                     "tf_valid": self._health_snapshot.tf_valid,
                 },
+                **scan_distances,
             }
         )
 
