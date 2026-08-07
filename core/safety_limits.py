@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from core.safety_reasons import SafetyReason, SafetyReasonRegistry
 from core.state_machine import MachineState, StateMachine
 
 
@@ -77,6 +78,7 @@ class BaseCommandSafety:
         self._clamp_reason: tuple[str, ...] = ()
         self._stop_reason = "no_command"
         self._external_stop_reason: str | None = None
+        self.reason_registry = SafetyReasonRegistry()
         self._sequence = 0
 
     @property
@@ -106,9 +108,6 @@ class BaseCommandSafety:
         ):
             self._stop_reason = "latched_stop"
             return False
-        if self._external_stop_reason is not None and not command.is_zero:
-            self._stop_reason = self._external_stop_reason
-            return False
 
         reasons: list[str] = []
         clamped_linear = max(
@@ -127,7 +126,9 @@ class BaseCommandSafety:
         self._desired_stamp = float(stamp)
         self._clamp_reason = tuple(reasons)
         self._stop_reason = ""
-        self._enter_running(now)
+        self.reason_registry.clear(SafetyReason.COMMAND_TIMEOUT, now or stamp)
+        if self.reason_registry.active_reason is None:
+            self._enter_running(now)
         return True
 
     def tick(self, now: float) -> SafetyOutput:
@@ -142,8 +143,12 @@ class BaseCommandSafety:
 
         if self.state_machine.state is MachineState.LATCHED_STOP:
             return self._immediate_zero(None, "latched_stop")
-        if self._external_stop_reason is not None:
-            return self._immediate_zero(None, self._external_stop_reason)
+        active_reason = self.reason_registry.active_reason
+        if active_reason is not None:
+            display_reason = self._display_reason(active_reason.reason)
+            self._stop_reason = display_reason
+            self._enter_recoverable(display_reason, now)
+            return self._immediate_zero(None, display_reason)
         if self._desired is None or self._desired_stamp is None:
             self._enter_recoverable(self._stop_reason or "no_command", now)
             return self._immediate_zero(None, self._stop_reason or "no_command")
@@ -151,6 +156,12 @@ class BaseCommandSafety:
         age = max(0.0, now - self._desired_stamp)
         if age > self.config.command_ttl_sec:
             self._stop_reason = "command_timeout"
+            self.reason_registry.activate(
+                SafetyReason.COMMAND_TIMEOUT,
+                now,
+                source="desired_command",
+                clear_condition="fresh_desired_command",
+            )
             self._enter_recoverable(self._stop_reason, now)
             return self._immediate_zero(age, self._stop_reason)
 
@@ -173,23 +184,59 @@ class BaseCommandSafety:
         self._external_stop_reason = self._validated_reason(reason)
         self._current = VelocityCommand()
         self._stop_reason = self._external_stop_reason
+        self.reason_registry.activate(
+            self._external_stop_reason,
+            0.0 if now is None else now,
+            source="external",
+            clear_condition="clear_recoverable_stop",
+        )
         self._enter_recoverable(self._stop_reason, now)
 
     def clear_recoverable_stop(self, now: float | None = None) -> None:
+        timestamp = 0.0 if now is None else now
+        if self._external_stop_reason is not None:
+            self.reason_registry.clear(self._external_stop_reason, timestamp)
         self._external_stop_reason = None
         self._desired = None
         self._desired_stamp = None
         self._stop_reason = "no_command"
-        if self.state_machine.state is MachineState.RECOVERABLE_STOP:
+        if (
+            self.reason_registry.active_reason is None
+            and self.state_machine.state is MachineState.RECOVERABLE_STOP
+        ):
             self.state_machine.transition(
-                MachineState.READY, "recoverable stop cleared", now
+                MachineState.READY, "recoverable external stop cleared", now
             )
+
+    def set_sensor_stop(
+        self,
+        reason: str | SafetyReason,
+        now: float,
+        *,
+        source: str = "sensor",
+        clear_condition: str = "sensor_recovery",
+    ) -> None:
+        self.reason_registry.activate(
+            reason,
+            now,
+            source=source,
+            clear_condition=clear_condition,
+        )
+
+    def clear_sensor_stop(self, reason: str | SafetyReason, now: float) -> None:
+        self.reason_registry.clear(reason, now)
 
     def latch_danger_stop(self, reason: str, now: float | None = None) -> None:
         reason = self._validated_reason(reason)
         self._external_stop_reason = None
         self._current = VelocityCommand()
         self._stop_reason = reason
+        self.reason_registry.activate(
+            SafetyReason.DANGER_LATCHED,
+            0.0 if now is None else now,
+            source="danger_latch",
+            clear_condition="explicit_reset_latched_stop",
+        )
         if self.state_machine.state is not MachineState.LATCHED_STOP:
             self.state_machine.transition(MachineState.LATCHED_STOP, reason, now)
 
@@ -201,6 +248,7 @@ class BaseCommandSafety:
         )
         self._desired = None
         self._desired_stamp = None
+        self.reason_registry.clear(SafetyReason.DANGER_LATCHED, 0.0 if now is None else now)
         self._stop_reason = "no_command"
 
     def _enter_running(self, now: float | None) -> None:
@@ -222,6 +270,14 @@ class BaseCommandSafety:
             raise ValueError("stop reason must be non-empty")
         return reason
 
+    @staticmethod
+    def _display_reason(reason: str) -> str:
+        # Preserve the M1 public trace spelling while new sensor reasons use
+        # the explicit uppercase registry names.
+        if reason == SafetyReason.COMMAND_TIMEOUT.value:
+            return "command_timeout"
+        return reason
+
     def _immediate_zero(self, age: float | None, reason: str) -> SafetyOutput:
         self._current = VelocityCommand()
         return self._output(age, reason)
@@ -235,4 +291,3 @@ class BaseCommandSafety:
             clamp_reason=self._clamp_reason,
             command_sequence=self._sequence,
         )
-
