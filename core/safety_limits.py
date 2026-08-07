@@ -47,6 +47,21 @@ class VelocityCommand:
 
 
 @dataclass(frozen=True)
+class VelocityOverride:
+    """Directional and distance-based constraints applied before publication."""
+
+    linear_scale: float = 1.0
+    block_forward: bool = False
+    block_reverse: bool = False
+    block_turn_left: bool = False
+    block_turn_right: bool = False
+
+    def __post_init__(self):
+        if not math.isfinite(self.linear_scale) or not 0.0 <= self.linear_scale <= 1.0:
+            raise ValueError("linear_scale must be finite and in [0, 1]")
+
+
+@dataclass(frozen=True)
 class SafetyOutput:
     command: VelocityCommand
     command_age: float | None
@@ -79,6 +94,7 @@ class BaseCommandSafety:
         self._stop_reason = "no_command"
         self._external_stop_reason: str | None = None
         self.reason_registry = SafetyReasonRegistry()
+        self._velocity_override = VelocityOverride()
         self._sequence = 0
 
     @property
@@ -166,19 +182,45 @@ class BaseCommandSafety:
             return self._immediate_zero(age, self._stop_reason)
 
         self._enter_running(now)
+        target = self._desired
+        tick_clamp_reasons = list(self._clamp_reason)
+        override = self._velocity_override
+        if target is None:  # guarded above; keeps type checkers honest
+            return self._immediate_zero(age, "no_command")
+        if target.linear_x > 0.0 and override.block_forward:
+            return self._immediate_zero(age, "FRONT_OBSTACLE_EMERGENCY")
+        if target.linear_x < 0.0 and override.block_reverse:
+            return self._immediate_zero(age, "REAR_OBSTACLE")
+        adjusted_linear = target.linear_x
+        adjusted_angular = target.angular_z
+        if adjusted_linear > 0.0 and override.linear_scale < 1.0:
+            adjusted_linear *= override.linear_scale
+            tick_clamp_reasons.append("scan_distance_slowdown")
+        if adjusted_angular > 0.0 and override.block_turn_left:
+            adjusted_angular = 0.0
+            tick_clamp_reasons.append("left_turn_blocked")
+        if adjusted_angular < 0.0 and override.block_turn_right:
+            adjusted_angular = 0.0
+            tick_clamp_reasons.append("right_turn_blocked")
         self._current = VelocityCommand(
             _toward(
                 self._current.linear_x,
-                self._desired.linear_x,
+                adjusted_linear,
                 self.config.max_linear_acceleration * dt,
             ),
             _toward(
                 self._current.angular_z,
-                self._desired.angular_z,
+                adjusted_angular,
                 self.config.max_angular_acceleration * dt,
             ),
         )
+        self._clamp_reason = tuple(dict.fromkeys(tick_clamp_reasons))
         return self._output(age, "")
+
+    def set_velocity_override(self, override: VelocityOverride) -> None:
+        if not isinstance(override, VelocityOverride):
+            raise TypeError("override must be a VelocityOverride")
+        self._velocity_override = override
 
     def set_external_stop(self, reason: str, now: float | None = None) -> None:
         self._external_stop_reason = self._validated_reason(reason)
