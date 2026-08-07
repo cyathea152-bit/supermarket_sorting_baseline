@@ -1,0 +1,5 @@
+2026-08-07T14:08:59+08:00
+docker ps:
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+M2 containers after stop:
+fc773ed8f38d	supermarket_sorting_client_m2	Dead

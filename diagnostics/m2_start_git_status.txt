@@ -1,0 +1,20 @@
+M2 开始状态
+2026-08-07T11:04:54+08:00
+/mnt/data/4/supermarket_sorting_baseline
+
+?? diagnostics/m2_start_git_status.txt
+
+v2.1
+a0de920a60f9548ea2b2ec471b02150239766e97
+a0de920 docs: record official baseline and safety validation
+179fc34 refactor: route baseline velocity through safety supervisor
+28b5825 safety: add independent base command supervisor
+110bbba test: add deterministic baseline safety tests
+5e11f17 Update README.md
+2a1bb52 Document offline image loading
+ccab3d4 Align baseline documentation
+d4c95db Keep baseline target in original shelf slot
+02ee490 Document formal server and client commands
+f3a1f09 Expand baseline delivery documentation
+
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
