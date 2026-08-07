@@ -20,6 +20,7 @@ from rclpy.executors import SingleThreadedExecutor
 from rclpy.node import Node
 from rclpy.signals import SignalHandlerOptions
 from sensor_msgs.msg import LaserScan
+from std_msgs.msg import Bool
 from tf2_msgs.msg import TFMessage
 
 from core.scan_safety import ScanSafetyConfig, ScanSafetyDecision, evaluate_scan
@@ -35,6 +36,7 @@ from core.safety_reasons import SafetyReason
 
 DESIRED_CMD_TOPIC = "/baseline/cmd_vel_desired"
 SERVER_CMD_TOPIC = "/cmd_vel"
+MANIPULATION_LOCK_TOPIC = "/baseline/manipulation_lock"
 
 
 class AsyncJsonlLogger:
@@ -165,6 +167,7 @@ class BaseCommandSupervisor(Node):
         self._trace_logger = AsyncJsonlLogger(log_path, queue_capacity)
         self._desired_linear_x = 0.0
         self._desired_angular_z = 0.0
+        self._manipulation_locked = False
         self._publisher = self.create_publisher(Twist, SERVER_CMD_TOPIC, 10)
         self._subscription = self.create_subscription(
             TwistStamped,
@@ -188,6 +191,12 @@ class BaseCommandSupervisor(Node):
             TFMessage,
             "/tf",
             self._tf_callback,
+            10,
+        )
+        self._manipulation_lock_subscription = self.create_subscription(
+            Bool,
+            MANIPULATION_LOCK_TOPIC,
+            self._manipulation_lock_callback,
             10,
         )
         self._timer = self.create_timer(
@@ -288,6 +297,21 @@ class BaseCommandSupervisor(Node):
 
     def _tf_callback(self, message: TFMessage) -> None:
         self._health.mark_tf(time.monotonic(), bool(message.transforms))
+
+    def _manipulation_lock_callback(self, message: Bool) -> None:
+        """Make arm-motion lock authoritative over any navigation command."""
+
+        now = time.monotonic()
+        self._manipulation_locked = bool(message.data)
+        if self._manipulation_locked:
+            self.safety.set_sensor_stop(
+                SafetyReason.MANIPULATION_LOCK,
+                now,
+                source="manipulation_interlock",
+                clear_condition="explicit_unlock",
+            )
+        else:
+            self.safety.clear_sensor_stop(SafetyReason.MANIPULATION_LOCK, now)
 
     def _sync_health_reasons(self, now: float) -> None:
         self._health_snapshot = self._health.snapshot(now)

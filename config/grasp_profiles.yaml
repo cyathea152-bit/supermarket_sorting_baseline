@@ -1,0 +1,190 @@
+profiles:
+  kele:
+    enabled: true
+    validation_status: EXPERIMENTAL
+    grasp_family: cylindrical_bottle
+    preferred_arm: r
+    pregrasp_distance: 0.22
+    approach_distance: 0.06
+    grasp_height_offset: 0.0
+    tool_roll: 0.0
+    tool_pitch: 0.0
+    tool_yaw: 0.0
+    gripper_open_position: 1.0
+    gripper_close_position: 0.08
+    lift_distance: 0.05
+    retreat_distance: 0.20
+    allowed_layers: [1, 2, 3]
+    allowed_columns: [1, 2, 3]
+    max_attempts: 2
+    minimum_detection_confidence: 0.65
+    minimum_pose_samples: 5
+    success_verification: multi_sensor
+  sanmingzhi:
+    enabled: false
+    validation_status: UNTESTED
+    grasp_family: boxed_food
+    preferred_arm: r
+    pregrasp_distance: 0.20
+    approach_distance: 0.06
+    grasp_height_offset: 0.0
+    tool_roll: 0.0
+    tool_pitch: 0.0
+    tool_yaw: 0.0
+    gripper_open_position: 1.0
+    gripper_close_position: 0.20
+    lift_distance: 0.08
+    retreat_distance: 0.20
+    allowed_layers: [1, 2, 3]
+    allowed_columns: [1, 2, 3]
+    max_attempts: 2
+    minimum_detection_confidence: 0.70
+    minimum_pose_samples: 5
+    success_verification: multi_sensor
+  heweidao:
+    enabled: false
+    validation_status: UNTESTED
+    grasp_family: cup_container
+    preferred_arm: r
+    pregrasp_distance: 0.20
+    approach_distance: 0.06
+    grasp_height_offset: 0.0
+    tool_roll: 0.0
+    tool_pitch: 0.0
+    tool_yaw: 0.0
+    gripper_open_position: 1.0
+    gripper_close_position: 0.15
+    lift_distance: 0.08
+    retreat_distance: 0.20
+    allowed_layers: [1, 2, 3]
+    allowed_columns: [1, 2, 3]
+    max_attempts: 2
+    minimum_detection_confidence: 0.70
+    minimum_pose_samples: 5
+    success_verification: multi_sensor
+  shupian:
+    enabled: false
+    validation_status: UNTESTED
+    grasp_family: flexible_bag
+    preferred_arm: r
+    pregrasp_distance: 0.20
+    approach_distance: 0.06
+    grasp_height_offset: 0.0
+    tool_roll: 0.0
+    tool_pitch: 0.0
+    tool_yaw: 0.0
+    gripper_open_position: 1.0
+    gripper_close_position: 0.25
+    lift_distance: 0.08
+    retreat_distance: 0.20
+    allowed_layers: [1, 2, 3]
+    allowed_columns: [1, 2, 3]
+    max_attempts: 2
+    minimum_detection_confidence: 0.70
+    minimum_pose_samples: 5
+    success_verification: multi_sensor
+  zhijin:
+    enabled: false
+    validation_status: UNTESTED
+    grasp_family: soft_box
+    preferred_arm: r
+    pregrasp_distance: 0.20
+    approach_distance: 0.06
+    grasp_height_offset: 0.0
+    tool_roll: 0.0
+    tool_pitch: 0.0
+    tool_yaw: 0.0
+    gripper_open_position: 1.0
+    gripper_close_position: 0.25
+    lift_distance: 0.08
+    retreat_distance: 0.20
+    allowed_layers: [1, 2, 3]
+    allowed_columns: [1, 2, 3]
+    max_attempts: 2
+    minimum_detection_confidence: 0.70
+    minimum_pose_samples: 5
+    success_verification: multi_sensor
+  maidong:
+    enabled: false
+    validation_status: UNTESTED
+    grasp_family: cylindrical_bottle
+    preferred_arm: r
+    pregrasp_distance: 0.22
+    approach_distance: 0.06
+    grasp_height_offset: 0.0
+    tool_roll: 0.0
+    tool_pitch: 0.0
+    tool_yaw: 0.0
+    gripper_open_position: 1.0
+    gripper_close_position: 0.08
+    lift_distance: 0.05
+    retreat_distance: 0.20
+    allowed_layers: [1, 2, 3]
+    allowed_columns: [1, 2, 3]
+    max_attempts: 2
+    minimum_detection_confidence: 0.70
+    minimum_pose_samples: 5
+    success_verification: multi_sensor
+  kouxiangtang:
+    enabled: false
+    validation_status: UNTESTED
+    grasp_family: small_box
+    preferred_arm: r
+    pregrasp_distance: 0.18
+    approach_distance: 0.05
+    grasp_height_offset: 0.0
+    tool_roll: 0.0
+    tool_pitch: 0.0
+    tool_yaw: 0.0
+    gripper_open_position: 1.0
+    gripper_close_position: 0.30
+    lift_distance: 0.06
+    retreat_distance: 0.18
+    allowed_layers: [1, 2, 3]
+    allowed_columns: [1, 2, 3]
+    max_attempts: 2
+    minimum_detection_confidence: 0.75
+    minimum_pose_samples: 5
+    success_verification: multi_sensor
+  pingguo:
+    enabled: false
+    validation_status: UNTESTED
+    grasp_family: round_fruit
+    preferred_arm: r
+    pregrasp_distance: 0.20
+    approach_distance: 0.06
+    grasp_height_offset: 0.0
+    tool_roll: 0.0
+    tool_pitch: 0.0
+    tool_yaw: 0.0
+    gripper_open_position: 1.0
+    gripper_close_position: 0.18
+    lift_distance: 0.08
+    retreat_distance: 0.20
+    allowed_layers: [1, 2, 3]
+    allowed_columns: [1, 2, 3]
+    max_attempts: 2
+    minimum_detection_confidence: 0.70
+    minimum_pose_samples: 5
+    success_verification: multi_sensor
+  chengzi:
+    enabled: false
+    validation_status: UNTESTED
+    grasp_family: round_fruit
+    preferred_arm: r
+    pregrasp_distance: 0.20
+    approach_distance: 0.06
+    grasp_height_offset: 0.0
+    tool_roll: 0.0
+    tool_pitch: 0.0
+    tool_yaw: 0.0
+    gripper_open_position: 1.0
+    gripper_close_position: 0.18
+    lift_distance: 0.08
+    retreat_distance: 0.20
+    allowed_layers: [1, 2, 3]
+    allowed_columns: [1, 2, 3]
+    max_attempts: 2
+    minimum_detection_confidence: 0.70
+    minimum_pose_samples: 5
+    success_verification: multi_sensor

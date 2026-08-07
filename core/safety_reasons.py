@@ -18,6 +18,7 @@ class SafetyReason(str, Enum):
     PATH_BLOCKED = "PATH_BLOCKED"
     NO_PROGRESS = "NO_PROGRESS"
     EXTERNAL_RECOVERABLE_STOP = "EXTERNAL_RECOVERABLE_STOP"
+    MANIPULATION_LOCK = "MANIPULATION_LOCK"
     DANGER_LATCHED = "DANGER_LATCHED"
 
 
@@ -31,6 +32,7 @@ REASON_PRIORITY: dict[str, int] = {
     SafetyReason.TF_UNAVAILABLE.value: 770,
     SafetyReason.SIDE_OBSTACLE.value: 700,
     SafetyReason.EXTERNAL_RECOVERABLE_STOP.value: 600,
+    SafetyReason.MANIPULATION_LOCK.value: 650,
     SafetyReason.PATH_BLOCKED.value: 500,
     SafetyReason.NO_PROGRESS.value: 490,
     SafetyReason.COMMAND_TIMEOUT.value: 100,
@@ -113,4 +115,3 @@ class SafetyReasonRegistry:
     @property
     def records(self) -> tuple[SafetyReasonRecord, ...]:
         return tuple(self._records.values())
-
