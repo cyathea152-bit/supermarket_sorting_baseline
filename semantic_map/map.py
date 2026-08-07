@@ -114,7 +114,13 @@ class SemanticMap:
     ) -> tuple[ObjectInstance, ...]:
         if not isinstance(class_name, str) or not class_name.strip():
             raise ValueError("class_name must be a non-empty string")
-        allowed = {ObjectStatus.UNKNOWN, ObjectStatus.VISIBLE}
+        allowed = {
+            ObjectStatus.UNKNOWN,
+            ObjectStatus.VISIBLE,
+            ObjectStatus.SLOT_CONFIRMED,
+            ObjectStatus.GRASPABLE,
+            ObjectStatus.RESERVED,
+        }
         if include_lost:
             allowed.add(ObjectStatus.LOST)
         matches = [
