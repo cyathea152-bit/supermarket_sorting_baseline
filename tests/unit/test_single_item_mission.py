@@ -49,6 +49,7 @@ def confirmed_grasp():
             source_slot_empty=True,
             object_lifted=True,
             held_after_lift=True,
+            object_follow_confirmed=True,
         )
     )
 

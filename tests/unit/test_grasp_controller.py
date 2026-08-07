@@ -108,6 +108,7 @@ def test_confirmed_grasp_allows_transport():
             source_slot_empty=True,
             object_lifted=True,
             held_after_lift=True,
+            object_follow_confirmed=True,
         )
     )
     assert result.status is VerificationStatus.CONFIRMED

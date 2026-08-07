@@ -23,6 +23,10 @@ class GraspEvidence:
     held_after_lift: bool | None = None
     wrist_visual_confirmed: bool | None = None
     dropped_during_transport: bool | None = None
+    pregrasp_target_confirmed: bool | None = None
+    object_follow_confirmed: bool | None = None
+    object_near_gripper: bool | None = None
+    object_remaining_in_slot: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -44,13 +48,22 @@ class GraspVerification:
             evidence.object_lifted,
             evidence.held_after_lift,
             evidence.wrist_visual_confirmed,
+            evidence.pregrasp_target_confirmed,
+            evidence.object_follow_confirmed,
+            evidence.object_near_gripper,
         )
         positives = sum(value is True for value in values)
         negatives = sum(value is False for value in values)
         if evidence.dropped_during_transport is True:
             return GraspVerificationResult(VerificationStatus.FAILED, "DROPPED_DURING_TRANSPORT", positives + negatives)
-        if negatives:
+        if evidence.object_remaining_in_slot is True or evidence.source_slot_empty is False:
+            return GraspVerificationResult(VerificationStatus.FAILED, "OBJECT_REMAINS_IN_SOURCE_SLOT", positives + negatives)
+        if evidence.object_follow_confirmed is False:
+            return GraspVerificationResult(VerificationStatus.FAILED, "OBJECT_NOT_FOLLOWING_EE", positives + negatives)
+        if evidence.object_lifted is False or evidence.held_after_lift is False or evidence.object_near_gripper is False:
             return GraspVerificationResult(VerificationStatus.FAILED, "NEGATIVE_GRASP_EVIDENCE", positives + negatives)
-        if evidence.close_command_sent and evidence.nonzero_gripper_gap is True and evidence.source_slot_empty is True and evidence.object_lifted is True and evidence.held_after_lift is True and evidence.wrist_visual_confirmed in (True, None):
+        strong_follow = evidence.object_follow_confirmed is True
+        strong_vacancy_near = evidence.source_slot_empty is True and evidence.object_near_gripper is True
+        if evidence.close_command_sent and evidence.nonzero_gripper_gap is True and evidence.pregrasp_target_confirmed in (True, None) and evidence.object_lifted in (True, None) and evidence.held_after_lift is True and (strong_follow or strong_vacancy_near):
             return GraspVerificationResult(VerificationStatus.CONFIRMED, "MULTI_SENSOR_CONFIRMED", positives + negatives)
         return GraspVerificationResult(VerificationStatus.UNCERTAIN, "INSUFFICIENT_GRASP_EVIDENCE", positives + negatives)
