@@ -1,0 +1,32 @@
+platform:
+  frame_id: delivery_platform
+  pose_source: EXPLICIT_CONFIGURATION_OR_PUBLIC_SENSOR_REQUIRED
+  world_pose: null
+  delivery_max_linear_velocity: 0.15
+  validation_status: UNCALIBRATED
+  slots:
+    slot_1:
+      offset: [-0.24, -0.12, 0.0]
+      orientation: [0.0, 0.0, 0.0]
+      safe_margin: 0.08
+      allowed_family: [cylindrical_bottle, cup_container, round_fruit, boxed_food, flexible_bag, soft_box, small_box]
+    slot_2:
+      offset: [0.00, -0.12, 0.0]
+      orientation: [0.0, 0.0, 0.0]
+      safe_margin: 0.08
+      allowed_family: [cylindrical_bottle, cup_container, round_fruit, boxed_food, flexible_bag, soft_box, small_box]
+    slot_3:
+      offset: [0.24, -0.12, 0.0]
+      orientation: [0.0, 0.0, 0.0]
+      safe_margin: 0.08
+      allowed_family: [cylindrical_bottle, cup_container, round_fruit, boxed_food, flexible_bag, soft_box, small_box]
+    slot_4:
+      offset: [-0.12, 0.12, 0.0]
+      orientation: [0.0, 0.0, 0.0]
+      safe_margin: 0.08
+      allowed_family: [cylindrical_bottle, cup_container, round_fruit, boxed_food, flexible_bag, soft_box, small_box]
+    slot_5:
+      offset: [0.12, 0.12, 0.0]
+      orientation: [0.0, 0.0, 0.0]
+      safe_margin: 0.08
+      allowed_family: [cylindrical_bottle, cup_container, round_fruit, boxed_food, flexible_bag, soft_box, small_box]

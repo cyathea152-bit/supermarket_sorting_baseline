@@ -7,6 +7,7 @@ from typing import Protocol
 from navigation.costmap import Pose2D, RollingLocalCostmap
 from navigation.planner_types import PlanRequest, PlanResult
 from navigation.search import SearchGoal
+from navigation.delivery import DeliveryGoal
 
 
 class Planner(Protocol):
@@ -37,6 +38,18 @@ class NavigationManager:
     def plan_to_search_goal(self, goal: SearchGoal, start_pose: Pose2D) -> PlanResult:
         if not isinstance(goal, SearchGoal):
             raise TypeError("goal must be a SearchGoal")
+        if not isinstance(start_pose, Pose2D):
+            raise TypeError("start_pose must be a Pose2D")
+        request = PlanRequest(
+            start=(start_pose.x, start_pose.y),
+            goal=(goal.goal_pose.x, goal.goal_pose.y),
+            planning_timeout_sec=self.planning_timeout_sec,
+        )
+        return self.planner.plan(self.costmap, request)
+
+    def plan_to_delivery_goal(self, goal: DeliveryGoal, start_pose: Pose2D) -> PlanResult:
+        if not isinstance(goal, DeliveryGoal):
+            raise TypeError("goal must be a DeliveryGoal")
         if not isinstance(start_pose, Pose2D):
             raise TypeError("start_pose must be a Pose2D")
         request = PlanRequest(
