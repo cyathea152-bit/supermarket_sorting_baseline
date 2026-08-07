@@ -28,6 +28,7 @@ from sensor_msgs.msg import JointState
 from vision_msgs.msg import Detection3DArray
 
 from common.control import step_func
+from core.kinematics_result import joint_positions_or_none, validate_ik_solutions
 from kinematics.mmk2_kdl import MMK2Kdl
 
 # ---- scene constants (world frame, +X east / +Y north). ----
@@ -271,14 +272,26 @@ class TaskOneClient(Node):
         ref = np.zeros(7)
         ref[0] = float(self.tc[2])
         ref[1:] = self.rarm_meas
-        sols = self.kdl.inverse_kinematics(T_left=None, T_right=T, ref_pos=ref, target_height=float(self.tc[2]))
-        if sols:
-            self.tc[12:18] = np.asarray(sols[0])[1:7]
+        sols = self.kdl.inverse_kinematics(
+            T_left=None,
+            T_right=T,
+            ref_pos=ref,
+            target_height=float(self.tc[2]),
+        )
+        joint_limits = [tuple(self.kdl.spine.joint_limits)] + [
+            tuple(limit) for limit in self.kdl.right_arm.dh.joints_limit
+        ]
+        result = validate_ik_solutions(sols, 7, joint_limits)
+        positions = joint_positions_or_none(result)
+        if positions is not None:
+            self.tc[12:18] = np.asarray(positions)[1:7]
             self.arm_target_set = True
             return True
-        else:
-            self.get_logger().warn(f"IK unreachable: world={np.round(world_pos, 3)} fp={np.round(fp, 3)} (arm holds)")
-            return False
+        self.get_logger().warn(
+            f"IK rejected: reason={result.reason} diagnostics={result.diagnostics} "
+            f"world={np.round(world_pos, 3)} fp={np.round(fp, 3)} (arm holds)"
+        )
+        return False
 
     def ee_footprint_pose(self):
         """Actual gripper endpoint pose in footprint via measured joints."""
