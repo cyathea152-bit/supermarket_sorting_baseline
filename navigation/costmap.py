@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, Iterable
 
@@ -43,7 +44,7 @@ def _valid_scan_points(scan: Any) -> Iterable[tuple[float, float]]:
     angle_increment = getattr(scan, "angle_increment", math.nan)
     range_min = getattr(scan, "range_min", math.nan)
     range_max = getattr(scan, "range_max", math.nan)
-    if not isinstance(ranges, (list, tuple)) or not ranges:
+    if not isinstance(ranges, Sequence) or not ranges:
         return ()
     if not all(
         math.isfinite(float(value))

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -182,7 +183,7 @@ def evaluate_scan(scan: Any, config: ScanSafetyConfig | None = None) -> ScanSafe
     range_min = getattr(scan, "range_min", math.nan)
     range_max = getattr(scan, "range_max", math.nan)
     if (
-        not isinstance(ranges, (list, tuple))
+        not isinstance(ranges, Sequence)
         or not ranges
         or not all(math.isfinite(float(value)) for value in (angle_min, angle_increment, range_min, range_max))
         or angle_increment <= 0

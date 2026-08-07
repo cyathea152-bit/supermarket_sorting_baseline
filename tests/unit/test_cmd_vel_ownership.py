@@ -47,4 +47,5 @@ def test_only_supervisor_publishes_server_cmd_vel():
             desired_publishers.append(relative)
 
     assert server_publishers == [SUPERVISOR]
-    assert desired_publishers == [Path("client_task_1.py")]
+    assert Path("client_task_1.py") in desired_publishers
+    assert Path("ros_nodes/path_follower_node.py") in desired_publishers

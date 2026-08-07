@@ -1,4 +1,5 @@
 import math
+from array import array
 from types import SimpleNamespace
 
 from core.scan_safety import ScanSafetyConfig, evaluate_scan
@@ -38,6 +39,12 @@ def test_inf_scan_values_are_filtered():
     decision = evaluate_scan(scan, CONFIG)
     assert decision.valid
     assert decision.valid_points == 359
+
+
+def test_ros_array_ranges_are_accepted():
+    scan = scan_with()
+    scan.ranges = array("f", scan.ranges)
+    assert evaluate_scan(scan, CONFIG).valid
 
 
 def test_insufficient_valid_scan_causes_stop():
