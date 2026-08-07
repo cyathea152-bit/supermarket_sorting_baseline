@@ -1,0 +1,7 @@
+M1 开始状态（2026-08-07 Asia/Shanghai）
+pwd: /mnt/data/4/supermarket_sorting_baseline
+branch: v2.1
+HEAD: 5e11f1706c7900da7369415a34ee0db21bddeda3
+
+git status --short:
+?? diagnostics/

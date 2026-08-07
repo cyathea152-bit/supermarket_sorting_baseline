@@ -1,0 +1,374 @@
+[INFO] [1786070223.308675192] [base_command_supervisor]: base command supervisor ready: desired=/baseline/cmd_vel_desired output=/cmd_vel ttl=0.250s rate=50.0Hz
+[INFO] [1786070223.418607517] [supermarket_sorting_task_one_client]: task-one client up; waiting for odom + joint_states...
+[INFO] [1786070223.438547295] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-3.17) yaw=1.57 slide=0.006 gripper=(1.975,-2.760,1.305) obj=unlocked locked=False
+[INFO] [1786070224.458443878] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-3.16) yaw=1.57 slide=0.006 gripper=(1.967,-2.793,1.171) obj=unlocked locked=False
+[INFO] [1786070225.478099940] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-3.14) yaw=1.57 slide=0.006 gripper=(2.158,-2.906,1.060) obj=unlocked locked=False
+[INFO] [1786070226.497844368] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-3.10) yaw=1.57 slide=0.006 gripper=(2.138,-2.853,1.059) obj=unlocked locked=False
+[INFO] [1786070227.519024740] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-3.05) yaw=1.57 slide=0.006 gripper=(2.138,-2.805,1.059) obj=unlocked locked=False
+[INFO] [1786070228.538133610] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-3.02) yaw=1.57 slide=0.006 gripper=(2.138,-2.770,1.059) obj=unlocked locked=False
+[YoloBackend] loaded /workspace/baseline/weights/kele.pt on cuda:0
+[INFO] [1786070228.617640959] [kele_detect]: kele_detect up; weights=/workspace/baseline/weights/kele.pt
+[INFO] [1786070229.558212597] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.97) yaw=1.57 slide=0.006 gripper=(2.138,-2.720,1.059) obj=unlocked locked=False
+[INFO] [1786070230.578315253] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.93) yaw=1.57 slide=0.006 gripper=(2.138,-2.682,1.059) obj=unlocked locked=False
+[INFO] [1786070231.581317805] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.90) yaw=1.57 slide=0.006 gripper=(2.138,-2.649,1.059) obj=unlocked locked=False
+[INFO] [1786070232.597970347] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.86) yaw=1.57 slide=0.006 gripper=(2.138,-2.615,1.059) obj=unlocked locked=False
+[INFO] [1786070233.618231169] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.83) yaw=1.57 slide=0.006 gripper=(2.138,-2.577,1.059) obj=unlocked locked=False
+[INFO] [1786070234.639102971] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.78) yaw=1.57 slide=0.006 gripper=(2.138,-2.527,1.059) obj=unlocked locked=False
+[INFO] [1786070235.658044273] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.74) yaw=1.57 slide=0.006 gripper=(2.138,-2.493,1.059) obj=unlocked locked=False
+[INFO] [1786070236.677910055] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.70) yaw=1.57 slide=0.006 gripper=(2.138,-2.456,1.059) obj=unlocked locked=False
+[INFO] [1786070237.698143336] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.65) yaw=1.57 slide=0.006 gripper=(2.138,-2.405,1.059) obj=unlocked locked=False
+[INFO] [1786070238.718419256] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.62) yaw=1.57 slide=0.006 gripper=(2.138,-2.367,1.059) obj=unlocked locked=False
+[INFO] [1786070239.738198749] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.58) yaw=1.57 slide=0.006 gripper=(2.138,-2.334,1.059) obj=unlocked locked=False
+[INFO] [1786070240.757920630] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.53) yaw=1.57 slide=0.006 gripper=(2.138,-2.283,1.059) obj=unlocked locked=False
+[INFO] [1786070241.778287922] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.49) yaw=1.57 slide=0.006 gripper=(2.138,-2.245,1.059) obj=unlocked locked=False
+[INFO] [1786070242.798240327] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.46) yaw=1.57 slide=0.006 gripper=(2.138,-2.212,1.059) obj=unlocked locked=False
+[INFO] [1786070243.817948209] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.41) yaw=1.57 slide=0.006 gripper=(2.138,-2.157,1.059) obj=unlocked locked=False
+[INFO] [1786070244.837948081] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.37) yaw=1.57 slide=0.006 gripper=(2.138,-2.124,1.059) obj=unlocked locked=False
+[INFO] [1786070245.858034913] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.34) yaw=1.57 slide=0.006 gripper=(2.138,-2.090,1.059) obj=unlocked locked=False
+[INFO] [1786070246.878170773] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.28) yaw=1.57 slide=0.006 gripper=(2.138,-2.035,1.059) obj=unlocked locked=False
+[INFO] [1786070247.897819668] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.25) yaw=1.57 slide=0.006 gripper=(2.138,-2.002,1.059) obj=unlocked locked=False
+[INFO] [1786070248.918127277] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.22) yaw=1.57 slide=0.006 gripper=(2.138,-1.968,1.059) obj=unlocked locked=False
+[INFO] [1786070249.938047011] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.18) yaw=1.57 slide=0.006 gripper=(2.138,-1.930,1.059) obj=unlocked locked=False
+[INFO] [1786070250.958075079] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.13) yaw=1.57 slide=0.006 gripper=(2.138,-1.880,1.059) obj=unlocked locked=False
+[INFO] [1786070251.978026572] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.09) yaw=1.57 slide=0.006 gripper=(2.138,-1.842,1.059) obj=unlocked locked=False
+[INFO] [1786070252.999977338] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.05) yaw=1.57 slide=0.006 gripper=(2.138,-1.801,1.059) obj=unlocked locked=False
+[INFO] [1786070257.227523234] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-2.04) yaw=1.57 slide=0.006 gripper=(2.138,-1.792,1.059) obj=unlocked locked=False
+[INFO] [1786070258.238758996] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.95) yaw=1.57 slide=0.006 gripper=(2.137,-1.703,1.059) obj=unlocked locked=False
+[INFO] [1786070259.258031518] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.94) yaw=1.57 slide=0.006 gripper=(2.137,-1.691,1.059) obj=unlocked locked=False
+[INFO] [1786070260.277763749] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.92) yaw=1.57 slide=0.006 gripper=(2.137,-1.666,1.059) obj=unlocked locked=False
+[INFO] [1786070261.297817258] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.87) yaw=1.57 slide=0.006 gripper=(2.137,-1.624,1.059) obj=unlocked locked=False
+[INFO] [1786070262.318079483] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.84) yaw=1.57 slide=0.006 gripper=(2.137,-1.589,1.059) obj=unlocked locked=False
+[INFO] [1786070263.338325781] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.81) yaw=1.57 slide=0.006 gripper=(2.137,-1.556,1.059) obj=unlocked locked=False
+[INFO] [1786070264.358363794] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.77) yaw=1.57 slide=0.006 gripper=(2.137,-1.523,1.059) obj=unlocked locked=False
+[INFO] [1786070265.379049805] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.72) yaw=1.57 slide=0.006 gripper=(2.136,-1.468,1.059) obj=unlocked locked=False
+[INFO] [1786070266.397966211] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.69) yaw=1.57 slide=0.006 gripper=(2.136,-1.435,1.059) obj=unlocked locked=False
+[INFO] [1786070267.418437279] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.63) yaw=1.57 slide=0.006 gripper=(2.136,-1.380,1.059) obj=unlocked locked=False
+[INFO] [1786070268.437963489] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.60) yaw=1.57 slide=0.006 gripper=(2.136,-1.347,1.059) obj=unlocked locked=False
+[INFO] [1786070269.457989554] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.56) yaw=1.57 slide=0.006 gripper=(2.136,-1.313,1.059) obj=unlocked locked=False
+[INFO] [1786070270.478521208] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.51) yaw=1.57 slide=0.006 gripper=(2.136,-1.258,1.059) obj=unlocked locked=False
+[INFO] [1786070271.498311540] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.48) yaw=1.57 slide=0.006 gripper=(2.136,-1.225,1.059) obj=unlocked locked=False
+[INFO] [1786070272.518124392] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.44) yaw=1.57 slide=0.006 gripper=(2.135,-1.191,1.059) obj=unlocked locked=False
+[INFO] [1786070273.538541226] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.39) yaw=1.57 slide=0.006 gripper=(2.135,-1.137,1.059) obj=unlocked locked=False
+[INFO] [1786070274.558460005] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.35) yaw=1.57 slide=0.006 gripper=(2.135,-1.103,1.059) obj=unlocked locked=False
+[INFO] [1786070275.577906835] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.32) yaw=1.57 slide=0.006 gripper=(2.135,-1.065,1.059) obj=unlocked locked=False
+[INFO] [1786070276.598512539] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.28) yaw=1.57 slide=0.006 gripper=(2.135,-1.025,1.059) obj=unlocked locked=False
+[INFO] [1786070277.618086158] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.23) yaw=1.57 slide=0.006 gripper=(2.135,-0.981,1.059) obj=unlocked locked=False
+[INFO] [1786070278.638503416] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.19) yaw=1.57 slide=0.006 gripper=(2.135,-0.943,1.059) obj=unlocked locked=False
+[INFO] [1786070279.657931535] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.15) yaw=1.57 slide=0.006 gripper=(2.134,-0.895,1.059) obj=unlocked locked=False
+[INFO] [1786070280.678015350] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.11) yaw=1.57 slide=0.006 gripper=(2.134,-0.855,1.059) obj=unlocked locked=False
+[INFO] [1786070281.698151472] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.07) yaw=1.57 slide=0.006 gripper=(2.134,-0.821,1.059) obj=unlocked locked=False
+[INFO] [1786070282.718291972] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-1.02) yaw=1.57 slide=0.006 gripper=(2.134,-0.771,1.059) obj=unlocked locked=False
+[INFO] [1786070283.738448069] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-0.98) yaw=1.57 slide=0.006 gripper=(2.134,-0.733,1.059) obj=unlocked locked=False
+[INFO] [1786070284.758145328] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-0.94) yaw=1.57 slide=0.006 gripper=(2.134,-0.688,1.059) obj=unlocked locked=False
+[INFO] [1786070285.778574522] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-0.90) yaw=1.57 slide=0.006 gripper=(2.133,-0.645,1.059) obj=unlocked locked=False
+[INFO] [1786070286.797995005] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-0.86) yaw=1.57 slide=0.006 gripper=(2.133,-0.611,1.059) obj=unlocked locked=False
+[INFO] [1786070287.818145467] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-0.81) yaw=1.57 slide=0.006 gripper=(2.133,-0.561,1.059) obj=unlocked locked=False
+[INFO] [1786070288.838141951] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-0.77) yaw=1.57 slide=0.006 gripper=(2.133,-0.523,1.059) obj=unlocked locked=False
+[INFO] [1786070289.858472902] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-0.74) yaw=1.57 slide=0.006 gripper=(2.133,-0.487,1.059) obj=unlocked locked=False
+[INFO] [1786070290.877971111] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-0.69) yaw=1.57 slide=0.006 gripper=(2.133,-0.435,1.059) obj=unlocked locked=False
+[INFO] [1786070291.897993039] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-0.65) yaw=1.57 slide=0.006 gripper=(2.133,-0.401,1.059) obj=unlocked locked=False
+[INFO] [1786070292.918272363] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-0.60) yaw=1.57 slide=0.006 gripper=(2.132,-0.351,1.059) obj=unlocked locked=False
+[INFO] [1786070293.938276981] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.92,-0.56) yaw=1.57 slide=0.006 gripper=(2.132,-0.313,1.059) obj=unlocked locked=False
+[INFO] [1786070294.958884866] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.51) yaw=1.57 slide=0.006 gripper=(2.132,-0.263,1.059) obj=unlocked locked=False
+[INFO] [1786070295.979460282] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.48) yaw=1.57 slide=0.006 gripper=(2.132,-0.225,1.059) obj=unlocked locked=False
+[INFO] [1786070296.998082951] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.44) yaw=1.57 slide=0.006 gripper=(2.132,-0.191,1.059) obj=unlocked locked=False
+[INFO] [1786070298.018040162] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.39) yaw=1.57 slide=0.006 gripper=(2.132,-0.141,1.059) obj=unlocked locked=False
+[INFO] [1786070299.038417888] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.35) yaw=1.57 slide=0.006 gripper=(2.131,-0.103,1.059) obj=unlocked locked=False
+[INFO] [1786070300.059266979] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.32) yaw=1.57 slide=0.006 gripper=(2.131,-0.069,1.059) obj=unlocked locked=False
+[INFO] [1786070301.078216343] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.26) yaw=1.57 slide=0.006 gripper=(2.131,-0.015,1.059) obj=unlocked locked=False
+[INFO] [1786070302.098039723] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.23) yaw=1.57 slide=0.006 gripper=(2.131,0.019,1.059) obj=unlocked locked=False
+[INFO] [1786070303.118062219] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.18) yaw=1.57 slide=0.006 gripper=(2.131,0.066,1.059) obj=unlocked locked=False
+[INFO] [1786070304.138565686] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.14) yaw=1.57 slide=0.006 gripper=(2.131,0.107,1.059) obj=unlocked locked=False
+[INFO] [1786070305.158424144] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.11) yaw=1.57 slide=0.006 gripper=(2.131,0.141,1.059) obj=unlocked locked=False
+[INFO] [1786070306.178000304] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.05) yaw=1.57 slide=0.006 gripper=(2.130,0.196,1.059) obj=unlocked locked=False
+[INFO] [1786070307.197802047] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,-0.02) yaw=1.57 slide=0.006 gripper=(2.130,0.229,1.059) obj=unlocked locked=False
+[INFO] [1786070308.199195210] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.03) yaw=1.57 slide=0.006 gripper=(2.130,0.277,1.059) obj=unlocked locked=False
+[INFO] [1786070309.217909236] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.07) yaw=1.57 slide=0.006 gripper=(2.130,0.317,1.059) obj=unlocked locked=False
+[INFO] [1786070310.238181162] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.10) yaw=1.57 slide=0.006 gripper=(2.130,0.351,1.059) obj=unlocked locked=False
+[INFO] [1786070311.258222963] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.16) yaw=1.57 slide=0.006 gripper=(2.130,0.406,1.059) obj=unlocked locked=False
+[INFO] [1786070312.278405807] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.19) yaw=1.57 slide=0.006 gripper=(2.129,0.439,1.059) obj=unlocked locked=False
+[INFO] [1786070313.298119886] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.22) yaw=1.57 slide=0.006 gripper=(2.129,0.473,1.059) obj=unlocked locked=False
+[INFO] [1786070314.319584989] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.28) yaw=1.57 slide=0.006 gripper=(2.129,0.528,1.059) obj=unlocked locked=False
+[INFO] [1786070315.338588631] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.31) yaw=1.57 slide=0.006 gripper=(2.129,0.561,1.059) obj=unlocked locked=False
+[INFO] [1786070316.357963597] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.35) yaw=1.57 slide=0.006 gripper=(2.129,0.599,1.059) obj=unlocked locked=False
+[INFO] [1786070317.378178856] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.40) yaw=1.57 slide=0.006 gripper=(2.129,0.649,1.059) obj=unlocked locked=False
+[INFO] [1786070318.397956105] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.43) yaw=1.57 slide=0.006 gripper=(2.129,0.683,1.059) obj=unlocked locked=False
+[INFO] [1786070319.418094924] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.49) yaw=1.57 slide=0.006 gripper=(2.128,0.738,1.059) obj=unlocked locked=False
+[INFO] [1786070320.439167290] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.52) yaw=1.57 slide=0.006 gripper=(2.128,0.771,1.059) obj=unlocked locked=False
+[INFO] [1786070321.458629842] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.56) yaw=1.57 slide=0.006 gripper=(2.128,0.809,1.059) obj=unlocked locked=False
+[INFO] [1786070322.477861713] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.61) yaw=1.57 slide=0.006 gripper=(2.128,0.860,1.059) obj=unlocked locked=False
+[INFO] [1786070323.498028479] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.64) yaw=1.57 slide=0.006 gripper=(2.128,0.893,1.059) obj=unlocked locked=False
+[INFO] [1786070324.519146855] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.68) yaw=1.57 slide=0.006 gripper=(2.128,0.931,1.059) obj=unlocked locked=False
+[INFO] [1786070325.539392662] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.73) yaw=1.57 slide=0.006 gripper=(2.128,0.981,1.059) obj=unlocked locked=False
+[INFO] [1786070326.558732579] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.77) yaw=1.57 slide=0.006 gripper=(2.127,1.019,1.059) obj=unlocked locked=False
+[INFO] [1786070327.578398926] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.81) yaw=1.57 slide=0.006 gripper=(2.127,1.061,1.059) obj=unlocked locked=False
+[INFO] [1786070328.598076410] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.85) yaw=1.57 slide=0.006 gripper=(2.127,1.103,1.059) obj=unlocked locked=False
+[INFO] [1786070329.618044190] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.89) yaw=1.57 slide=0.006 gripper=(2.127,1.142,1.059) obj=unlocked locked=False
+[INFO] [1786070330.638348740] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.94) yaw=1.57 slide=0.006 gripper=(2.127,1.192,1.059) obj=unlocked locked=False
+[INFO] [1786070331.658368596] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,0.98) yaw=1.57 slide=0.006 gripper=(2.127,1.229,1.059) obj=unlocked locked=False
+[INFO] [1786070332.678330432] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.03) yaw=1.57 slide=0.006 gripper=(2.126,1.280,1.059) obj=unlocked locked=False
+[INFO] [1786070333.697865753] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.06) yaw=1.57 slide=0.006 gripper=(2.126,1.313,1.059) obj=unlocked locked=False
+[INFO] [1786070334.717992949] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.12) yaw=1.57 slide=0.006 gripper=(2.126,1.368,1.059) obj=unlocked locked=False
+[INFO] [1786070335.738136088] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.15) yaw=1.57 slide=0.006 gripper=(2.126,1.402,1.059) obj=unlocked locked=False
+[INFO] [1786070336.757965640] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.21) yaw=1.57 slide=0.006 gripper=(2.126,1.456,1.059) obj=unlocked locked=False
+[INFO] [1786070337.777943908] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.24) yaw=1.57 slide=0.006 gripper=(2.126,1.490,1.059) obj=unlocked locked=False
+[INFO] [1786070338.798364601] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.27) yaw=1.57 slide=0.006 gripper=(2.126,1.523,1.059) obj=unlocked locked=False
+[INFO] [1786070339.818992751] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.33) yaw=1.57 slide=0.006 gripper=(2.125,1.578,1.059) obj=unlocked locked=False
+[INFO] [1786070340.838200397] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.36) yaw=1.57 slide=0.006 gripper=(2.125,1.612,1.059) obj=unlocked locked=False
+[INFO] [1786070341.857929142] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.42) yaw=1.57 slide=0.006 gripper=(2.125,1.666,1.059) obj=unlocked locked=False
+[INFO] [1786070342.877959015] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.45) yaw=1.57 slide=0.006 gripper=(2.125,1.700,1.059) obj=unlocked locked=False
+[INFO] [1786070343.898125952] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.50) yaw=1.57 slide=0.006 gripper=(2.125,1.755,1.059) obj=unlocked locked=False
+[INFO] [1786070344.917947900] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.54) yaw=1.57 slide=0.006 gripper=(2.125,1.788,1.059) obj=unlocked locked=False
+[INFO] [1786070345.938060002] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.59) yaw=1.57 slide=0.006 gripper=(2.124,1.839,1.059) obj=unlocked locked=False
+[INFO] [1786070346.958494938] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.63) yaw=1.57 slide=0.006 gripper=(2.124,1.876,1.059) obj=unlocked locked=False
+[INFO] [1786070347.978055935] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.68) yaw=1.57 slide=0.006 gripper=(2.124,1.927,1.059) obj=unlocked locked=False
+[INFO] [1786070348.997984401] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.71) yaw=1.57 slide=0.006 gripper=(2.124,1.965,1.059) obj=unlocked locked=False
+[INFO] [1786070350.018406158] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.76) yaw=1.57 slide=0.006 gripper=(2.124,2.015,1.059) obj=unlocked locked=False
+[INFO] [1786070351.038548071] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.80) yaw=1.57 slide=0.006 gripper=(2.124,2.049,1.059) obj=unlocked locked=False
+[INFO] [1786070352.058651412] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.85) yaw=1.57 slide=0.006 gripper=(2.123,2.103,1.059) obj=unlocked locked=False
+[INFO] [1786070353.077756892] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.89) yaw=1.57 slide=0.006 gripper=(2.123,2.137,1.059) obj=unlocked locked=False
+[INFO] [1786070354.098010463] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.94) yaw=1.57 slide=0.006 gripper=(2.123,2.192,1.059) obj=unlocked locked=False
+[INFO] [1786070355.117784141] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,1.97) yaw=1.57 slide=0.006 gripper=(2.123,2.225,1.059) obj=unlocked locked=False
+[INFO] [1786070356.138274033] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.03) yaw=1.57 slide=0.006 gripper=(2.123,2.280,1.059) obj=unlocked locked=False
+[INFO] [1786070357.157751375] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.06) yaw=1.57 slide=0.006 gripper=(2.123,2.313,1.059) obj=unlocked locked=False
+[INFO] [1786070358.177923618] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.11) yaw=1.57 slide=0.006 gripper=(2.122,2.361,1.059) obj=unlocked locked=False
+[INFO] [1786070359.197799609] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.14) yaw=1.57 slide=0.006 gripper=(2.122,2.395,1.059) obj=unlocked locked=False
+[INFO] [1786070360.199017625] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.19) yaw=1.57 slide=0.006 gripper=(2.123,2.435,1.059) obj=unlocked locked=False
+[INFO] [1786070361.218163177] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.21) yaw=1.56 slide=0.006 gripper=(2.125,2.461,1.059) obj=unlocked locked=False
+[INFO] [1786070362.238332700] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.25) yaw=1.56 slide=0.006 gripper=(2.127,2.491,1.059) obj=unlocked locked=False
+[INFO] [1786070363.258660519] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.26) yaw=1.55 slide=0.006 gripper=(2.128,2.511,1.059) obj=unlocked locked=False
+[INFO] [1786070364.278405006] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.29) yaw=1.55 slide=0.006 gripper=(2.129,2.539,1.059) obj=unlocked locked=False
+[INFO] [1786070365.298119476] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.31) yaw=1.55 slide=0.006 gripper=(2.130,2.554,1.059) obj=unlocked locked=False
+[INFO] [1786070366.318368941] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.33) yaw=1.55 slide=0.006 gripper=(2.130,2.576,1.059) obj=unlocked locked=False
+[INFO] [1786070367.338139904] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.34) yaw=1.55 slide=0.006 gripper=(2.130,2.589,1.059) obj=unlocked locked=False
+[INFO] [1786070368.358133426] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.36) yaw=1.55 slide=0.006 gripper=(2.131,2.606,1.059) obj=unlocked locked=False
+[INFO] [1786070369.377917362] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.37) yaw=1.55 slide=0.006 gripper=(2.131,2.616,1.059) obj=unlocked locked=False
+[INFO] [1786070370.397918106] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.38) yaw=1.55 slide=0.006 gripper=(2.131,2.629,1.059) obj=unlocked locked=False
+[INFO] [1786070371.418299726] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.39) yaw=1.55 slide=0.006 gripper=(2.131,2.638,1.059) obj=unlocked locked=False
+[INFO] [1786070372.438333654] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.40) yaw=1.55 slide=0.006 gripper=(2.132,2.648,1.059) obj=unlocked locked=False
+[INFO] [1786070373.458325147] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.41) yaw=1.55 slide=0.006 gripper=(2.132,2.655,1.059) obj=unlocked locked=False
+[INFO] [1786070374.477841032] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.42) yaw=1.55 slide=0.006 gripper=(2.132,2.663,1.059) obj=unlocked locked=False
+[INFO] [1786070375.498152398] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.42) yaw=1.60 slide=0.006 gripper=(2.119,2.679,1.059) obj=unlocked locked=False
+[INFO] [1786070376.518510117] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=1.69 slide=0.006 gripper=(2.096,2.698,1.059) obj=unlocked locked=False
+[INFO] [1786070377.538216110] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=1.82 slide=0.006 gripper=(2.059,2.722,1.059) obj=unlocked locked=False
+[INFO] [1786070378.558304530] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=1.92 slide=0.006 gripper=(2.027,2.736,1.059) obj=unlocked locked=False
+[INFO] [1786070379.578497072] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=2.06 slide=0.006 gripper=(1.983,2.749,1.059) obj=unlocked locked=False
+[INFO] [1786070380.598805856] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=2.16 slide=0.006 gripper=(1.952,2.755,1.059) obj=unlocked locked=False
+[INFO] [1786070381.618051320] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=2.31 slide=0.006 gripper=(1.902,2.757,1.059) obj=unlocked locked=False
+[INFO] [1786070382.638194661] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=2.40 slide=0.006 gripper=(1.871,2.755,1.059) obj=unlocked locked=False
+[INFO] [1786070383.657950105] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=2.51 slide=0.006 gripper=(1.836,2.749,1.059) obj=unlocked locked=False
+[INFO] [1786070384.678616680] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=2.61 slide=0.006 gripper=(1.806,2.740,1.059) obj=unlocked locked=False
+[INFO] [1786070385.698497699] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=2.70 slide=0.006 gripper=(1.778,2.729,1.059) obj=unlocked locked=False
+[INFO] [1786070386.718416143] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=2.79 slide=0.006 gripper=(1.752,2.716,1.059) obj=unlocked locked=False
+[INFO] [1786070387.738890112] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.43) yaw=2.85 slide=0.006 gripper=(1.733,2.705,1.059) obj=unlocked locked=False
+[INFO] [1786070388.758652366] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.42) yaw=2.91 slide=0.006 gripper=(1.718,2.695,1.059) obj=unlocked locked=False
+[INFO] [1786070389.777938388] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.42) yaw=2.95 slide=0.006 gripper=(1.706,2.686,1.059) obj=unlocked locked=False
+[INFO] [1786070390.797787362] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.42) yaw=2.99 slide=0.006 gripper=(1.697,2.679,1.059) obj=unlocked locked=False
+[INFO] [1786070391.818563053] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.42) yaw=3.02 slide=0.006 gripper=(1.688,2.671,1.059) obj=unlocked locked=False
+[INFO] [1786070392.838200875] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.42) yaw=3.04 slide=0.006 gripper=(1.684,2.667,1.059) obj=unlocked locked=False
+[INFO] [1786070393.857998026] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.42) yaw=3.05 slide=0.006 gripper=(1.681,2.664,1.059) obj=unlocked locked=False
+[INFO] [1786070394.878096032] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.91,2.42) yaw=3.06 slide=0.006 gripper=(1.679,2.662,1.059) obj=unlocked locked=False
+[INFO] [1786070395.897986266] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.90,2.43) yaw=3.08 slide=0.006 gripper=(1.670,2.659,1.059) obj=unlocked locked=False
+[INFO] [1786070396.918227482] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.89,2.43) yaw=3.07 slide=0.006 gripper=(1.661,2.660,1.059) obj=unlocked locked=False
+[INFO] [1786070397.938244209] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.87,2.43) yaw=3.07 slide=0.006 gripper=(1.641,2.663,1.059) obj=unlocked locked=False
+[INFO] [1786070398.958075723] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.83,2.43) yaw=3.06 slide=0.006 gripper=(1.602,2.667,1.059) obj=unlocked locked=False
+[INFO] [1786070399.978434847] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.80,2.43) yaw=3.06 slide=0.006 gripper=(1.572,2.669,1.059) obj=unlocked locked=False
+[INFO] [1786070400.999062369] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.75,2.44) yaw=3.06 slide=0.006 gripper=(1.519,2.674,1.059) obj=unlocked locked=False
+[INFO] [1786070402.017948455] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.70,2.44) yaw=3.06 slide=0.006 gripper=(1.469,2.678,1.059) obj=unlocked locked=False
+[INFO] [1786070403.038160369] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.66,2.44) yaw=3.06 slide=0.006 gripper=(1.432,2.681,1.059) obj=unlocked locked=False
+[INFO] [1786070404.058361299] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.61,2.45) yaw=3.06 slide=0.006 gripper=(1.382,2.685,1.059) obj=unlocked locked=False
+[INFO] [1786070405.079281311] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.54,2.45) yaw=3.06 slide=0.006 gripper=(1.311,2.690,1.059) obj=unlocked locked=False
+[INFO] [1786070406.098851362] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.47,2.46) yaw=3.06 slide=0.006 gripper=(1.239,2.695,1.059) obj=unlocked locked=False
+[INFO] [1786070407.118565736] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.40,2.46) yaw=3.07 slide=0.006 gripper=(1.170,2.698,1.059) obj=unlocked locked=False
+[INFO] [1786070408.137797818] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.35,2.47) yaw=3.08 slide=0.006 gripper=(1.115,2.701,1.059) obj=unlocked locked=False
+[INFO] [1786070409.158499666] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.28,2.47) yaw=3.08 slide=0.006 gripper=(1.046,2.704,1.059) obj=unlocked locked=False
+[INFO] [1786070410.178753339] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.21,2.48) yaw=3.09 slide=0.006 gripper=(0.975,2.705,1.059) obj=unlocked locked=False
+[INFO] [1786070411.198051828] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.15,2.48) yaw=3.10 slide=0.006 gripper=(0.913,2.706,1.059) obj=unlocked locked=False
+[INFO] [1786070412.218695353] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.12,2.48) yaw=3.11 slide=0.006 gripper=(0.873,2.705,1.059) obj=unlocked locked=False
+[INFO] [1786070413.237926466] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.07,2.48) yaw=3.12 slide=0.006 gripper=(0.827,2.705,1.059) obj=unlocked locked=False
+[INFO] [1786070414.258407444] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.04,2.48) yaw=3.12 slide=0.006 gripper=(0.799,2.706,1.059) obj=unlocked locked=False
+[INFO] [1786070415.278144709] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(1.01,2.48) yaw=3.12 slide=0.006 gripper=(0.766,2.706,1.059) obj=unlocked locked=False
+[INFO] [1786070416.298549092] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.99,2.48) yaw=3.12 slide=0.006 gripper=(0.745,2.707,1.059) obj=unlocked locked=False
+[INFO] [1786070417.317855173] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.97,2.48) yaw=3.12 slide=0.006 gripper=(0.725,2.708,1.059) obj=unlocked locked=False
+[INFO] [1786070418.337910515] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.95,2.48) yaw=3.12 slide=0.006 gripper=(0.707,2.708,1.059) obj=unlocked locked=False
+[INFO] [1786070419.338715973] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.94,2.48) yaw=3.12 slide=0.006 gripper=(0.695,2.708,1.059) obj=unlocked locked=False
+[INFO] [1786070420.358298600] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.92,2.48) yaw=3.12 slide=0.006 gripper=(0.680,2.709,1.059) obj=unlocked locked=False
+[INFO] [1786070421.378456267] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.92,2.48) yaw=3.12 slide=0.006 gripper=(0.671,2.709,1.059) obj=unlocked locked=False
+[INFO] [1786070422.397988974] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.91,2.48) yaw=3.09 slide=0.006 gripper=(0.667,2.715,1.059) obj=unlocked locked=False
+[INFO] [1786070423.417747228] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.49) yaw=2.98 slide=0.006 gripper=(0.691,2.741,1.059) obj=unlocked locked=False
+[INFO] [1786070424.437846575] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.49) yaw=2.85 slide=0.006 gripper=(0.725,2.767,1.059) obj=unlocked locked=False
+[INFO] [1786070425.458078087] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.49) yaw=2.65 slide=0.006 gripper=(0.784,2.795,1.059) obj=unlocked locked=False
+[INFO] [1786070426.478838443] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.49) yaw=2.51 slide=0.006 gripper=(0.829,2.809,1.059) obj=unlocked locked=False
+[INFO] [1786070427.498232744] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.49) yaw=2.36 slide=0.006 gripper=(0.879,2.816,1.059) obj=unlocked locked=False
+[INFO] [1786070428.518041001] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.48) yaw=2.21 slide=0.006 gripper=(0.926,2.815,1.059) obj=unlocked locked=False
+[INFO] [1786070429.538074164] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.48) yaw=2.01 slide=0.006 gripper=(0.992,2.803,1.059) obj=unlocked locked=False
+[INFO] [1786070430.558768754] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.48) yaw=1.83 slide=0.006 gripper=(1.050,2.781,1.059) obj=unlocked locked=False
+[INFO] [1786070431.578201196] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.48) yaw=1.69 slide=0.006 gripper=(1.090,2.757,1.059) obj=unlocked locked=False
+[INFO] [1786070432.598563563] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.48) yaw=1.59 slide=0.006 gripper=(1.116,2.737,1.059) obj=unlocked locked=False
+[INFO] [1786070433.618926247] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.48) yaw=1.53 slide=0.006 gripper=(1.130,2.724,1.059) obj=unlocked locked=False
+[INFO] [1786070434.638384102] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.48) yaw=1.48 slide=0.006 gripper=(1.142,2.712,1.059) obj=unlocked locked=False
+[INFO] [1786070435.657856817] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.48) yaw=1.45 slide=0.006 gripper=(1.149,2.704,1.059) obj=unlocked locked=False
+[INFO] [1786070436.678148722] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.48) yaw=1.43 slide=0.006 gripper=(1.154,2.699,1.059) obj=unlocked locked=False
+[INFO] [1786070437.698282824] [supermarket_sorting_task_one_client]: phase=nav->shelf sub=0 base=(0.90,2.48) yaw=1.41 slide=0.006 gripper=(1.157,2.695,1.059) obj=unlocked locked=False
+[INFO] [1786070438.717856028] [supermarket_sorting_task_one_client]: phase=deploy-arm sub=0 base=(0.90,2.48) yaw=1.40 slide=0.019 gripper=(1.159,2.693,1.046) obj=unlocked locked=False
+[INFO] [1786070439.018063905] [supermarket_sorting_task_one_client]: [perception] kele locked from vision: raw=[0.919 3.18  0.923] OBJECT=[0.924 3.206 0.923]  CREEP_STOP_Y=3.2408  samples=6
+[WARN] [1786070439.019200253] [supermarket_sorting_task_one_client]: IK rejected: reason=ik_returned_empty diagnostics={} world=[0.913 2.986 0.913] fp=[0.497 0.073 0.913] (arm holds)
+[INFO] [1786070439.037854564] [supermarket_sorting_task_one_client]: [perception] waiting for kele detections (1/5)
+[INFO] [1786070439.217828672] [supermarket_sorting_task_one_client]: [perception] kele locked from vision: raw=[0.92  3.191 0.913] OBJECT=[0.924 3.217 0.913]  CREEP_STOP_Y=3.2520  samples=5
+[WARN] [1786070439.219338102] [supermarket_sorting_task_one_client]: IK rejected: reason=ik_returned_empty diagnostics={} world=[0.913 2.997 0.903] fp=[0.508 0.075 0.903] (arm holds)
+[INFO] [1786070439.417603521] [supermarket_sorting_task_one_client]: [perception] kele locked from vision: raw=[0.92  3.191 0.913] OBJECT=[0.924 3.217 0.913]  CREEP_STOP_Y=3.2520  samples=5
+[WARN] [1786070439.418725559] [supermarket_sorting_task_one_client]: IK rejected: reason=ik_returned_empty diagnostics={} world=[0.913 2.997 0.903] fp=[0.508 0.075 0.903] (arm holds)
+[INFO] [1786070439.597836220] [supermarket_sorting_task_one_client]: [perception] kele locked from vision: raw=[0.921 3.201 0.928] OBJECT=[0.925 3.228 0.928]  CREEP_STOP_Y=3.2625  samples=5
+[INFO] [1786070439.738439372] [supermarket_sorting_task_one_client]: phase=deploy-arm sub=0 base=(0.90,2.48) yaw=1.40 slide=0.095 gripper=(1.159,2.693,0.969) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070440.017973894] [supermarket_sorting_task_one_client]: [deploy] waiting: slide_err=0.010 joint_err=3.252 cart_err=0.376 rot_err=2.081
+[INFO] [1786070440.758687109] [supermarket_sorting_task_one_client]: phase=deploy-arm sub=0 base=(0.90,2.48) yaw=1.39 slide=0.103 gripper=(0.893,2.896,1.050) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070441.037931668] [supermarket_sorting_task_one_client]: [deploy] waiting: slide_err=0.007 joint_err=1.686 cart_err=0.162 rot_err=1.317
+[INFO] [1786070441.778206253] [supermarket_sorting_task_one_client]: phase=deploy-arm sub=0 base=(0.90,2.48) yaw=1.39 slide=0.104 gripper=(0.858,3.050,1.037) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070442.058080556] [supermarket_sorting_task_one_client]: [deploy] waiting: slide_err=0.005 joint_err=0.690 cart_err=0.123 rot_err=0.584
+[INFO] [1786070442.798196219] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.90,2.48) yaw=1.40 slide=0.107 gripper=(0.875,2.991,0.876) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070443.818319400] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.90,2.49) yaw=1.39 slide=0.108 gripper=(0.868,3.014,0.891) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070444.838112822] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.90,2.50) yaw=1.39 slide=0.110 gripper=(0.873,3.022,0.889) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070445.858032352] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.91,2.50) yaw=1.38 slide=0.111 gripper=(0.877,3.029,0.888) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070446.878369439] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.91,2.51) yaw=1.38 slide=0.112 gripper=(0.880,3.038,0.887) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070447.898331204] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.91,2.52) yaw=1.38 slide=0.113 gripper=(0.882,3.047,0.886) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070448.918774553] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.91,2.53) yaw=1.38 slide=0.113 gripper=(0.883,3.054,0.885) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070449.938000774] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.91,2.54) yaw=1.38 slide=0.114 gripper=(0.885,3.063,0.885) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070450.958072470] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.91,2.55) yaw=1.38 slide=0.115 gripper=(0.886,3.072,0.884) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070451.978498867] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.92,2.55) yaw=1.38 slide=0.115 gripper=(0.888,3.079,0.884) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070452.998484034] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.92,2.56) yaw=1.38 slide=0.115 gripper=(0.889,3.088,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070454.018480855] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.92,2.57) yaw=1.38 slide=0.116 gripper=(0.891,3.097,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070455.039526256] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.92,2.58) yaw=1.38 slide=0.116 gripper=(0.892,3.103,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070456.058110774] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.92,2.59) yaw=1.38 slide=0.116 gripper=(0.894,3.112,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070457.078322543] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.92,2.60) yaw=1.38 slide=0.116 gripper=(0.896,3.122,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070458.098279907] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.93,2.60) yaw=1.38 slide=0.116 gripper=(0.897,3.129,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070459.099461904] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.93,2.61) yaw=1.38 slide=0.116 gripper=(0.899,3.137,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070460.118332996] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.93,2.62) yaw=1.38 slide=0.116 gripper=(0.901,3.147,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070461.138919393] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.93,2.63) yaw=1.38 slide=0.116 gripper=(0.902,3.155,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070462.158017219] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.93,2.64) yaw=1.38 slide=0.116 gripper=(0.904,3.162,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070463.178286508] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.93,2.65) yaw=1.38 slide=0.116 gripper=(0.906,3.171,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070464.198518463] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.94,2.65) yaw=1.38 slide=0.116 gripper=(0.907,3.180,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070465.218222252] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.94,2.66) yaw=1.38 slide=0.116 gripper=(0.909,3.187,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070466.238407183] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.94,2.67) yaw=1.38 slide=0.116 gripper=(0.910,3.196,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070467.258424210] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.94,2.68) yaw=1.38 slide=0.116 gripper=(0.912,3.205,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070468.278208082] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.94,2.69) yaw=1.38 slide=0.116 gripper=(0.913,3.211,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070469.298318653] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.94,2.69) yaw=1.38 slide=0.116 gripper=(0.915,3.221,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070470.318180891] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.94,2.70) yaw=1.38 slide=0.116 gripper=(0.917,3.230,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070471.338731545] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.95,2.71) yaw=1.38 slide=0.116 gripper=(0.919,3.239,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070472.358035653] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.95,2.72) yaw=1.38 slide=0.116 gripper=(0.920,3.246,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070473.378438413] [supermarket_sorting_task_one_client]: phase=creep-in sub=0 base=(0.95,2.73) yaw=1.38 slide=0.116 gripper=(0.922,3.255,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070474.398037747] [supermarket_sorting_task_one_client]: phase=close sub=0 base=(0.95,2.74) yaw=1.38 slide=0.116 gripper=(0.924,3.263,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070475.418191911] [supermarket_sorting_task_one_client]: phase=lift sub=0 base=(0.95,2.74) yaw=1.38 slide=0.116 gripper=(0.923,3.267,0.883) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070476.437882902] [supermarket_sorting_task_one_client]: phase=retreat sub=0 base=(0.95,2.74) yaw=1.38 slide=0.070 gripper=(0.924,3.270,0.932) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070477.457868054] [supermarket_sorting_task_one_client]: phase=retreat sub=0 base=(0.95,2.73) yaw=1.38 slide=0.069 gripper=(0.922,3.251,0.929) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070478.477947933] [supermarket_sorting_task_one_client]: phase=retreat sub=0 base=(0.94,2.70) yaw=1.38 slide=0.068 gripper=(0.918,3.230,0.929) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070479.498164993] [supermarket_sorting_task_one_client]: phase=retreat sub=0 base=(0.94,2.68) yaw=1.38 slide=0.067 gripper=(0.913,3.203,0.930) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070480.518187033] [supermarket_sorting_task_one_client]: phase=retreat sub=0 base=(0.93,2.65) yaw=1.38 slide=0.067 gripper=(0.907,3.172,0.930) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070481.538250016] [supermarket_sorting_task_one_client]: phase=retreat sub=0 base=(0.93,2.62) yaw=1.38 slide=0.067 gripper=(0.902,3.150,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070482.558020828] [supermarket_sorting_task_one_client]: phase=retreat sub=0 base=(0.92,2.59) yaw=1.38 slide=0.067 gripper=(0.896,3.119,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070483.578831900] [supermarket_sorting_task_one_client]: phase=retreat sub=0 base=(0.92,2.57) yaw=1.38 slide=0.067 gripper=(0.891,3.095,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070484.598159450] [supermarket_sorting_task_one_client]: phase=retreat sub=0 base=(0.91,2.54) yaw=1.38 slide=0.066 gripper=(0.886,3.066,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070484.757522012] [supermarket_sorting_task_one_client]: retreat done; task-one baseline complete with grasp retained
+[INFO] [1786070485.618059474] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.52) yaw=1.38 slide=0.066 gripper=(0.881,3.042,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070486.637938561] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.879,3.036,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070487.658189090] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070488.678107026] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070489.698264035] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070490.718019146] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070491.738287290] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070492.758046247] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070493.778318766] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070494.798178052] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070495.817767619] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070496.838146869] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070497.857976664] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070498.879008298] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070499.899259416] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070500.918248747] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070501.938580968] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070502.957964424] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070503.977994856] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070504.998314880] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070506.017962977] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070507.038057291] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070508.058069025] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070509.078630215] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070510.098324161] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070511.118087109] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070512.138298496] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070513.158381727] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070514.178220147] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070515.198140346] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070516.218057438] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+[INFO] [1786070517.238531685] [supermarket_sorting_task_one_client]: phase=done sub=0 base=(0.91,2.51) yaw=1.38 slide=0.066 gripper=(0.878,3.033,0.931) obj=(0.925,3.228,0.928) locked=True
+Traceback (most recent call last):
+  File "/workspace/baseline/client_task_1.py", line 523, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 808, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 805, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/task.py", line 272, in _execute_coroutine_step
+    result = coro.send(None)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 488, in handler
+    await call_coroutine(entity, arg)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 396, in _execute_timer
+    await await_or_execute(tmr.callback)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 110, in await_or_execute
+    return callback(*args)
+  File "/workspace/baseline/client_task_1.py", line 504, in tick
+    self.publish()
+  File "/workspace/baseline/client_task_1.py", line 331, in publish
+    self.desired_cmd_pub.publish(desired)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:389
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/baseline/client_task_1.py", line 532, in <module>
+    main()
+  File "/workspace/baseline/client_task_1.py", line 528, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
+Traceback (most recent call last):
+  File "/workspace/baseline/perception/kele_detect.py", line 215, in main
+    rclpy.spin(node)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 808, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 797, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 780, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+    raise ExternalShutdownException()
+rclpy.executors.ExternalShutdownException
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/workspace/baseline/perception/kele_detect.py", line 224, in <module>
+    main()
+  File "/workspace/baseline/perception/kele_detect.py", line 220, in main
+    rclpy.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+    return context.shutdown()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241

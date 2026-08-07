@@ -1,0 +1,2 @@
+/retail_detect
+/supermarket_sorting_formal_client

@@ -1,0 +1,5 @@
+["crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:server","supermarket_sorting:server"] sha256:eb0b58a600b85910c2e5392852e9268ca6a5aaca02385ab8a0f69981d833c4b2
+["crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:client","supermarket_sorting:client"] sha256:dbe0bfd2c75e34af430e2e79f07c0ab9528d843e6fc6b8ce067216fd28168f0e
+REPOSITORY            TAG       DIGEST                                                                    IMAGE ID       CREATED       SIZE
+supermarket_sorting   server    sha256:eb0b58a600b85910c2e5392852e9268ca6a5aaca02385ab8a0f69981d833c4b2   eb0b58a600b8   10 days ago   37.7GB
+supermarket_sorting   client    sha256:dbe0bfd2c75e34af430e2e79f07c0ab9528d843e6fc6b8ce067216fd28168f0e   dbe0bfd2c75e   10 days ago   24.4GB

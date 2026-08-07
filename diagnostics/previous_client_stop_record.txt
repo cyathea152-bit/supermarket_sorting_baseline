@@ -1,0 +1,11 @@
+旧项目 Client 停止记录
+停止原因：其仍运行旧九类验证代码并直接发布 /cmd_vel，会污染官方固定基线复现。
+命令：docker stop --time 15 supermarket_sorting_client_m3
+结果：
+Flag --time has been deprecated, use --timeout instead
+supermarket_sorting_client_m3
+
+停止后 docker ps：
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+停止后 docker stats：

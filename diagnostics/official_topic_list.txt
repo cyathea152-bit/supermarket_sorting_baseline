@@ -1,0 +1,28 @@
+官方 Client 环境：
+ROS_DOMAIN_ID=99
+PYTHONPATH=/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages
+LD_LIBRARY_PATH=/opt/ros/humble/lib/x86_64-linux-gnu:/opt/ros/humble/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
+RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+
+官方 Topic 列表：
+/cmd_vel
+/head_camera/aligned_depth_to_color/camera_info
+/head_camera/aligned_depth_to_color/image_raw
+/head_camera/color/camera_info
+/head_camera/color/image_raw
+/head_forward_position_controller/commands
+/joint_states
+/left_arm_forward_position_controller/commands
+/left_camera/color/camera_info
+/left_camera/color/image_raw
+/parameter_events
+/right_arm_forward_position_controller/commands
+/right_camera/color/camera_info
+/right_camera/color/image_raw
+/rosout
+/slamware_ros_sdk_server_node/odom
+/slamware_ros_sdk_server_node/scan
+/spine_forward_position_controller/commands
+/supermarket_sorting/task
+/tf
+/tf_static

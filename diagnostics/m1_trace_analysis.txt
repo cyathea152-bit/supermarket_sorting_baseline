@@ -1,0 +1,11 @@
+records: 14780
+states: {'RECOVERABLE_STOP': 267, 'RUNNING': 14513}
+stop_reasons: {'no_command': 8, '<none>': 14513, 'command_timeout': 259}
+minimum_timeout_age_sec: 0.2602384090423584
+timeout_zero_with_nonzero_desired_records: 193
+max_abs_published_linear_x: 0.45
+max_abs_published_angular_z: 1.2
+all_velocity_fields_finite: True
+state_transitions: {'RECOVERABLE_STOP->RUNNING': 2, 'RUNNING->RECOVERABLE_STOP': 2}
+first_sequence: 1
+last_sequence: 14780

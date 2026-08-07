@@ -1,0 +1,7 @@
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD
+root                46965               46941               0                   08:58               ?                   00:00:00            sleep infinity
+root                50320               46941               0                   09:09               ?                   00:00:00            bash -lc cd /workspace/baseline && SUPERMARKET_STRICT_FORMAL_COUNT=0 SUPERMARKET_CLIENT_WEIGHTS=/workspace/baseline/weights/retail_9class.pt SUPERMARKET_DETECTOR_DEVICE=auto ./scripts/run_client.sh > /tmp/m7_client.log 2>&1
+root                50328               50320               0                   09:09               ?                   00:00:00            bash ./scripts/run_client.sh
+root                50354               50328               99                  09:09               ?                   02:43:31            python3 -m perception.retail_detect --weights /workspace/baseline/weights/retail_9class.pt --device auto --confidence 0.30
+root                50355               50328               49                  09:09               ?                   00:21:41            python3 client_main.py
+root                60712               46965               2                   09:52               ?                   00:00:02            /usr/bin/python3 -c from ros2cli.daemon.daemonize import main; main() --name ros2-daemon --ros-domain-id 99 --rmw-implementation rmw_cyclonedds_cpp

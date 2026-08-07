@@ -1,0 +1,20 @@
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 1
+
+Node name: supermarket_sorting_formal_client
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Endpoint type: PUBLISHER
+GID: 01.10.2e.8e.27.7c.fd.62.d7.b9.87.91.00.00.14.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): KEEP_LAST (5)
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 0
+

@@ -1,0 +1,49 @@
+Baseline 测试发现与执行结果
+日期：2026-08-07（Asia/Shanghai）
+
+测试发现：
+  未找到 test*.py、*_test.py、pytest.ini、pyproject.toml、setup.cfg、
+  package.xml 或 CMakeLists.txt。
+  仓库测试数量：0。
+
+宿主：python3 -m pytest
+  退出码：1
+  /usr/bin/python3: No module named pytest
+
+宿主：colcon test
+  退出码：127
+  zsh: command not found: colcon
+
+宿主：python3 -m unittest discover -v
+  退出码：5
+  Ran 0 tests in 0.000s
+  NO TESTS RAN
+
+官方 Client：python3 -m pytest
+  退出码：5
+  pytest 6.2.5，Python 3.10.12
+  collected 0 items
+  因仓库以只读方式挂载，pytest 尝试建立缓存时产生 2 条警告。
+
+官方 Client：colcon test
+  退出码：127
+  colcon: command not found
+
+官方 Client：python3 -m unittest discover -v
+  退出码：0
+  Ran 0 tests in 0.000s
+  OK
+
+非测试检查：
+  AST 语法解析通过：10 个 Python 文件。
+  kinematics.mmk2_kdl.test() 退出码为 0，但输出：
+    Right Arm Joints:
+    []
+  该函数没有断言，并得到空 IK 结果，因此只能算 smoke/示例执行，不能计为测试通过。
+
+未运行：
+  - scripts/run_baseline.sh：这是机器人应用而不是测试；在用户已有仿真中运行会发布运动命令。
+  - 干净的官方 Server/Baseline 仿真：当前已有自定义 Server 运行并占用大部分显存，本轮没有停止或干扰它。
+
+后续要求：
+  算法修改前应补充确定性单元测试。在 GPU 空闲时，应按 README 精确启动 Server/Client；仅在有意隔离的仿真运行中执行 scripts/run_baseline.sh。代码可导入和 Topic 可见均不能表述为任务通过。

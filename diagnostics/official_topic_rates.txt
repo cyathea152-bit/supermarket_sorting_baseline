@@ -1,0 +1,201 @@
+官方 Server Topic 连续频率测量
+每项命令使用 timeout 35s；退出码 124 表示按计划到达测量时限。
+
+===== /slamware_ros_sdk_server_node/scan =====
+average rate: 2.549
+	min: 0.302s max: 0.450s std dev: 0.06168s window: 4
+average rate: 2.593
+	min: 0.302s max: 0.475s std dev: 0.06703s window: 7
+average rate: 2.628
+	min: 0.302s max: 0.475s std dev: 0.06618s window: 10
+average rate: 2.640
+	min: 0.302s max: 0.475s std dev: 0.06769s window: 13
+average rate: 2.647
+	min: 0.302s max: 0.476s std dev: 0.06871s window: 16
+average rate: 2.650
+	min: 0.302s max: 0.477s std dev: 0.06941s window: 19
+average rate: 2.639
+	min: 0.299s max: 0.534s std dev: 0.07519s window: 22
+average rate: 2.631
+	min: 0.299s max: 0.534s std dev: 0.07891s window: 25
+average rate: 2.636
+	min: 0.299s max: 0.534s std dev: 0.07908s window: 28
+average rate: 2.645
+	min: 0.299s max: 0.534s std dev: 0.07864s window: 31
+average rate: 2.646
+	min: 0.299s max: 0.534s std dev: 0.07845s window: 34
+average rate: 2.645
+	min: 0.299s max: 0.534s std dev: 0.08040s window: 37
+average rate: 2.645
+	min: 0.297s max: 0.534s std dev: 0.08211s window: 40
+average rate: 2.647
+	min: 0.297s max: 0.534s std dev: 0.08216s window: 43
+average rate: 2.648
+	min: 0.297s max: 0.534s std dev: 0.08214s window: 46
+average rate: 2.647
+	min: 0.297s max: 0.534s std dev: 0.08272s window: 49
+average rate: 2.655
+	min: 0.297s max: 0.534s std dev: 0.08149s window: 52
+average rate: 2.654
+	min: 0.297s max: 0.534s std dev: 0.08077s window: 55
+average rate: 2.654
+	min: 0.297s max: 0.534s std dev: 0.08086s window: 58
+average rate: 2.653
+	min: 0.297s max: 0.534s std dev: 0.08122s window: 61
+average rate: 2.653
+	min: 0.297s max: 0.534s std dev: 0.08148s window: 64
+average rate: 2.654
+	min: 0.297s max: 0.534s std dev: 0.08197s window: 67
+average rate: 2.654
+	min: 0.297s max: 0.534s std dev: 0.08220s window: 70
+average rate: 2.656
+	min: 0.297s max: 0.534s std dev: 0.08260s window: 73
+average rate: 2.655
+	min: 0.297s max: 0.534s std dev: 0.08242s window: 76
+average rate: 2.657
+	min: 0.297s max: 0.534s std dev: 0.08206s window: 79
+average rate: 2.658
+	min: 0.297s max: 0.534s std dev: 0.08159s window: 82
+average rate: 2.657
+	min: 0.297s max: 0.534s std dev: 0.08140s window: 85
+average rate: 2.657
+	min: 0.297s max: 0.534s std dev: 0.08167s window: 88
+
+===== /slamware_ros_sdk_server_node/odom =====
+average rate: 23.995
+	min: 0.034s max: 0.050s std dev: 0.00230s window: 25
+average rate: 23.995
+	min: 0.028s max: 0.055s std dev: 0.00331s window: 49
+average rate: 23.999
+	min: 0.028s max: 0.055s std dev: 0.00305s window: 74
+average rate: 23.999
+	min: 0.028s max: 0.055s std dev: 0.00295s window: 98
+average rate: 24.000
+	min: 0.025s max: 0.058s std dev: 0.00352s window: 123
+average rate: 24.001
+	min: 0.016s max: 0.067s std dev: 0.00436s window: 148
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00408s window: 172
+average rate: 23.999
+	min: 0.016s max: 0.067s std dev: 0.00421s window: 196
+average rate: 23.999
+	min: 0.016s max: 0.067s std dev: 0.00402s window: 221
+average rate: 23.983
+	min: 0.016s max: 0.067s std dev: 0.00392s window: 245
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00379s window: 270
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00365s window: 295
+average rate: 23.998
+	min: 0.016s max: 0.067s std dev: 0.00357s window: 319
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00375s window: 344
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00367s window: 369
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00358s window: 393
+average rate: 23.990
+	min: 0.016s max: 0.067s std dev: 0.00353s window: 417
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00357s window: 442
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00350s window: 467
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00346s window: 492
+average rate: 23.997
+	min: 0.016s max: 0.067s std dev: 0.00343s window: 516
+average rate: 23.992
+	min: 0.016s max: 0.067s std dev: 0.00338s window: 541
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00332s window: 566
+average rate: 23.999
+	min: 0.016s max: 0.067s std dev: 0.00335s window: 591
+average rate: 23.994
+	min: 0.016s max: 0.067s std dev: 0.00330s window: 615
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00326s window: 640
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00325s window: 664
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00320s window: 689
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00317s window: 713
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00323s window: 737
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00330s window: 762
+average rate: 23.998
+	min: 0.016s max: 0.067s std dev: 0.00326s window: 786
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00326s window: 811
+
+===== /joint_states =====
+average rate: 23.995
+	min: 0.035s max: 0.049s std dev: 0.00195s window: 25
+average rate: 23.993
+	min: 0.034s max: 0.049s std dev: 0.00228s window: 50
+average rate: 23.999
+	min: 0.016s max: 0.067s std dev: 0.00500s window: 75
+average rate: 23.998
+	min: 0.016s max: 0.067s std dev: 0.00451s window: 99
+average rate: 23.953
+	min: 0.016s max: 0.067s std dev: 0.00437s window: 123
+average rate: 24.001
+	min: 0.016s max: 0.067s std dev: 0.00454s window: 148
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00447s window: 172
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00451s window: 197
+average rate: 24.001
+	min: 0.016s max: 0.067s std dev: 0.00444s window: 222
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00422s window: 246
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00411s window: 271
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00394s window: 295
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00382s window: 320
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00404s window: 345
+average rate: 23.999
+	min: 0.016s max: 0.067s std dev: 0.00391s window: 369
+average rate: 23.999
+	min: 0.016s max: 0.067s std dev: 0.00408s window: 393
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00400s window: 418
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00395s window: 442
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00388s window: 467
+average rate: 24.001
+	min: 0.016s max: 0.067s std dev: 0.00382s window: 492
+average rate: 24.001
+	min: 0.016s max: 0.067s std dev: 0.00395s window: 516
+average rate: 23.994
+	min: 0.016s max: 0.067s std dev: 0.00390s window: 540
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00404s window: 565
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00406s window: 589
+average rate: 23.990
+	min: 0.016s max: 0.067s std dev: 0.00401s window: 613
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00396s window: 638
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00397s window: 663
+average rate: 23.996
+	min: 0.016s max: 0.067s std dev: 0.00396s window: 687
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00392s window: 712
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00394s window: 737
+average rate: 24.000
+	min: 0.016s max: 0.067s std dev: 0.00390s window: 761
+average rate: 23.973
+	min: 0.016s max: 0.079s std dev: 0.00407s window: 786
+average rate: 24.000
+	min: 0.004s max: 0.079s std dev: 0.00424s window: 811
+
+===== /head_camera/color/image_raw =====
+
