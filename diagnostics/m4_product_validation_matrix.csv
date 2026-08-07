@@ -1,0 +1,10 @@
+kind,perception_available,perception_validated,grasp_profile,grasp_validated,L1,L2,L3,delivery_validated,notes
+kele,true,true,cylindrical_bottle,false,false,false,false,false,"公开 kele.pt 已完成真实检测；固定场景抓取动作完成且公开图像显示夹爪包围商品，但缺少独立多传感器抓取确认，不升级 VALIDATED"
+sanmingzhi,false,false,boxed_food,false,false,false,false,false,"无公开视觉权重；仅有 UNTESTED 配置"
+heweidao,false,false,cup_container,false,false,false,false,false,"无公开视觉权重；仅有 UNTESTED 配置"
+shupian,false,false,flexible_bag,false,false,false,false,false,"无公开视觉权重；仅有 UNTESTED 配置"
+zhijin,false,false,soft_box,false,false,false,false,false,"无公开视觉权重；仅有 UNTESTED 配置"
+maidong,false,false,cylindrical_bottle,false,false,false,false,false,"无公开视觉权重；仅有 UNTESTED 配置"
+kouxiangtang,false,false,small_box,false,false,false,false,false,"无公开视觉权重；仅有 UNTESTED 配置"
+pingguo,false,false,round_fruit,false,false,false,false,false,"无公开视觉权重；仅有 UNTESTED 配置"
+chengzi,false,false,round_fruit,false,false,false,false,false,"无公开视觉权重；仅有 UNTESTED 配置"

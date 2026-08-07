@@ -1,0 +1,21 @@
+M4 pre-existing regression audit
+Date: 2026-08-07
+Container: supermarket_sorting_client_m4_task
+Command: source /opt/ros/humble/setup.bash && cd /workspace/baseline && PYTHONPYCACHEPREFIX=/tmp/m4_preexisting_pycache python3 -m pytest -q
+
+........................................................................ [ 72%]
+...........................                                              [100%]
+=============================== warnings summary ===============================
+../../usr/lib/python3/dist-packages/_pytest/cacheprovider.py:428
+  Warning: could not create cache path /workspace/baseline/.pytest_cache/v/cache/nodeids
+../../usr/lib/python3/dist-packages/_pytest/stepwise.py:49
+  Warning: could not create cache path /workspace/baseline/.pytest_cache/v/cache/stepwise
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+99 passed, 2 warnings in 6.70s
+
+GPU audit in the same official Client:
+nvidia-smi: NVIDIA GeForce RTX 5060 Laptop GPU, driver 595.71.05
+torch: 2.7.1+cu128
+cuda runtime: 12.8
+cuda available: True
+compute: (512, 512)

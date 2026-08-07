@@ -1,0 +1,2 @@
+run_prefix,seed,target_id,kind,aruco_id,shelf,layer,column,detection_confidence,pose_samples,navigation_time_sec,grasp_attempts,grasp_result,delivery_slot,delivery_result,cycle_time_sec,collision_count,drop_detected,failure_reason
+run_m4_fixed_arm_feed_v4,fixed,product_032,kele,unknown,unknown,unknown,unknown,not_recorded,"~255",1,UNCERTAIN,none,NOT_RUN,"~265",not_observable,not_observable,"GRASP_MULTI_SENSOR_CONFIRMATION_MISSING;DELIVERY_PLATFORM_POSE_UNKNOWN"
