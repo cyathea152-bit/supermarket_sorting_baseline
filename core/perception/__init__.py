@@ -8,6 +8,8 @@ from core.perception.object_pose import (
     ObjectPoseEstimator,
     PoseEstimateResult,
 )
+from core.perception.detector import ProductDetector, YoloProductDetector, detections_from_records
+from core.perception.support import PerceptionSupportMatrix, ProductSupport, inspect_public_models
 
 __all__ = [
     "ArucoDetector",
@@ -18,4 +20,10 @@ __all__ = [
     "ObjectPose",
     "ObjectPoseEstimator",
     "PoseEstimateResult",
+    "ProductDetector",
+    "YoloProductDetector",
+    "detections_from_records",
+    "PerceptionSupportMatrix",
+    "ProductSupport",
+    "inspect_public_models",
 ]

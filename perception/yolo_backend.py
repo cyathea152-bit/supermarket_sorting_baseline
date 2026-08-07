@@ -73,7 +73,12 @@ class YoloBackend:
         return torch.device("cpu")
 
     def detect(self, rgb: np.ndarray) -> list[dict]:
-        results = self.model(rgb, verbose=False)[0]
+        import torch
+
+        # Keep the loaded model reusable and prevent autograd graphs from
+        # accumulating across the RGB callback.
+        with torch.inference_mode():
+            results = self.model(rgb, verbose=False)[0]
         detections = []
         for box in results.boxes:
             confidence = float(box.conf.item())
