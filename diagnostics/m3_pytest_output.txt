@@ -1,0 +1,25 @@
+M3 final regression in the official Client image
+Date: 2026-08-07
+Container: supermarket_sorting_client_m3_task
+Image: supermarket_sorting:client
+
+Command:
+docker exec supermarket_sorting_client_m3_task bash -lc \
+  'source /opt/ros/humble/setup.bash && cd /workspace/baseline && \
+   PYTHONPYCACHEPREFIX=/tmp/m3_pycache python3 -m pytest -q'
+
+........................................................................ [ 72%]
+...........................                                              [100%]
+=============================== warnings summary ===============================
+../../usr/lib/python3/dist-packages/_pytest/cacheprovider.py:428
+  Warning: could not create cache path /workspace/baseline/.pytest_cache/v/cache/nodeids
+
+../../usr/lib/python3/dist-packages/_pytest/stepwise.py:49
+  Warning: could not create cache path /workspace/baseline/.pytest_cache/v/cache/stepwise
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+99 passed, 2 warnings in 6.69s
+
+Result: PASS
+The two warnings are expected because the repository is mounted read-only in the
+official Client; bytecode was redirected to /tmp and no test failed.
