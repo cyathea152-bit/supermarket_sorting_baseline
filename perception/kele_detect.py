@@ -36,6 +36,7 @@ import cv2
 from scipy.spatial.transform import Rotation
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from cv_bridge import CvBridge
 from sensor_msgs.msg import Image, CameraInfo, JointState
@@ -213,11 +214,12 @@ def main():
                           confidence=args.confidence)
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == "__main__":

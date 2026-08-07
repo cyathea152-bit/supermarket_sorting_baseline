@@ -10,7 +10,7 @@ Subscribes:
   /slamware_ros_sdk_server_node/odom   (nav_msgs/Odometry)  base pose in world
   /joint_states                        (sensor_msgs/JointState) 17 joints
 Publishes:
-  /cmd_vel, /spine.../commands, /head.../commands,
+  /baseline/cmd_vel_desired, /spine.../commands, /head.../commands,
   /{left,right}_arm_forward_position_controller/commands
 """
 import math
@@ -18,8 +18,9 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import TwistStamped
 from std_msgs.msg import Float64MultiArray
 from collections import deque
 
@@ -138,7 +139,8 @@ class TaskOneClient(Node):
         # gains
         self.pos_tol, self.turn_tol = 0.06, 0.03
         self.max_lin, self.max_ang = 0.45, 1.2
-        # velocity ramping (acceleration limits) so /cmd_vel never jumps -> smooth motion
+        # velocity ramping keeps the desired command smooth; the independent
+        # supervisor is the final authority for acceleration and /cmd_vel.
         self.rate_hz = 50.0
         self.dt = 1.0 / self.rate_hz
         self.max_lin_acc, self.max_ang_acc = 0.8, 5.0   # m/s^2, rad/s^2
@@ -146,7 +148,9 @@ class TaskOneClient(Node):
         self.cur_lin = self.cur_ang = 0.0               # ramped (actually published)
 
         # io
-        self.cmd_vel_pub = self.create_publisher(Twist, "/cmd_vel", 5)
+        self.desired_cmd_pub = self.create_publisher(
+            TwistStamped, "/baseline/cmd_vel_desired", 5
+        )
         self.spine_pub = self.create_publisher(Float64MultiArray, "/spine_forward_position_controller/commands", 5)
         self.head_pub = self.create_publisher(Float64MultiArray, "/head_forward_position_controller/commands", 5)
         self.larm_pub = self.create_publisher(Float64MultiArray, "/left_arm_forward_position_controller/commands", 5)
@@ -320,10 +324,12 @@ class TaskOneClient(Node):
 
     # ---- publishing ----
     def publish(self):
-        tw = Twist()
-        tw.linear.x = float(self.tc[0])
-        tw.angular.z = float(self.tc[1])
-        self.cmd_vel_pub.publish(tw)
+        desired = TwistStamped()
+        desired.header.stamp = self.get_clock().now().to_msg()
+        desired.header.frame_id = "base_footprint"
+        desired.twist.linear.x = float(self.tc[0])
+        desired.twist.angular.z = float(self.tc[1])
+        self.desired_cmd_pub.publish(desired)
         self.spine_pub.publish(Float64MultiArray(data=[float(self.action[2])]))
         self.head_pub.publish(Float64MultiArray(data=[float(self.action[3]), float(self.action[4])]))
         self.larm_pub.publish(Float64MultiArray(data=[float(x) for x in self.action[5:11]] + [float(self.action[11])]))
@@ -335,7 +341,7 @@ class TaskOneClient(Node):
         self.des_ang = float(np.clip(ang, -self.max_ang, self.max_ang))
 
     def ramp_twist(self):
-        """Acceleration-limit the published velocity so /cmd_vel changes smoothly."""
+        """Acceleration-limit the desired velocity before safety supervision."""
         dl = np.clip(self.des_lin - self.cur_lin, -self.max_lin_acc * self.dt, self.max_lin_acc * self.dt)
         da = np.clip(self.des_ang - self.cur_ang, -self.max_ang_acc * self.dt, self.max_ang_acc * self.dt)
         self.cur_lin += dl
@@ -516,11 +522,12 @@ def main():
     node = TaskOneClient()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == "__main__":
