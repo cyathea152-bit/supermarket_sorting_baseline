@@ -26,6 +26,8 @@ class CameraCalibration:
     def __post_init__(self) -> None:
         matrix = np.asarray(self.matrix, dtype=np.float64)
         distortion = np.asarray(self.distortion, dtype=np.float64).reshape(-1)
+        if distortion.size == 0:
+            distortion = np.zeros(5, dtype=np.float64)
         if matrix.shape != (3, 3) or not np.all(np.isfinite(matrix)):
             raise ValueError("camera matrix must be finite 3x3")
         if matrix[0, 0] <= 0.0 or matrix[1, 1] <= 0.0:
@@ -61,11 +63,22 @@ class TimedFrameTransform:
 class OpenCVArucoDetector(ArucoDetector):
     """Estimate IDs 0..44 with OpenCV and optional fresh camera-to-world TF."""
 
-    def __init__(self, *, marker_length_m: float = DEFAULT_MARKER_LENGTH_M, maximum_transform_age_sec: float = 0.20) -> None:
+    def __init__(
+        self,
+        *,
+        marker_length_m: float = DEFAULT_MARKER_LENGTH_M,
+        maximum_transform_age_sec: float = 0.20,
+        minimum_marker_side_pixels: float = 12.0,
+        maximum_side_ratio: float = 2.0,
+    ) -> None:
         if not math.isfinite(marker_length_m) or marker_length_m <= 0.0:
             raise ValueError("marker length must be finite and positive")
         if not math.isfinite(maximum_transform_age_sec) or maximum_transform_age_sec <= 0.0:
             raise ValueError("maximum transform age must be finite and positive")
+        if not math.isfinite(minimum_marker_side_pixels) or minimum_marker_side_pixels <= 0.0:
+            raise ValueError("minimum marker side must be finite and positive")
+        if not math.isfinite(maximum_side_ratio) or maximum_side_ratio < 1.0:
+            raise ValueError("maximum marker side ratio must be finite and >= 1")
         import cv2
 
         self.cv2 = cv2
@@ -74,8 +87,11 @@ class OpenCVArucoDetector(ArucoDetector):
         self.parameters = cv2.aruco.DetectorParameters()
         self.marker_length_m = float(marker_length_m)
         self.maximum_transform_age_sec = float(maximum_transform_age_sec)
+        self.minimum_marker_side_pixels = float(minimum_marker_side_pixels)
+        self.maximum_side_ratio = float(maximum_side_ratio)
         self.camera: CameraCalibration | None = None
         self.transform: TimedFrameTransform | None = None
+        self.last_pixel_evidence: dict[int, dict[str, object]] = {}
 
     def set_camera_info(self, matrix: np.ndarray, distortion: np.ndarray, *, frame_id: str) -> None:
         self.camera = CameraCalibration(matrix, distortion, frame_id)
@@ -96,6 +112,7 @@ class OpenCVArucoDetector(ArucoDetector):
 
         detector = self.cv2.aruco.ArucoDetector(self.dictionary, self.parameters)
         corners, ids, _ = detector.detectMarkers(frame)
+        self.last_pixel_evidence = {}
         if ids is None or not corners:
             return ()
         _, tvecs, _ = self.cv2.aruco.estimatePoseSingleMarkers(
@@ -106,16 +123,38 @@ class OpenCVArucoDetector(ArucoDetector):
             marker_id = int(marker_id_raw)
             if marker_id not in SUPPORTED_MARKER_IDS:
                 continue
+            image_corners = np.asarray(corners[index], dtype=np.float64).reshape(4, 2)
+            side_lengths = np.linalg.norm(
+                image_corners - np.roll(image_corners, -1, axis=0), axis=1
+            )
+            if not self._pixel_geometry_is_resolved(side_lengths):
+                continue
             camera_xyz = np.asarray(tvecs[index], dtype=np.float64).reshape(3)
             if not np.all(np.isfinite(camera_xyz)) or camera_xyz[2] <= 0.0:
                 continue
             output_xyz, output_frame = self._transform_point(camera_xyz, timestamp)
-            perimeter = float(self.cv2.arcLength(corners[index].reshape(-1, 2), True))
+            perimeter = float(self.cv2.arcLength(image_corners.astype(np.float32), True))
+            self.last_pixel_evidence[marker_id] = {
+                "corners": image_corners.tolist(),
+                "perimeter_pixels": perimeter,
+                "minimum_side_pixels": float(np.min(side_lengths)),
+            }
             scale = max(frame.shape[0], frame.shape[1], 1)
             confidence = float(np.clip(perimeter / (0.20 * scale), 0.0, 1.0))
             pose = ObjectPose(*map(float, output_xyz), output_frame, timestamp, confidence)
             observations.append(MarkerObservation(marker_id, pose, timestamp))
         return tuple(sorted(observations, key=lambda item: item.marker_id))
+
+    def _pixel_geometry_is_resolved(self, side_lengths: np.ndarray) -> bool:
+        side_lengths = np.asarray(side_lengths, dtype=np.float64).reshape(-1)
+        if side_lengths.size != 4 or not np.all(np.isfinite(side_lengths)):
+            return False
+        shortest = float(np.min(side_lengths))
+        longest = float(np.max(side_lengths))
+        return (
+            shortest >= self.minimum_marker_side_pixels
+            and longest / shortest <= self.maximum_side_ratio
+        )
 
     def _transform_point(self, camera_xyz: np.ndarray, timestamp: float) -> tuple[np.ndarray, str]:
         if self.transform is None:

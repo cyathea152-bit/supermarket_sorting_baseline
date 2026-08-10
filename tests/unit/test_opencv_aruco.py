@@ -36,9 +36,31 @@ def test_opencv_aruco_dictionary():
     assert result[0].pose.z > 0.0
 
 
+def test_marker_pixel_evidence_records_resolved_corners():
+    detector = detector_with_camera()
+    detector.detect(synthetic_marker(7), timestamp=1.0, frame_id="camera_optical")
+    evidence = detector.last_pixel_evidence[7]
+    assert len(evidence["corners"]) == 4
+    assert evidence["minimum_side_pixels"] > 100.0
+    assert evidence["perimeter_pixels"] > 400.0
+
+
+def test_degenerate_marker_pixel_geometry_is_rejected():
+    detector = detector_with_camera()
+    assert not detector._pixel_geometry_is_resolved(np.array([27.0, 2.8, 24.0, 3.2]))
+    assert not detector._pixel_geometry_is_resolved(np.array([11.0, 11.0, 11.0, 11.0]))
+    assert detector._pixel_geometry_is_resolved(np.array([12.0, 13.0, 12.5, 13.5]))
+
+
 def test_marker_pose_requires_camera_info():
     with pytest.raises(RuntimeError, match="CAMERA_INFO_REQUIRED"):
         OpenCVArucoDetector().detect(synthetic_marker(), timestamp=1.0, frame_id="camera_optical")
+
+
+def test_empty_distortion_uses_zero_coefficients():
+    detector = OpenCVArucoDetector()
+    detector.set_camera_info(np.eye(3), [], frame_id="camera_optical")
+    assert detector.camera.distortion.shape == (5,)
 
 
 def test_invalid_marker_pose_rejected():
