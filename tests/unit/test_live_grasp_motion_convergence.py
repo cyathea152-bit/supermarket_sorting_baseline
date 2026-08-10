@@ -9,6 +9,7 @@ from tools.execute_live_kele_grasp import (
     carry_status_to_held_after_lift,
     cartesian_pose_error,
     grasp_posture_converged,
+    planned_ee_transform_from_waypoint,
 )
 from tools.validate_live_grasp_ik import (
     calibrated_grasp_center,
@@ -66,6 +67,33 @@ def test_grasp_posture_requires_spine_and_head_alignment():
     assert not grasp_posture_converged({**aligned, "slide_joint": 0.07})
     assert not grasp_posture_converged({**aligned, "head_pitch_joint": -0.14})
     assert not grasp_posture_converged({"slide_joint": 0.11})
+
+
+def test_planned_ee_transform_reconstructs_final_waypoint_pose():
+    waypoint = {
+        "tool_orientation": transform(yaw=0.4)[:3, :3].tolist(),
+        "target_footprint": [0.82, -0.03, 0.94],
+    }
+    result = planned_ee_transform_from_waypoint(waypoint)
+    assert result[:3, :3] == pytest.approx(transform(yaw=0.4)[:3, :3])
+    assert result[:3, 3] == pytest.approx([0.82, -0.03, 0.94])
+    assert result[3] == pytest.approx([0.0, 0.0, 0.0, 1.0])
+
+
+@pytest.mark.parametrize(
+    "waypoint",
+    [
+        {"tool_orientation": np.eye(2).tolist(), "target_footprint": [0.8, 0.0, 0.9]},
+        {"tool_orientation": np.eye(3).tolist(), "target_footprint": [0.8, math.nan, 0.9]},
+        {
+            "tool_orientation": np.diag([1.0, 1.0, -1.0]).tolist(),
+            "target_footprint": [0.8, 0.0, 0.9],
+        },
+    ],
+)
+def test_planned_ee_transform_rejects_invalid_geometry(waypoint):
+    with pytest.raises(ValueError):
+        planned_ee_transform_from_waypoint(waypoint)
 
 
 def test_grasp_center_applies_public_visual_calibration():

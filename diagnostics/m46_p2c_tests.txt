@@ -1,0 +1,13 @@
+M4.6-P2c retry8 自动化回归
+日期：2026-08-10（Asia/Shanghai）
+执行环境：官方 Client 容器 supermarket_sorting_client_m46_retry8
+环境：source /opt/ros/humble/setup.bash
+命令：PYTHONPYCACHEPREFIX=/tmp/m46_retry8_20260810T214452+0800_final_pycache python3 -m pytest -q
+
+........................................................................ [ 32%]
+........................................................................ [ 65%]
+........................................................................ [ 98%]
+...                                                                      [100%]
+219 passed in 8.24s
+
+相对 P2b 的 215 项增加 4 项 planned final EE waypoint 刚体几何校验测试。

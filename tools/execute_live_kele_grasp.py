@@ -114,13 +114,38 @@ def grasp_posture_converged(joint_positions: dict[str, float]) -> bool:
     )
 
 
+def planned_ee_transform_from_waypoint(waypoint: dict) -> np.ndarray:
+    rotation = np.asarray(waypoint["tool_orientation"], dtype=float)
+    translation = np.asarray(waypoint["target_footprint"], dtype=float)
+    if rotation.shape != (3, 3) or translation.shape != (3,):
+        raise ValueError("planned EE waypoint must contain a 3x3 orientation and xyz target")
+    if not np.all(np.isfinite(rotation)) or not np.all(np.isfinite(translation)):
+        raise ValueError("planned EE waypoint must be finite")
+    if not np.allclose(rotation.T @ rotation, np.eye(3), atol=1e-6) or not np.isclose(
+        np.linalg.det(rotation), 1.0, atol=1e-6
+    ):
+        raise ValueError("planned EE tool orientation must be a proper rotation")
+    transform = np.eye(4)
+    transform[:3, :3] = rotation
+    transform[:3, 3] = translation
+    return transform
+
+
 class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
-    def __init__(self, *, minimum_frames: int, output_dir: Path, state_timeout_sec: float) -> None:
+    def __init__(
+        self,
+        *,
+        minimum_frames: int,
+        output_dir: Path,
+        state_timeout_sec: float,
+        stop_after_pregrasp: bool = False,
+    ) -> None:
         super().__init__(minimum_frames=minimum_frames)
         self._node_name = "m46_live_kele_grasp"
         self.output_dir = output_dir
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.state_timeout_sec = float(state_timeout_sec)
+        self.stop_after_pregrasp = bool(stop_after_pregrasp)
         self.bridge = CvBridge()
         self.recorder = GraspEvidenceRecorder(maximum_timestamp_skew_sec=0.05)
         self.alignment_check = PreCloseAlignmentCheck.load(self.gripper_geometry)
@@ -170,7 +195,23 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         self.feed_trajectory = []
         self.preclose_alignment = None
         self.preclose_overlay_path = None
+        self.pregrasp_alignment = None
+        self.pregrasp_overlay_path = None
+        self.pregrasp_review_path = None
+        self.pregrasp_review_ready = False
+        self.latest_marker_pixels = {}
         self.last_feed_guard_status = None
+
+    def marker_cb(self, msg) -> None:
+        payload = json.loads(msg.data)
+        marker_id = int(payload["marker_id"])
+        corners = payload.get("image_corners")
+        if corners is not None:
+            self.latest_marker_pixels[marker_id] = {
+                "timestamp": float(payload["timestamp"]),
+                "corners": corners,
+            }
+        super().marker_cb(msg)
 
     def detection_cb(self, msg) -> None:
         if self.state in {"WAIT_POSTURE", "WAIT_ADMISSION"}:
@@ -317,6 +358,19 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
             self.enter_state("PREGRASP", keyframe="pregrasp.png")
         elif self.state == "PREGRASP" and self.motion_converged():
             if not self.feed_evidence_stable():
+                return
+            alignment, context = self.current_planned_final_alignment()
+            self.pregrasp_alignment = alignment
+            if alignment.status is PreCloseAlignmentStatus.UNCERTAIN:
+                return
+            if not self.save_pregrasp_review(alignment, context):
+                return
+            if alignment.status is PreCloseAlignmentStatus.MISALIGNED:
+                self.finish("UNCERTAIN", "PREGRASP_PREDICTED_FINAL_MISALIGNED")
+                return
+            if self.stop_after_pregrasp:
+                self.pregrasp_review_ready = True
+                self.finish("NOT_RUN", "PREGRASP_REVIEW_READY")
                 return
             self.record_feed_step(0)
             self.waypoint_index = 1
@@ -542,6 +596,50 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         )
         return result, context
 
+    def current_planned_final_alignment(self):
+        context = None
+        if (
+            self.ik_payload is not None
+            and self.last_object_world is not None
+            and self.last_object_timestamp is not None
+            and self.latest_image_timestamp is not None
+        ):
+            public_state = self.time_aligned_public_state(self.last_object_timestamp)
+            if public_state is not None:
+                object_footprint = calibrated_grasp_center(
+                    self.world_to_footprint_at(
+                        self.last_object_world,
+                        public_state["base_xy"],
+                        public_state["base_yaw"],
+                    )
+                )
+                final_waypoint = self.ik_payload["waypoints"][-1]
+                planned_ee_transform = planned_ee_transform_from_waypoint(
+                    final_waypoint
+                )
+                result = self.alignment_check.evaluate(
+                    object_center=object_footprint,
+                    ee_transform=planned_ee_transform,
+                    object_timestamp=self.last_object_timestamp,
+                    evidence_timestamp=self.latest_image_timestamp,
+                )
+                context = {
+                    "object_footprint": object_footprint,
+                    "ee_transform": planned_ee_transform,
+                    "public_state": public_state,
+                }
+                return result, context
+        result = self.alignment_check.evaluate(
+            object_center=None,
+            ee_transform=None,
+            object_timestamp=self.last_object_timestamp,
+            evidence_timestamp=(
+                float(self.latest_image_timestamp)
+                if self.latest_image_timestamp is not None else math.nan
+            ),
+        )
+        return result, context
+
     def feed_evidence_stable(self) -> bool:
         now = (
             float(self.latest_image_timestamp)
@@ -648,6 +746,156 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         if not cv2.imwrite(str(path), overlay):
             return False
         self.preclose_overlay_path = str(path)
+        return True
+
+    def save_pregrasp_review(self, alignment, context) -> bool:
+        if (
+            context is None
+            or self.latest_image is None
+            or self.camera_matrix is None
+            or self.last_detection_bbox is None
+            or self.ik_payload is None
+            or self.last_object_world is None
+            or self.last_object_timestamp is None
+        ):
+            return False
+        marker_id = int(self.ik_payload["target"]["aruco_id"])
+        marker = self.latest_marker_pixels.get(marker_id)
+        if (
+            marker is None
+            or abs(float(marker["timestamp"]) - self.last_object_timestamp)
+            > self.projector.maximum_timestamp_skew_sec
+        ):
+            return False
+        public_state = context["public_state"]
+        ee_transform = context["ee_transform"]
+        object_footprint = context["object_footprint"]
+        predicted = self.gripper_geometry.grasp_center_from_ee(ee_transform)
+        left_finger, right_finger = self.gripper_geometry.finger_inner_positions(
+            ee_transform
+        )
+        base_to_world = footprint_transform_to_world(
+            np.eye(4), public_state["base_xy"], public_state["base_yaw"]
+        )
+
+        def point_to_world(point):
+            return (base_to_world @ np.asarray([*point, 1.0], dtype=float))[:3]
+
+        camera_to_world = self.camera_to_world_from_state(
+            public_state["base_xy"],
+            public_state["base_yaw"],
+            public_state["joint_positions"],
+        )
+        points = {
+            "object": project_world_point(
+                point_to_world(object_footprint), camera_to_world, self.camera_matrix
+            ),
+            "grasp": project_world_point(
+                point_to_world(predicted), camera_to_world, self.camera_matrix
+            ),
+            "left": project_world_point(
+                point_to_world(left_finger), camera_to_world, self.camera_matrix
+            ),
+            "right": project_world_point(
+                point_to_world(right_finger), camera_to_world, self.camera_matrix
+            ),
+        }
+        if any(point is None for point in points.values()):
+            return False
+        overlay = self.latest_image.copy()
+        x0, y0, x1, y1 = self.last_detection_bbox
+        cv2.rectangle(
+            overlay,
+            (int(round(x0)), int(round(y0))),
+            (int(round(x1)), int(round(y1))),
+            (0, 255, 0),
+            2,
+        )
+        bbox_center = (int(round((x0 + x1) * 0.5)), int(round((y0 + y1) * 0.5)))
+        cv2.drawMarker(overlay, bbox_center, (0, 255, 0), cv2.MARKER_CROSS, 18, 2)
+        cv2.circle(overlay, points["object"], 7, (0, 255, 255), 2)
+        cv2.circle(overlay, points["grasp"], 7, (255, 255, 0), 2)
+        cv2.circle(overlay, points["left"], 6, (255, 0, 255), 2)
+        cv2.circle(overlay, points["right"], 6, (255, 0, 255), 2)
+        cv2.line(overlay, points["left"], points["right"], (255, 0, 255), 2)
+        marker_points = np.rint(np.asarray(marker["corners"], dtype=float)).astype(
+            np.int32
+        ).reshape(-1, 1, 2)
+        cv2.polylines(overlay, [marker_points], True, (255, 128, 0), 2)
+        marker_label_point = tuple(int(value) for value in marker_points[0, 0])
+        cv2.putText(
+            overlay,
+            f"aruco={marker_id} slot={self.ik_payload['target']['slot']}",
+            marker_label_point,
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.5,
+            (255, 128, 0),
+            2,
+        )
+        lines = [
+            f"PredictedFinalAlignment={alignment.status.value}",
+            f"depth={alignment.depth_error_m:+.3f}m lateral={alignment.lateral_error_m:+.3f}m",
+            f"height={alignment.height_error_m:+.3f}m displacement={self.displacement_guard.maximum_observed_displacement_m:.3f}m",
+            "green=bbox yellow=object cyan=grasp magenta=finger inner edges",
+        ]
+        color = (
+            (0, 220, 0)
+            if alignment.status is PreCloseAlignmentStatus.ALIGNED else (0, 0, 255)
+        )
+        for index, line in enumerate(lines):
+            cv2.putText(
+                overlay,
+                line,
+                (12, 24 + index * 22),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.52,
+                color,
+                2,
+            )
+        overlay_path = self.output_dir / "pregrasp_overlay.png"
+        if not cv2.imwrite(str(overlay_path), overlay):
+            return False
+        evidence_age = float(self.latest_image_timestamp) - self.last_object_timestamp
+        review = {
+            "stage": "PREGRASP_REVIEW",
+            "review_status": "READY",
+            "alignment_status": alignment.status.value,
+            "alignment_reason": alignment.reason,
+            "forward_error_m": alignment.depth_error_m,
+            "lateral_error_m": alignment.lateral_error_m,
+            "vertical_error_m": alignment.height_error_m,
+            "object_world_pose": list(map(float, self.last_object_world)),
+            "object_center_footprint": list(map(float, object_footprint)),
+            "predicted_grasp_center_footprint": list(map(float, predicted)),
+            "predicted_left_finger_inner_footprint": list(map(float, left_finger)),
+            "predicted_right_finger_inner_footprint": list(map(float, right_finger)),
+            "planned_final_ee_footprint": ee_transform.tolist(),
+            "measured_pregrasp_ee_world_pose": list(map(float, self.ee_world())),
+            "tool_orientation": self.gripper_geometry.rotation_matrix.tolist(),
+            "kele_bbox": list(map(float, self.last_detection_bbox)),
+            "kele_bbox_center": list(map(float, bbox_center)),
+            "aruco_id": marker_id,
+            "aruco_corners": marker["corners"],
+            "slot": self.ik_payload["target"]["slot"],
+            "slot_projection_distance_m": self.ik_payload["target"][
+                "projection_distance_m"
+            ],
+            "object_timestamp": self.last_object_timestamp,
+            "image_timestamp": float(self.latest_image_timestamp),
+            "evidence_age_sec": evidence_age,
+            "object_displacement_status": self.last_feed_guard_status.status.value,
+            "maximum_object_displacement_m": (
+                self.displacement_guard.maximum_observed_displacement_m
+            ),
+            "maximum_allowed_displacement_m": (
+                self.displacement_guard.maximum_displacement_m
+            ),
+            "overlay": str(overlay_path),
+        }
+        review_path = self.output_dir / "pregrasp.json"
+        review_path.write_text(json.dumps(review, indent=2), encoding="utf-8")
+        self.pregrasp_overlay_path = str(overlay_path)
+        self.pregrasp_review_path = str(review_path)
         return True
 
     def image_cb(self, msg: Image) -> None:
@@ -763,6 +1011,11 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
                 None if self.preclose_alignment is None else asdict(self.preclose_alignment)
             ),
             "preclose_overlay": self.preclose_overlay_path,
+            "pregrasp_alignment": (
+                None if self.pregrasp_alignment is None else asdict(self.pregrasp_alignment)
+            ),
+            "pregrasp_overlay": self.pregrasp_overlay_path,
+            "pregrasp_review": self.pregrasp_review_path,
             "object_displacement_guard": {
                 "displaced": self.displacement_guard.displaced,
                 "maximum_observed_displacement_m": (
@@ -790,12 +1043,14 @@ def main() -> None:
     parser.add_argument("--state-timeout", type=float, default=18.0)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--overall-timeout", type=float, default=120.0)
+    parser.add_argument("--stop-after-pregrasp", action="store_true")
     args = parser.parse_args()
     rclpy.init()
     node = LiveKeleGraspNode(
         minimum_frames=args.minimum_frames,
         output_dir=args.output_dir,
         state_timeout_sec=args.state_timeout,
+        stop_after_pregrasp=args.stop_after_pregrasp,
     )
     deadline = time.monotonic() + args.overall_timeout
     try:
@@ -814,6 +1069,8 @@ def main() -> None:
     status = node.outcome["grasp_verification"]
     node.destroy_node()
     rclpy.shutdown()
+    if node.pregrasp_review_ready and args.stop_after_pregrasp:
+        return
     if status != VerificationStatus.CONFIRMED.value:
         raise SystemExit(f"GRASP_{status}")
 

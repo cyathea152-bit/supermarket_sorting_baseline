@@ -1,0 +1,275 @@
+{
+  "outcome": {
+    "grasp_verification": "UNCERTAIN",
+    "grasp_reason": "IK_UNREACHABLE",
+    "carry_status": "UNCERTAIN"
+  },
+  "ik_admission": {
+    "admitted": false,
+    "reason": "IK_UNREACHABLE",
+    "target": {
+      "aruco_id": 28,
+      "slot": "D_L1_C2",
+      "timestamp": 1786371619.2342746,
+      "confidence": 0.9461488723754883,
+      "sample_count": 8,
+      "object_world_pose": [
+        0.9226974526756611,
+        3.232624878102453,
+        0.9377655422329829
+      ],
+      "marker_world_pose": [
+        0.8896772446301833,
+        3.244853928677875,
+        1.1472846694614744
+      ],
+      "projection_distance_m": 0.2124109498273355,
+      "projection_timestamp_skew_sec": 0.0
+    },
+    "base_world_pose": [
+      1.1665075800047138,
+      2.3567012854805656,
+      1.885349182074686
+    ],
+    "object_center_footprint": [
+      0.9348789723968929,
+      -0.039155597390511,
+      0.9377655422329829
+    ],
+    "gripper_geometry": {
+      "ee_to_grasp_center": [
+        0.0,
+        0.01,
+        -0.023
+      ],
+      "finger_length": 0.095,
+      "finger_inner_offset": 0.002,
+      "effective_grasp_width": 0.08,
+      "tool_orientation": [
+        [
+          0.93909533,
+          -0.3434862,
+          0.01082593
+        ],
+        [
+          0.34365571,
+          0.93870412,
+          -0.02711702
+        ],
+        [
+          -0.00084802,
+          0.02918586,
+          0.99957364
+        ]
+      ]
+    },
+    "public_state_timestamp_skew_sec": 0.0,
+    "maximum_slot_projection_distance_m": 0.25,
+    "waypoints": [
+      {
+        "forward_offset_m": -0.15,
+        "desired_grasp_center_footprint": [
+          0.7848789723968929,
+          -0.039155597390511,
+          0.9377655422329829
+        ],
+        "target_footprint": [
+          0.7885628307868928,
+          -0.049166330050511,
+          0.9604638773529829
+        ],
+        "tool_orientation": [
+          [
+            0.93909533,
+            -0.3434862,
+            0.01082593
+          ],
+          [
+            0.34365571,
+            0.93870412,
+            -0.02711702
+          ],
+          [
+            -0.00084802,
+            0.02918586,
+            0.99957364
+          ]
+        ],
+        "success": true,
+        "reason": "ok",
+        "joint_positions": [
+          0.11,
+          -0.623220924501064,
+          -1.655899273553653,
+          1.7263485845861108,
+          0.608206731473946,
+          0.7000270539905287,
+          -1.98638628968348
+        ],
+        "diagnostics": {}
+      },
+      {
+        "forward_offset_m": -0.12,
+        "desired_grasp_center_footprint": [
+          0.8148789723968929,
+          -0.039155597390511,
+          0.9377655422329829
+        ],
+        "target_footprint": [
+          0.8185628307868928,
+          -0.049166330050511,
+          0.9604638773529829
+        ],
+        "tool_orientation": [
+          [
+            0.93909533,
+            -0.3434862,
+            0.01082593
+          ],
+          [
+            0.34365571,
+            0.93870412,
+            -0.02711702
+          ],
+          [
+            -0.00084802,
+            0.02918586,
+            0.99957364
+          ]
+        ],
+        "success": true,
+        "reason": "ok",
+        "joint_positions": [
+          0.11,
+          -0.594396391527622,
+          -1.7486834744702184,
+          1.9360467649844049,
+          0.4946628242924658,
+          0.6142365716483846,
+          -1.8478753685069922
+        ],
+        "diagnostics": {}
+      },
+      {
+        "forward_offset_m": -0.09,
+        "desired_grasp_center_footprint": [
+          0.8448789723968929,
+          -0.039155597390511,
+          0.9377655422329829
+        ],
+        "target_footprint": [
+          0.8485628307868929,
+          -0.049166330050511,
+          0.9604638773529829
+        ],
+        "tool_orientation": [
+          [
+            0.93909533,
+            -0.3434862,
+            0.01082593
+          ],
+          [
+            0.34365571,
+            0.93870412,
+            -0.02711702
+          ],
+          [
+            -0.00084802,
+            0.02918586,
+            0.99957364
+          ]
+        ],
+        "success": true,
+        "reason": "ok",
+        "joint_positions": [
+          0.11,
+          -0.5678364951256083,
+          -1.8828490383901917,
+          2.222411345446279,
+          0.2839348768250478,
+          0.532185023228131,
+          -1.6058648269353684
+        ],
+        "diagnostics": {}
+      },
+      {
+        "forward_offset_m": -0.035,
+        "desired_grasp_center_footprint": [
+          0.8998789723968929,
+          -0.039155597390511,
+          0.9377655422329829
+        ],
+        "target_footprint": [
+          0.9035628307868928,
+          -0.049166330050511,
+          0.9604638773529829
+        ],
+        "tool_orientation": [
+          [
+            0.93909533,
+            -0.3434862,
+            0.01082593
+          ],
+          [
+            0.34365571,
+            0.93870412,
+            -0.02711702
+          ],
+          [
+            -0.00084802,
+            0.02918586,
+            0.99957364
+          ]
+        ],
+        "success": false,
+        "reason": "ik_returned_none",
+        "joint_positions": [],
+        "diagnostics": {}
+      }
+    ],
+    "command_publishers_created": 0
+  },
+  "gripper_geometry": {
+    "ee_to_grasp_center": [
+      0.0,
+      0.01,
+      -0.023
+    ],
+    "finger_length": 0.095,
+    "finger_inner_offset": 0.002,
+    "effective_grasp_width": 0.08,
+    "tool_orientation": [
+      [
+        0.93909533,
+        -0.3434862,
+        0.01082593
+      ],
+      [
+        0.34365571,
+        0.93870412,
+        -0.02711702
+      ],
+      [
+        -0.00084802,
+        0.02918586,
+        0.99957364
+      ]
+    ]
+  },
+  "feed_trajectory": [],
+  "preclose_alignment": null,
+  "preclose_overlay": null,
+  "pregrasp_alignment": null,
+  "pregrasp_overlay": null,
+  "pregrasp_review": null,
+  "object_displacement_guard": {
+    "displaced": false,
+    "maximum_observed_displacement_m": 0.0,
+    "maximum_allowed_displacement_m": 0.025
+  },
+  "samples": [],
+  "safety": {
+    "manipulation_lock_published": true,
+    "base_desired_command_published_by_grasp_node": false
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "phase": "M4.6-P2c",
+  "acceptance_run": "retry8",
+  "acceptance_status": "NOT_ADMITTED",
+  "diagnostic_prefix": "m46_retry8_20260810T214452+0800",
+  "official_task_run_prefix": "run_d9cd64deb927",
+  "git_head_at_live_run": "0bf5befdc75e03596fe1a72e563a5c9b7a4d4884",
+  "server": {
+    "container_name": "supermarket_sorting_server_m46_retry8",
+    "container_id": "b9111a4c82efcd167cd96e382b739129a76c5d74ad1f4470835851933a749d53",
+    "image": "supermarket_sorting:server",
+    "image_id": "sha256:eb0b58a600b85910c2e5392852e9268ca6a5aaca02385ab8a0f69981d833c4b2",
+    "network": "host",
+    "ipc": "host",
+    "environment": {
+      "DISPLAY": ":1",
+      "ROS_DOMAIN_ID": "99",
+      "RMW_IMPLEMENTATION": "rmw_cyclonedds_cpp",
+      "MUJOCO_GL": "glfw",
+      "SUPERMARKET_HEADLESS": "0",
+      "SUPERMARKET_ENABLE_RENDER": "1",
+      "SUPERMARKET_ENABLE_LIDAR": "1",
+      "SUPERMARKET_USE_GS": "1",
+      "SUPERMARKET_FIXED_BASELINE": "1",
+      "SUPERMARKET_RANDOMIZE": "0",
+      "SUPERMARKET_RANDOMIZE_OBSTACLES": "0",
+      "SUPERMARKET_TASKS": "product_032"
+    },
+    "command": "bash -lc 'cd /workspace/supermarket_sorting_task && source /opt/ros/humble/setup.bash && python3 examples/supermarket_sorting/supermarket_sorting_server.py'"
+  },
+  "client": {
+    "container_name": "supermarket_sorting_client_m46_retry8",
+    "container_id": "b9cd16a52e519e8cb016c03713dc71f9a26f43aac7bbaed960fe9ce687c26655",
+    "image": "supermarket_sorting:client",
+    "image_id": "sha256:dbe0bfd2c75e34af430e2e79f07c0ab9528d843e6fc6b8ce067216fd28168f0",
+    "network": "host",
+    "ipc": "host",
+    "workspace_mount": "/mnt/data/4/supermarket_sorting_baseline:/workspace/baseline:rw"
+  },
+  "public_sensor_chain": [
+    "Task",
+    "YOLO kele Detection",
+    "RGB-D ObjectPose",
+    "OpenCV ArUco",
+    "SlotAssociation",
+    "GripperGeometry",
+    "fresh IK"
+  ],
+  "server_source_modified": false,
+  "server_internal_truth_read": false,
+  "failure_gate": "I_ALL_FIVE_FRESH_IK_WAYPOINTS",
+  "failure_reason": "IK_UNREACHABLE_AT_FORWARD_OFFSET_-0.035_M"
+}
