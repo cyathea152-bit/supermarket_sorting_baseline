@@ -1,0 +1,3 @@
+[INFO] [1786323173.801732386] [base_command_supervisor]: base command supervisor ready: desired=/baseline/cmd_vel_desired output=/cmd_vel ttl=0.250s rate=50.0Hz
+[INFO] [1786323173.804402045] [m2_path_follower]: m2 path follower ready; goal=(1.920,-1.500)
+[INFO] [1786323174.735093265] [m2_path_follower]: plan accepted: plans=1 replans=0 points=17 expanded=32 planning_time=0.000217s map_version=3

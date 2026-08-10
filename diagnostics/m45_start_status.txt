@@ -1,0 +1,13 @@
+M4.5 起始审计
+日期：2026-08-07（Asia/Shanghai）
+工作区：/mnt/data/4/supermarket_sorting_baseline
+分支：v2.1
+HEAD：6f2bec7791d18476573f8f21fc149c3d33bbcdd9
+起始工作区：干净
+起始运行容器：无
+官方 Client 镜像：supermarket_sorting:client
+本轮审计容器：supermarket_sorting_client_m45
+ROS_DOMAIN_ID：99
+
+未修改官方 Server，未读取 Server 内部商品、障碍、货位或配送真值，
+未删除用户代码、权重、镜像或旧容器。
