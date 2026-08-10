@@ -1,0 +1,24 @@
+gripper_geometry:
+  # Effective MMK2 G2 calibration in the configured tool frame.  The transform
+  # is derived from the public robot model and the legacy verified grasp pose;
+  # it is not an object/world-coordinate truth source.
+  ee_to_grasp_center_x: 0.0
+  ee_to_grasp_center_y: 0.010
+  ee_to_grasp_center_z: -0.023
+  finger_length: 0.095
+  finger_inner_offset: 0.002
+  effective_grasp_width: 0.080
+  tool_orientation:
+    - [0.93909533, -0.34348620, 0.01082593]
+    - [0.34365571, 0.93870412, -0.02711702]
+    - [-0.00084802, 0.02918586, 0.99957364]
+
+preclose_alignment:
+  maximum_lateral_error_m: 0.015
+  maximum_depth_error_m: 0.025
+  maximum_height_error_m: 0.020
+  maximum_evidence_age_sec: 0.20
+
+object_displacement_guard:
+  maximum_displacement_m: 0.025
+  maximum_evidence_age_sec: 0.20

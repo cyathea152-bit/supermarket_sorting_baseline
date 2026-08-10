@@ -20,8 +20,9 @@ from cv_bridge import CvBridge
 import numpy as np
 import rclpy
 from rclpy.executors import ExternalShutdownException
-from sensor_msgs.msg import Image
+from sensor_msgs.msg import CameraInfo, Image
 from std_msgs.msg import Bool, Float64MultiArray
+from scipy.spatial.transform import Rotation
 
 from manipulation import (
     CarryEvidence,
@@ -32,13 +33,19 @@ from manipulation import (
     GraspEvidence,
     GraspEvidenceRecorder,
     GraspEvidenceSample,
+    ObjectDisplacementGuard,
+    ObjectDisplacementStatus,
     GraspVerification,
     ObjectFollowAnalyzer,
+    PreCloseAlignmentCheck,
+    PreCloseAlignmentStatus,
     VerificationStatus,
 )
+from kinematics.mmk2_fk import MMK2FK
 from tools.validate_live_grasp_ik import (
     GRASP_SLIDE_M,
     LiveGraspIkAdmissionNode,
+    calibrated_grasp_center,
 )
 
 
@@ -51,6 +58,32 @@ GRIPPER_SETTLE_TIME_SEC = 2.0
 GRASP_HEAD_PAN_RAD = -0.05
 GRASP_HEAD_TILT_RAD = -0.20
 HEAD_CONVERGENCE_TOLERANCE_RAD = 0.03
+
+
+def footprint_transform_to_world(
+    footprint_transform: np.ndarray, base_xy: np.ndarray, base_yaw: float
+) -> np.ndarray:
+    transform = np.eye(4)
+    cosine, sine = math.cos(base_yaw), math.sin(base_yaw)
+    transform[:3, :3] = np.asarray([
+        [cosine, -sine, 0.0],
+        [sine, cosine, 0.0],
+        [0.0, 0.0, 1.0],
+    ])
+    transform[:2, 3] = np.asarray(base_xy, dtype=float)
+    return transform @ np.asarray(footprint_transform, dtype=float)
+
+
+def project_world_point(
+    world_xyz: np.ndarray, camera_to_world: np.ndarray, camera_matrix: np.ndarray
+) -> tuple[int, int] | None:
+    point = np.linalg.inv(camera_to_world) @ np.asarray([*world_xyz, 1.0], dtype=float)
+    if not np.all(np.isfinite(point)) or point[2] <= 0.0:
+        return None
+    pixel = np.asarray(camera_matrix, dtype=float) @ point[:3]
+    if not np.all(np.isfinite(pixel)) or pixel[2] <= 0.0:
+        return None
+    return int(round(pixel[0] / pixel[2])), int(round(pixel[1] / pixel[2]))
 
 
 def cartesian_pose_error(target: np.ndarray, measured: np.ndarray) -> tuple[float, float]:
@@ -90,6 +123,8 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         self.state_timeout_sec = float(state_timeout_sec)
         self.bridge = CvBridge()
         self.recorder = GraspEvidenceRecorder(maximum_timestamp_skew_sec=0.05)
+        self.alignment_check = PreCloseAlignmentCheck.load(self.gripper_geometry)
+        self.displacement_guard = ObjectDisplacementGuard.load()
         self.follow_analyzer = ObjectFollowAnalyzer()
         self.grasp_verifier = GraspVerification()
         self.carry_monitor = CarryMonitor()
@@ -104,6 +139,9 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
             Float64MultiArray, "/head_forward_position_controller/commands", 5
         )
         self.create_subscription(Image, "/kele/result_image", self.image_cb, 10)
+        self.create_subscription(
+            CameraInfo, "/head_camera/color/camera_info", self.camera_info_cb, 10
+        )
         self.timer = self.create_timer(0.02, self.tick)
         self.state = "WAIT_POSTURE"
         self.state_started = time.monotonic()
@@ -123,13 +161,27 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         self.last_object_world = None
         self.initial_object_world = None
         self.close_command_sent = False
+        self.last_object_timestamp = None
+        self.last_detection_bbox = None
+        self.latest_image = None
+        self.latest_image_timestamp = None
+        self.camera_matrix = None
+        self.camera_fk = MMK2FK()
+        self.feed_trajectory = []
+        self.preclose_alignment = None
+        self.preclose_overlay_path = None
+        self.last_feed_guard_status = None
 
     def detection_cb(self, msg) -> None:
-        super().detection_cb(msg)
+        if self.state in {"WAIT_POSTURE", "WAIT_ADMISSION"}:
+            super().detection_cb(msg)
         if self.state in {
-            "PREGRASP", "FEED", "CLOSE", "LIFT", "RETREAT", "CARRY_CHECK"
+            "PREGRASP", "FEED", "PRECLOSE_CHECK", "CLOSE", "LIFT", "RETREAT", "CARRY_CHECK"
         }:
             self.record_detection_message(msg)
+
+    def camera_info_cb(self, msg: CameraInfo) -> None:
+        self.camera_matrix = np.asarray(msg.k, dtype=float).reshape(3, 3)
 
     def initialize_commands(self) -> bool:
         if self.joint_positions is None:
@@ -217,8 +269,20 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
             return
         if not self.initialized and not self.initialize_commands():
             return
+        if self.state in {"PREGRASP", "FEED", "PRECLOSE_CHECK"} and self.displacement_guard.displaced:
+            self.finish("UNCERTAIN", "OBJECT_DISPLACED_DURING_FEED")
+            return
         if time.monotonic() - self.state_started > self.state_timeout_sec:
-            self.finish("UNCERTAIN", f"STATE_TIMEOUT_{self.state}")
+            reason = (
+                "PRECLOSE_ALIGNMENT_UNCERTAIN"
+                if self.state == "PRECLOSE_CHECK"
+                else "FEED_OBJECT_EVIDENCE_UNCERTAIN"
+                if self.state in {"PREGRASP", "FEED"}
+                and self.last_feed_guard_status is not None
+                and self.last_feed_guard_status.status is ObjectDisplacementStatus.UNCERTAIN
+                else f"STATE_TIMEOUT_{self.state}"
+            )
+            self.finish("UNCERTAIN", reason)
             return
         if self.state == "WAIT_POSTURE":
             if not grasp_posture_converged(self.joint_positions):
@@ -240,6 +304,11 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
                 self.ik_payload["target"]["object_world_pose"], dtype=float
             )
             self.last_object_world = self.initial_object_world.copy()
+            self.last_object_timestamp = float(self.ik_payload["target"]["timestamp"])
+            self.displacement_guard.arm(
+                self.initial_object_world,
+                timestamp=self.last_object_timestamp,
+            )
             self.slide_target = GRASP_SLIDE_M
             self.gripper_target = 1.0
             self.enter_state("OPEN")
@@ -247,18 +316,43 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
             self.arm_target = self.waypoint_commands[0]
             self.enter_state("PREGRASP", keyframe="pregrasp.png")
         elif self.state == "PREGRASP" and self.motion_converged():
+            if not self.feed_evidence_stable():
+                return
+            self.record_feed_step(0)
             self.waypoint_index = 1
             self.arm_target = self.waypoint_commands[self.waypoint_index]
             self.enter_state("FEED")
         elif self.state == "FEED" and self.motion_converged():
+            if not self.feed_evidence_stable():
+                return
+            self.record_feed_step(self.waypoint_index)
             self.waypoint_index += 1
             if self.waypoint_index >= len(self.waypoint_commands):
-                self.gripper_target = GRIPPER_CLOSED_POSITION
-                self.close_command_sent = True
-                self.enter_state("CLOSE", keyframe="close.png")
+                self.enter_state("PRECLOSE_CHECK")
             else:
                 self.arm_target = self.waypoint_commands[self.waypoint_index]
                 self.state_started = time.monotonic()
+        elif self.state == "PRECLOSE_CHECK" and self.motion_converged():
+            alignment, context = self.current_preclose_alignment()
+            self.preclose_alignment = alignment
+            if alignment.status is PreCloseAlignmentStatus.MISALIGNED:
+                self.save_preclose_overlay(alignment, context)
+                self.finish("UNCERTAIN", "PRECLOSE_MISALIGNED")
+                return
+            if alignment.status is PreCloseAlignmentStatus.UNCERTAIN:
+                return
+            now = self.latest_image_timestamp
+            displacement = self.displacement_guard.status(
+                now=float(now) if now is not None else math.nan
+            )
+            if displacement.status is not ObjectDisplacementStatus.STABLE:
+                self.finish("UNCERTAIN", displacement.reason)
+                return
+            if not self.save_preclose_overlay(alignment, context):
+                return
+            self.gripper_target = GRIPPER_CLOSED_POSITION
+            self.close_command_sent = True
+            self.enter_state("CLOSE", keyframe="close.png")
         elif (
             self.state == "CLOSE"
             and time.monotonic() - self.state_started >= GRIPPER_SETTLE_TIME_SEC
@@ -278,6 +372,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         mapping = {
             "PREGRASP": EvidenceManipulationState.PREGRASP,
             "FEED": EvidenceManipulationState.PREGRASP,
+            "PRECLOSE_CHECK": EvidenceManipulationState.PREGRASP,
             "CLOSE": EvidenceManipulationState.CLOSE,
             "LIFT": EvidenceManipulationState.LIFT,
             "RETREAT": EvidenceManipulationState.RETREAT,
@@ -285,7 +380,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         }
         return mapping.get(self.state)
 
-    def ee_world_from_state(self, base_xy, base_yaw, joint_positions) -> np.ndarray:
+    def ee_footprint_transform_from_state(self, joint_positions) -> np.ndarray:
         measured_arm = np.asarray([
             joint_positions[f"right_arm_joint{index}"] for index in range(1, 7)
         ])
@@ -293,16 +388,37 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         _, transform = self._live_kdl.forward_kinematics(
             np.concatenate([[measured_slide], measured_arm]), index="right"
         )
-        footprint = transform[:3, 3]
-        cosine, sine = math.cos(base_yaw), math.sin(base_yaw)
-        return np.asarray([
-            base_xy[0] + cosine * footprint[0] - sine * footprint[1],
-            base_xy[1] + sine * footprint[0] + cosine * footprint[1],
-            footprint[2],
-        ])
+        return transform
+
+    def ee_world_transform_from_state(self, base_xy, base_yaw, joint_positions) -> np.ndarray:
+        return footprint_transform_to_world(
+            self.ee_footprint_transform_from_state(joint_positions), base_xy, base_yaw
+        )
+
+    def ee_world_from_state(self, base_xy, base_yaw, joint_positions) -> np.ndarray:
+        return self.ee_world_transform_from_state(
+            base_xy, base_yaw, joint_positions
+        )[:3, 3]
 
     def ee_world(self) -> np.ndarray:
         return self.ee_world_from_state(self.base_xy, self.base_yaw, self.joint_positions)
+
+    def camera_to_world_from_state(self, base_xy, base_yaw, joint_positions) -> np.ndarray:
+        quaternion = [math.cos(base_yaw * 0.5), 0.0, 0.0, math.sin(base_yaw * 0.5)]
+        self.camera_fk.set_base_pose([base_xy[0], base_xy[1], 0.0], quaternion)
+        self.camera_fk.set_slide_joint(float(joint_positions["slide_joint"]))
+        self.camera_fk.set_head_joints([
+            float(joint_positions["head_yaw_joint"]),
+            float(joint_positions["head_pitch_joint"]),
+        ])
+        position, camera_quaternion = self.camera_fk.get_head_camera_pose()
+        transform = np.eye(4)
+        transform[:3, 3] = position
+        transform[:3, :3] = Rotation.from_quat([
+            camera_quaternion[1], camera_quaternion[2], camera_quaternion[3],
+            camera_quaternion[0],
+        ]).as_matrix()
+        return transform
 
     @property
     def _live_kdl(self):
@@ -337,6 +453,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
             _, detection, object_world = min(candidates, key=lambda value: value[0])
             if np.linalg.norm(object_world - self.last_object_world) <= 0.35:
                 self.last_object_world = object_world.copy()
+                self.last_object_timestamp = timestamp
                 hypothesis = detection.results[0]
                 half_width = float(detection.bbox.size.x) * 0.5
                 half_height = float(detection.bbox.size.y) * 0.5
@@ -351,7 +468,10 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
                         float(center.y) + half_height,
                     ),
                 )
+                self.last_detection_bbox = detection_evidence.bbox
                 object_timestamp = timestamp
+                if self.state in {"PREGRASP", "FEED", "PRECLOSE_CHECK"}:
+                    self.displacement_guard.observe(object_world, timestamp=timestamp)
             else:
                 object_world = None
         try:
@@ -380,11 +500,163 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         except ValueError as exc:
             self.get_logger().warning(f"skip grasp evidence sample: {exc}")
 
+    def current_preclose_alignment(self):
+        context = None
+        if (
+            self.last_object_world is not None
+            and self.last_object_timestamp is not None
+            and self.latest_image_timestamp is not None
+        ):
+            public_state = self.time_aligned_public_state(self.last_object_timestamp)
+            if public_state is not None:
+                object_footprint = calibrated_grasp_center(
+                    self.world_to_footprint_at(
+                        self.last_object_world,
+                        public_state["base_xy"],
+                        public_state["base_yaw"],
+                    )
+                )
+                ee_transform = self.ee_footprint_transform_from_state(
+                    public_state["joint_positions"]
+                )
+                result = self.alignment_check.evaluate(
+                    object_center=object_footprint,
+                    ee_transform=ee_transform,
+                    object_timestamp=self.last_object_timestamp,
+                    evidence_timestamp=self.latest_image_timestamp,
+                )
+                context = {
+                    "object_footprint": object_footprint,
+                    "ee_transform": ee_transform,
+                    "public_state": public_state,
+                }
+                return result, context
+        result = self.alignment_check.evaluate(
+            object_center=None,
+            ee_transform=None,
+            object_timestamp=self.last_object_timestamp,
+            evidence_timestamp=(
+                float(self.latest_image_timestamp)
+                if self.latest_image_timestamp is not None else math.nan
+            ),
+        )
+        return result, context
+
+    def feed_evidence_stable(self) -> bool:
+        now = (
+            float(self.latest_image_timestamp)
+            if self.latest_image_timestamp is not None else math.nan
+        )
+        self.last_feed_guard_status = self.displacement_guard.status(now=now)
+        if self.last_feed_guard_status.status is ObjectDisplacementStatus.DISPLACED:
+            self.finish("UNCERTAIN", self.last_feed_guard_status.reason)
+            return False
+        return self.last_feed_guard_status.status is ObjectDisplacementStatus.STABLE
+
+    def record_feed_step(self, waypoint_index: int) -> None:
+        alignment, _ = self.current_preclose_alignment()
+        waypoint = self.ik_payload["waypoints"][waypoint_index]
+        self.feed_trajectory.append({
+            "step": waypoint_index + 1,
+            "forward_offset_m": float(waypoint["forward_offset_m"]),
+            "ee_world_pose": list(map(float, self.ee_world())),
+            "predicted_grasp_center": (
+                None if alignment.predicted_grasp_center is None
+                else list(alignment.predicted_grasp_center)
+            ),
+            "object_pose": (
+                None if alignment.object_center is None else list(alignment.object_center)
+            ),
+            "lateral_error_m": alignment.lateral_error_m,
+            "forward_error_m": alignment.depth_error_m,
+            "vertical_error_m": alignment.height_error_m,
+            "alignment_status": alignment.status.value,
+            "alignment_reason": alignment.reason,
+            "maximum_object_displacement_m": (
+                self.displacement_guard.maximum_observed_displacement_m
+            ),
+        })
+
+    def save_preclose_overlay(self, alignment, context) -> bool:
+        if (
+            context is None
+            or self.latest_image is None
+            or self.camera_matrix is None
+            or self.last_detection_bbox is None
+        ):
+            return False
+        public_state = context["public_state"]
+        ee_transform = context["ee_transform"]
+        object_footprint = context["object_footprint"]
+        predicted = self.gripper_geometry.grasp_center_from_ee(ee_transform)
+        left_finger, right_finger = self.gripper_geometry.finger_inner_positions(
+            ee_transform
+        )
+        base_to_world = footprint_transform_to_world(
+            np.eye(4), public_state["base_xy"], public_state["base_yaw"]
+        )
+
+        def point_to_world(point):
+            return (base_to_world @ np.asarray([*point, 1.0], dtype=float))[:3]
+
+        camera_to_world = self.camera_to_world_from_state(
+            public_state["base_xy"],
+            public_state["base_yaw"],
+            public_state["joint_positions"],
+        )
+        points = {
+            "object": project_world_point(
+                point_to_world(object_footprint), camera_to_world, self.camera_matrix
+            ),
+            "grasp": project_world_point(
+                point_to_world(predicted), camera_to_world, self.camera_matrix
+            ),
+            "left": project_world_point(
+                point_to_world(left_finger), camera_to_world, self.camera_matrix
+            ),
+            "right": project_world_point(
+                point_to_world(right_finger), camera_to_world, self.camera_matrix
+            ),
+        }
+        if any(point is None for point in points.values()):
+            return False
+        overlay = self.latest_image.copy()
+        x0, y0, x1, y1 = self.last_detection_bbox
+        bbox_center = (int(round((x0 + x1) * 0.5)), int(round((y0 + y1) * 0.5)))
+        cv2.drawMarker(overlay, bbox_center, (0, 255, 0), cv2.MARKER_CROSS, 18, 2)
+        cv2.circle(overlay, points["object"], 7, (0, 255, 255), 2)
+        cv2.circle(overlay, points["grasp"], 7, (255, 255, 0), 2)
+        cv2.circle(overlay, points["left"], 6, (255, 0, 255), 2)
+        cv2.circle(overlay, points["right"], 6, (255, 0, 255), 2)
+        cv2.line(overlay, points["left"], points["right"], (255, 0, 255), 2)
+        lines = [
+            f"PreCloseAlignment={alignment.status.value}",
+            f"depth={alignment.depth_error_m:+.3f}m lateral={alignment.lateral_error_m:+.3f}m",
+            f"height={alignment.height_error_m:+.3f}m displacement={self.displacement_guard.maximum_observed_displacement_m:.3f}m",
+            "green=bbox yellow=object cyan=grasp magenta=finger inner edges",
+        ]
+        color = (
+            (0, 220, 0)
+            if alignment.status is PreCloseAlignmentStatus.ALIGNED else (0, 0, 255)
+        )
+        for index, line in enumerate(lines):
+            cv2.putText(
+                overlay, line, (12, 24 + index * 22), cv2.FONT_HERSHEY_SIMPLEX,
+                0.52, color, 2,
+            )
+        path = self.output_dir / "preclose_alignment_overlay.png"
+        if not cv2.imwrite(str(path), overlay):
+            return False
+        self.preclose_overlay_path = str(path)
+        return True
+
     def image_cb(self, msg: Image) -> None:
-        if self.pending_keyframe is None or self.ik_payload is None:
-            return
         image = self.bridge.imgmsg_to_cv2(msg, "bgr8")
         timestamp = self.stamp_sec(msg.header.stamp)
+        self.latest_image = image.copy()
+        self.latest_image_timestamp = timestamp
+        if self.pending_keyframe is None or self.ik_payload is None:
+            return
         ee = self.ee_world() if self.joint_positions is not None else np.full(3, np.nan)
         target = self.ik_payload["target"]
         lines = [
@@ -479,6 +751,27 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         payload = {
             "outcome": self.outcome,
             "ik_admission": self.ik_payload,
+            "gripper_geometry": {
+                "ee_to_grasp_center": self.gripper_geometry.ee_to_grasp_center.tolist(),
+                "finger_length": self.gripper_geometry.finger_length,
+                "finger_inner_offset": self.gripper_geometry.finger_inner_offset,
+                "effective_grasp_width": self.gripper_geometry.effective_grasp_width,
+                "tool_orientation": self.gripper_geometry.rotation_matrix.tolist(),
+            },
+            "feed_trajectory": self.feed_trajectory,
+            "preclose_alignment": (
+                None if self.preclose_alignment is None else asdict(self.preclose_alignment)
+            ),
+            "preclose_overlay": self.preclose_overlay_path,
+            "object_displacement_guard": {
+                "displaced": self.displacement_guard.displaced,
+                "maximum_observed_displacement_m": (
+                    self.displacement_guard.maximum_observed_displacement_m
+                ),
+                "maximum_allowed_displacement_m": (
+                    self.displacement_guard.maximum_displacement_m
+                ),
+            },
             "samples": [asdict(sample) for sample in self.recorder.samples],
             "safety": {
                 "manipulation_lock_published": True,

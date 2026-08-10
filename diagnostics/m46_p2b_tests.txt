@@ -1,0 +1,13 @@
+M4.6-P2b 自动化回归
+日期：2026-08-10（Asia/Shanghai）
+执行环境：官方 Client 容器 supermarket_sorting_client_m45
+环境：source /opt/ros/humble/setup.bash
+命令：PYTHONPYCACHEPREFIX=/tmp/m46_p2b_full_pycache2 python3 -m pytest -q
+
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+.......................................................................  [100%]
+215 passed in 8.34s
+
+相对 P2 的 206 项增加 9 项 GripperGeometry、PreCloseAlignmentCheck、
+ObjectDisplacementGuard 和失败对中禁止 close/picked 的测试。

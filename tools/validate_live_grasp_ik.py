@@ -27,24 +27,23 @@ from vision_msgs.msg import Detection3DArray
 from core.kinematics_result import validate_ik_solutions
 from core.perception import MarkerObservation, ObjectPose
 from kinematics.mmk2_kdl import MMK2Kdl
+from manipulation import GripperGeometry
 from perception.timing import nearest_timed_sample
 from semantic_map import PublicSlotProjector, SlotAssociation, aruco_id_to_slot
 
 
 GRASP_SLIDE_M = 0.11
-GRASP_Z_OFFSET_M = 0.05
 VISION_SURFACE_TO_CENTER_M = 0.0265
-GRASP_LATERAL_OFFSET_M = -0.02
 ARM_FEED_FORWARD_OFFSETS_M = (-0.15, -0.12, -0.09, -0.035, 0.0)
 LIVE_GRASP_MAX_PROJECTION_DISTANCE_M = 0.25
 
 
 def calibrated_grasp_center(object_footprint) -> np.ndarray:
+    """Estimate the cylinder center; gripper offsets are applied separately."""
     calibrated = np.asarray(object_footprint, dtype=float).copy()
     if calibrated.shape != (3,) or not np.all(np.isfinite(calibrated)):
         raise ValueError("object footprint must contain three finite coordinates")
     calibrated[0] += VISION_SURFACE_TO_CENTER_M
-    calibrated[1] += GRASP_LATERAL_OFFSET_M
     return calibrated
 
 
@@ -58,6 +57,7 @@ class LiveGraspIkAdmissionNode(Node):
     def __init__(self, *, minimum_frames: int) -> None:
         super().__init__("m46_live_grasp_ik_admission")
         self.minimum_frames = int(minimum_frames)
+        self.gripper_geometry = GripperGeometry.load()
         self.projector = make_live_grasp_projector()
         self.association = SlotAssociation(
             min_frames=self.minimum_frames, max_sample_age_sec=1.0
@@ -228,11 +228,11 @@ class LiveGraspIkAdmissionNode(Node):
         ]
         waypoint_results = []
         for offset in ARM_FEED_FORWARD_OFFSETS_M:
-            target = object_footprint.copy()
-            target[0] += offset
-            target[2] += GRASP_Z_OFFSET_M
-            transform = np.eye(4)
-            transform[:3, 3] = target
+            desired_grasp_center = object_footprint.copy()
+            desired_grasp_center[0] += offset
+            transform = self.gripper_geometry.ee_target_from_grasp_center(
+                desired_grasp_center
+            )
             solutions = kdl.inverse_kinematics(
                 T_left=None,
                 T_right=transform,
@@ -242,7 +242,9 @@ class LiveGraspIkAdmissionNode(Node):
             result = validate_ik_solutions(solutions, 7, limits)
             waypoint_results.append({
                 "forward_offset_m": offset,
-                "target_footprint": target.tolist(),
+                "desired_grasp_center_footprint": desired_grasp_center.tolist(),
+                "target_footprint": transform[:3, 3].tolist(),
+                "tool_orientation": transform[:3, :3].tolist(),
                 "success": result.success,
                 "reason": result.reason,
                 "joint_positions": list(result.joint_positions),
@@ -264,6 +266,13 @@ class LiveGraspIkAdmissionNode(Node):
             "target": self.target,
             "base_world_pose": [base_xy[0], base_xy[1], base_yaw],
             "object_center_footprint": object_footprint.tolist(),
+            "gripper_geometry": {
+                "ee_to_grasp_center": self.gripper_geometry.ee_to_grasp_center.tolist(),
+                "finger_length": self.gripper_geometry.finger_length,
+                "finger_inner_offset": self.gripper_geometry.finger_inner_offset,
+                "effective_grasp_width": self.gripper_geometry.effective_grasp_width,
+                "tool_orientation": self.gripper_geometry.rotation_matrix.tolist(),
+            },
             "public_state_timestamp_skew_sec": state_skew,
             "maximum_slot_projection_distance_m": self.projector.maximum_distance_m,
             "waypoints": waypoint_results,

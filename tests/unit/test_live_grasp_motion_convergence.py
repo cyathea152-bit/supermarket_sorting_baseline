@@ -71,7 +71,7 @@ def test_grasp_posture_requires_spine_and_head_alignment():
 def test_grasp_center_applies_public_visual_calibration():
     raw = np.asarray([0.80, 0.01, 0.94])
     calibrated = calibrated_grasp_center(raw)
-    assert calibrated == pytest.approx([0.8265, -0.01, 0.94])
+    assert calibrated == pytest.approx([0.8265, 0.01, 0.94])
     assert raw == pytest.approx([0.80, 0.01, 0.94])
 
 

@@ -1,0 +1,18 @@
+{
+  "source": "retry7 saved participant-visible target, odom and joint/IK evidence",
+  "live_freshness_claimed": false,
+  "command_publishers_created": 0,
+  "object_center_footprint": [0.8408665316, 0.0091998835, 0.9376893495],
+  "gripper_geometry": {
+    "ee_to_grasp_center": [0.0, 0.010, -0.023],
+    "tool_orientation_source": "public robot kinematics plus legacy verified grasp pose"
+  },
+  "waypoints": [
+    {"step": 1, "forward_offset_m": -0.150, "success": true, "reason": "ok"},
+    {"step": 2, "forward_offset_m": -0.120, "success": true, "reason": "ok"},
+    {"step": 3, "forward_offset_m": -0.090, "success": true, "reason": "ok"},
+    {"step": 4, "forward_offset_m": -0.035, "success": true, "reason": "ok"},
+    {"step": 5, "forward_offset_m": 0.000, "success": true, "reason": "ok"}
+  ],
+  "conclusion": "new geometry is reachable on the saved public state, but this does not satisfy retry8 fresh live IK admission"
+}

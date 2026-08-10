@@ -1,0 +1,6 @@
+{
+  "admitted": false,
+  "reason": "LIVE_ASSOCIATION_OR_PUBLIC_STATE_UNAVAILABLE",
+  "maximum_slot_projection_distance_m": 0.25,
+  "command_publishers_created": 0
+}

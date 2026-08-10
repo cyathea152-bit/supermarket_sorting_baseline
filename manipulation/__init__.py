@@ -14,6 +14,11 @@ from manipulation.evidence_recorder import (
     GraspEvidenceRecorder, GraspEvidenceSample, OcclusionDecision,
     OcclusionEvidencePolicy,
 )
+from manipulation.gripper_geometry import (
+    GripperGeometry, ObjectDisplacementGuard, ObjectDisplacementResult,
+    ObjectDisplacementStatus, PreCloseAlignmentCheck, PreCloseAlignmentResult,
+    PreCloseAlignmentStatus,
+)
 
 __all__ = [
     "GraspActionResult", "GraspController", "GraspPhase", "GraspPrecheck",
@@ -25,4 +30,7 @@ __all__ = [
     "CarryDecisionGate", "EvidenceManipulationState", "GraspDetectionEvidence",
     "GraspEvidenceRecorder", "GraspEvidenceSample", "OcclusionDecision",
     "OcclusionEvidencePolicy",
+    "GripperGeometry", "ObjectDisplacementGuard", "ObjectDisplacementResult",
+    "ObjectDisplacementStatus", "PreCloseAlignmentCheck", "PreCloseAlignmentResult",
+    "PreCloseAlignmentStatus",
 ]
