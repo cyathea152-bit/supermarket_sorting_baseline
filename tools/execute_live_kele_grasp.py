@@ -178,6 +178,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         self.waypoint_index = 0
         self.slide_command = 0.0
         self.slide_target = 0.0
+        self.trajectory_spine_height = GRASP_SLIDE_M
         self.arm_command = np.zeros(6)
         self.arm_target = np.zeros(6)
         self.gripper_command = 0.0
@@ -341,6 +342,9 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
                 np.asarray(waypoint["joint_positions"][1:7], dtype=float)
                 for waypoint in self.ik_payload["waypoints"]
             ]
+            self.trajectory_spine_height = float(
+                self.ik_payload["selected_spine_height_m"]
+            )
             self.initial_object_world = np.asarray(
                 self.ik_payload["target"]["object_world_pose"], dtype=float
             )
@@ -350,7 +354,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
                 self.initial_object_world,
                 timestamp=self.last_object_timestamp,
             )
-            self.slide_target = GRASP_SLIDE_M
+            self.slide_target = self.trajectory_spine_height
             self.gripper_target = 1.0
             self.enter_state("OPEN")
         elif self.state == "OPEN" and self.motion_converged():
@@ -411,7 +415,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
             self.state == "CLOSE"
             and time.monotonic() - self.state_started >= GRIPPER_SETTLE_TIME_SEC
         ):
-            self.slide_target = GRASP_SLIDE_M - 0.05
+            self.slide_target = self.trajectory_spine_height - 0.05
             self.enter_state("LIFT", keyframe="lift_start.png")
         elif self.state == "LIFT" and self.motion_converged():
             self.arm_target = self.waypoint_commands[0]

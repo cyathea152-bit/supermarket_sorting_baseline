@@ -24,9 +24,8 @@ from sensor_msgs.msg import JointState
 from std_msgs.msg import String
 from vision_msgs.msg import Detection3DArray
 
-from core.kinematics_result import validate_ik_solutions
 from core.perception import MarkerObservation, ObjectPose
-from kinematics.mmk2_kdl import MMK2Kdl
+from kinematics.approach_trajectory import ApproachTrajectoryPlanner, MultiSeedIKSolver
 from manipulation import GripperGeometry
 from perception.timing import nearest_timed_sample
 from semantic_map import PublicSlotProjector, SlotAssociation, aruco_id_to_slot
@@ -218,51 +217,69 @@ class LiveGraspIkAdmissionNode(Node):
         object_footprint = calibrated_grasp_center(self.world_to_footprint_at(
             self.target["object_world_pose"], base_xy, base_yaw
         ))
-        kdl = MMK2Kdl()
         right_arm = np.asarray([
             joint_positions[f"right_arm_joint{index}"] for index in range(1, 7)
         ])
-        reference = np.concatenate([[GRASP_SLIDE_M], right_arm])
-        limits = [tuple(kdl.spine.joint_limits)] + [
-            tuple(limit) for limit in kdl.right_arm.dh.joints_limit
-        ]
+        current_spine = float(joint_positions["slide_joint"])
+        reference = np.concatenate([[current_spine], right_arm])
+        planner = ApproachTrajectoryPlanner(
+            self.gripper_geometry,
+            MultiSeedIKSolver(),
+        )
+        trajectory_plan = planner.plan(
+            desired_grasp_center=object_footprint,
+            current_joint_state=reference,
+            configured_orientation=self.gripper_geometry.rotation_matrix,
+            current_spine_height=current_spine,
+        )
+        best = trajectory_plan["best_trajectory"]
+        required_base_adjustment = (
+            0.0
+            if best is None
+            else float(best.get("required_base_forward_adjustment_m", 0.0))
+        )
+        trajectory_ready = best is not None and required_base_adjustment <= 1e-9
         waypoint_results = []
-        for offset in ARM_FEED_FORWARD_OFFSETS_M:
-            desired_grasp_center = object_footprint.copy()
-            desired_grasp_center[0] += offset
-            transform = self.gripper_geometry.ee_target_from_grasp_center(
-                desired_grasp_center
-            )
-            solutions = kdl.inverse_kinematics(
-                T_left=None,
-                T_right=transform,
-                ref_pos=reference,
-                target_height=GRASP_SLIDE_M,
-            )
-            result = validate_ik_solutions(solutions, 7, limits)
-            waypoint_results.append({
-                "forward_offset_m": offset,
-                "desired_grasp_center_footprint": desired_grasp_center.tolist(),
-                "target_footprint": transform[:3, 3].tolist(),
-                "tool_orientation": transform[:3, :3].tolist(),
-                "success": result.success,
-                "reason": result.reason,
-                "joint_positions": list(result.joint_positions),
-                "diagnostics": result.diagnostics,
-            })
-            if not result.success:
-                break
-            reference = np.asarray(result.joint_positions, dtype=float)
-        all_reachable = len(waypoint_results) == len(ARM_FEED_FORWARD_OFFSETS_M) and all(
-            result["success"] for result in waypoint_results
+        if best is not None:
+            for waypoint in best["waypoints"]:
+                transform = np.asarray(waypoint["target_ee_pose"], dtype=float)
+                waypoint_results.append({
+                    "forward_offset_m": waypoint.get("forward_offset_m"),
+                    "vertical_clearance_m": waypoint.get("vertical_clearance_m", 0.0),
+                    "desired_grasp_center_footprint": best["grasp_centers"][
+                        waypoint["index"]
+                    ],
+                    "target_footprint": transform[:3, 3].tolist(),
+                    "tool_orientation": transform[:3, :3].tolist(),
+                    "success": bool(waypoint["success"]),
+                    "reason": waypoint["reason"],
+                    "joint_positions": waypoint["joint_solution"],
+                    "diagnostics": {
+                        "seed_used": waypoint["seed_used"],
+                        "joint_margin_to_limits": waypoint["joint_margin_to_limits"],
+                        "minimum_joint_margin": waypoint["minimum_joint_margin"],
+                        "joint_delta": waypoint["joint_delta"],
+                        "maximum_joint_delta": waypoint["maximum_joint_delta"],
+                        "worst_joint": waypoint["worst_joint"],
+                        "fk_position_residual_m": waypoint["fk_position_residual_m"],
+                        "fk_orientation_residual_rad": waypoint[
+                            "fk_orientation_residual_rad"
+                        ],
+                    },
+                })
+        admitted = trajectory_ready and state_skew <= 0.20
+        reason = (
+            "LIVE_ASSOCIATION_AND_FRESH_TRAJECTORY_IK_VALID"
+            if admitted
+            else "PUBLIC_STATE_STALE"
+            if state_skew > 0.20
+            else "BASE_STANDOFF_ADJUSTMENT_REQUIRED"
+            if best is not None and required_base_adjustment > 0.0
+            else "IK_APPROACH_PATH_UNREACHABLE"
         )
         return {
-            "admitted": all_reachable and state_skew <= 0.20,
-            "reason": (
-                "LIVE_ASSOCIATION_AND_FRESH_IK_VALID"
-                if all_reachable and state_skew <= 0.20
-                else "IK_UNREACHABLE" if not all_reachable else "PUBLIC_STATE_STALE"
-            ),
+            "admitted": admitted,
+            "reason": reason,
             "target": self.target,
             "base_world_pose": [base_xy[0], base_xy[1], base_yaw],
             "object_center_footprint": object_footprint.tolist(),
@@ -275,6 +292,37 @@ class LiveGraspIkAdmissionNode(Node):
             },
             "public_state_timestamp_skew_sec": state_skew,
             "maximum_slot_projection_distance_m": self.projector.maximum_distance_m,
+            "trajectory_admission": (
+                "PASS"
+                if trajectory_ready
+                else "BASE_ADJUSTMENT_REQUIRED"
+                if best is not None
+                else "FAIL"
+            ),
+            "required_base_forward_adjustment_m": required_base_adjustment,
+            "selected_spine_height_m": (
+                None if best is None else float(best["spine_height"])
+            ),
+            "selected_trajectory_name": None if best is None else best["name"],
+            "maximum_joint_delta": (
+                None if best is None else best["maximum_joint_delta"]
+            ),
+            "worst_joint": None if best is None else best["worst_joint"],
+            "minimum_joint_margin": (
+                None if best is None else best["minimum_joint_margin"]
+            ),
+            "all_waypoints_checked": (
+                False if best is None else best["all_waypoints_checked"]
+            ),
+            "final_grasp_center_preserved": (
+                False if best is None else best["final_grasp_center_preserved"]
+            ),
+            "spine_scan_candidate_count": len(
+                trajectory_plan["spine_scan"]["candidates"]
+            ),
+            "orientation_scan_candidate_count": len(
+                trajectory_plan["orientation_scan"]
+            ),
             "waypoints": waypoint_results,
             "command_publishers_created": 0,
         }

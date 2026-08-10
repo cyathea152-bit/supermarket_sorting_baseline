@@ -1,0 +1,14 @@
+M4.6-P2d 自动化回归
+日期：2026-08-10（Asia/Shanghai）
+执行环境：官方 Client 容器 supermarket_sorting_client_m46_retry8
+环境：source /opt/ros/humble/setup.bash
+命令：PYTHONPYCACHEPREFIX=/tmp/m46_p2d_full_pycache python3 -m pytest -q
+
+........................................................................ [ 31%]
+........................................................................ [ 63%]
+........................................................................ [ 94%]
+............                                                             [100%]
+228 passed in 7.63s
+
+相对 P2c 的 219 项增加 9 项 MultiSeedIK、全 waypoint、spine、orientation、
+轨迹完整性、关节连续性和最终夹持中心不变测试。
