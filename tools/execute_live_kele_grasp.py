@@ -131,6 +131,51 @@ def planned_ee_transform_from_waypoint(waypoint: dict) -> np.ndarray:
     return transform
 
 
+def pregrasp_approval_matches_current(
+    approval: dict | None,
+    current: dict | None,
+    *,
+    maximum_center_drift_m: float = 0.015,
+) -> bool:
+    if not isinstance(approval, dict) or not isinstance(current, dict):
+        return False
+    if approval.get("operator_decision") != "APPROVED":
+        return False
+    if approval.get("alignment_status") != PreCloseAlignmentStatus.ALIGNED.value:
+        return False
+    if current.get("alignment_status") != PreCloseAlignmentStatus.ALIGNED.value:
+        return False
+    if approval.get("aruco_id") != current.get("aruco_id"):
+        return False
+    if approval.get("slot") != current.get("slot"):
+        return False
+    try:
+        approved_center = np.asarray(
+            approval["predicted_grasp_center_footprint"], dtype=float
+        )
+        current_center = np.asarray(
+            current["predicted_grasp_center_footprint"], dtype=float
+        )
+        approved_orientation = np.asarray(approval["tool_orientation"], dtype=float)
+        current_orientation = np.asarray(current["tool_orientation"], dtype=float)
+        displacement = float(current["maximum_object_displacement_m"])
+        allowed_displacement = float(current["maximum_allowed_displacement_m"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    return (
+        approved_center.shape == (3,)
+        and current_center.shape == (3,)
+        and np.all(np.isfinite(approved_center))
+        and np.all(np.isfinite(current_center))
+        and float(np.linalg.norm(approved_center - current_center))
+        <= maximum_center_drift_m
+        and approved_orientation.shape == (3, 3)
+        and current_orientation.shape == (3, 3)
+        and np.allclose(approved_orientation, current_orientation, atol=1e-6)
+        and displacement <= allowed_displacement
+    )
+
+
 class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
     def __init__(
         self,
@@ -139,6 +184,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         output_dir: Path,
         state_timeout_sec: float,
         stop_after_pregrasp: bool = False,
+        approved_pregrasp_review: Path | None = None,
     ) -> None:
         super().__init__(minimum_frames=minimum_frames)
         self._node_name = "m46_live_kele_grasp"
@@ -146,6 +192,11 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.state_timeout_sec = float(state_timeout_sec)
         self.stop_after_pregrasp = bool(stop_after_pregrasp)
+        self.approved_pregrasp_review = (
+            None
+            if approved_pregrasp_review is None
+            else json.loads(approved_pregrasp_review.read_text(encoding="utf-8"))
+        )
         self.bridge = CvBridge()
         self.recorder = GraspEvidenceRecorder(maximum_timestamp_skew_sec=0.05)
         self.alignment_check = PreCloseAlignmentCheck.load(self.gripper_geometry)
@@ -200,6 +251,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         self.pregrasp_overlay_path = None
         self.pregrasp_review_path = None
         self.pregrasp_review_ready = False
+        self.latest_pregrasp_review = None
         self.latest_marker_pixels = {}
         self.last_feed_guard_status = None
 
@@ -375,6 +427,15 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
             if self.stop_after_pregrasp:
                 self.pregrasp_review_ready = True
                 self.finish("NOT_RUN", "PREGRASP_REVIEW_READY")
+                return
+            if not pregrasp_approval_matches_current(
+                self.approved_pregrasp_review,
+                self.latest_pregrasp_review,
+            ):
+                self.finish(
+                    "UNCERTAIN",
+                    "PREGRASP_REVIEW_APPROVAL_REQUIRED_OR_MISMATCH",
+                )
                 return
             self.record_feed_step(0)
             self.waypoint_index = 1
@@ -900,6 +961,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         review_path.write_text(json.dumps(review, indent=2), encoding="utf-8")
         self.pregrasp_overlay_path = str(overlay_path)
         self.pregrasp_review_path = str(review_path)
+        self.latest_pregrasp_review = review
         return True
 
     def image_cb(self, msg: Image) -> None:
@@ -1048,6 +1110,7 @@ def main() -> None:
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--overall-timeout", type=float, default=120.0)
     parser.add_argument("--stop-after-pregrasp", action="store_true")
+    parser.add_argument("--approved-pregrasp-review", type=Path)
     args = parser.parse_args()
     rclpy.init()
     node = LiveKeleGraspNode(
@@ -1055,6 +1118,7 @@ def main() -> None:
         output_dir=args.output_dir,
         state_timeout_sec=args.state_timeout,
         stop_after_pregrasp=args.stop_after_pregrasp,
+        approved_pregrasp_review=args.approved_pregrasp_review,
     )
     deadline = time.monotonic() + args.overall_timeout
     try:

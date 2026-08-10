@@ -10,6 +10,7 @@ from tools.execute_live_kele_grasp import (
     cartesian_pose_error,
     grasp_posture_converged,
     planned_ee_transform_from_waypoint,
+    pregrasp_approval_matches_current,
 )
 from tools.validate_live_grasp_ik import (
     calibrated_grasp_center,
@@ -94,6 +95,45 @@ def test_planned_ee_transform_reconstructs_final_waypoint_pose():
 def test_planned_ee_transform_rejects_invalid_geometry(waypoint):
     with pytest.raises(ValueError):
         planned_ee_transform_from_waypoint(waypoint)
+
+
+def pregrasp_review(**overrides):
+    value = {
+        "operator_decision": "APPROVED",
+        "alignment_status": "ALIGNED",
+        "aruco_id": 28,
+        "slot": "D_L1_C2",
+        "predicted_grasp_center_footprint": [0.82, -0.02, 0.94],
+        "tool_orientation": np.eye(3).tolist(),
+        "maximum_object_displacement_m": 0.005,
+        "maximum_allowed_displacement_m": 0.025,
+    }
+    value.update(overrides)
+    return value
+
+
+def test_pregrasp_approval_must_match_current_fresh_geometry():
+    approved = pregrasp_review()
+    current = pregrasp_review(operator_decision=None)
+    assert pregrasp_approval_matches_current(approved, current)
+
+
+def test_pregrasp_approval_rejects_center_drift_or_displacement():
+    approved = pregrasp_review()
+    assert not pregrasp_approval_matches_current(
+        approved,
+        pregrasp_review(
+            operator_decision=None,
+            predicted_grasp_center_footprint=[0.84, -0.02, 0.94],
+        ),
+    )
+    assert not pregrasp_approval_matches_current(
+        approved,
+        pregrasp_review(
+            operator_decision=None,
+            maximum_object_displacement_m=0.026,
+        ),
+    )
 
 
 def test_grasp_center_applies_public_visual_calibration():
