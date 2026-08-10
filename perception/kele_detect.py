@@ -28,6 +28,7 @@ deprojected point maps to world with NO extra axis swap (validated to
 """
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -42,19 +43,23 @@ from cv_bridge import CvBridge
 from sensor_msgs.msg import Image, CameraInfo, JointState
 from nav_msgs.msg import Odometry
 from vision_msgs.msg import Detection3DArray, Detection3D, ObjectHypothesisWithPose
+from std_msgs.msg import String
 
 BASELINE_ROOT = Path(__file__).resolve().parents[1]
 if str(BASELINE_ROOT) not in sys.path:
     sys.path.insert(0, str(BASELINE_ROOT))
 
 from kinematics.mmk2_fk import MMK2FK
+from perception.aruco_backend import MarkerTracker, OpenCVArucoDetector, TimedFrameTransform
 from perception.yolo_backend import YoloBackend
+from perception.timing import public_state_is_fresh
+from semantic_map import aruco_id_to_slot
 
 DEFAULT_WEIGHTS = BASELINE_ROOT / "weights" / "kele.pt"
 
 
 class KeleDetectNode(Node):
-    def __init__(self, weights=DEFAULT_WEIGHTS, pub_res_img=True, device="auto", confidence=0.65):
+    def __init__(self, weights=DEFAULT_WEIGHTS, pub_res_img=True, device="auto", confidence=0.65, minimum_inference_interval_sec=0.10, maximum_state_age_sec=0.20, publish_aruco=False):
         super().__init__("kele_detect")
         self.bridge = CvBridge()
         self.pub_res_img = pub_res_img
@@ -62,6 +67,7 @@ class KeleDetectNode(Node):
         # camera intrinsics (from camera_info)
         self.K = None
         self._depth_msg = None
+        self.depth_stamp = None
 
         # live robot state for the camera->world transform
         self.fk = MMK2FK()
@@ -69,8 +75,21 @@ class KeleDetectNode(Node):
         self.base_quat = None       # [w, x, y, z]
         self.slide = 0.0
         self.head = [0.0, 0.0]
+        self.joint_stamp = None
+        self.odom_stamp = None
+        self.last_inference_stamp = None
+        self.minimum_inference_interval_sec = float(minimum_inference_interval_sec)
+        self.maximum_state_age_sec = float(maximum_state_age_sec)
+        self.publish_aruco = bool(publish_aruco)
+        if self.minimum_inference_interval_sec < 0.0 or self.maximum_state_age_sec <= 0.0:
+            raise ValueError("perception timing thresholds are invalid")
 
         self.detector = YoloBackend(weights, confidence=confidence, device=device)
+        self.aruco_detector = OpenCVArucoDetector() if self.publish_aruco else None
+        self.aruco_tracker = (
+            MarkerTracker(minimum_observations=3, window_size=5, maximum_age_sec=1.2)
+            if self.publish_aruco else None
+        )
         self.get_logger().info(f"kele_detect up; weights={weights}")
 
         # subscriptions
@@ -87,25 +106,46 @@ class KeleDetectNode(Node):
         # publishers
         self.det_pub = self.create_publisher(Detection3DArray, "/kele/detections", 10)
         self.img_pub = self.create_publisher(Image, "/kele/result_image", 5)
+        self.aruco_pub = (
+            self.create_publisher(String, "/baseline/aruco_observations", 10)
+            if self.publish_aruco else None
+        )
 
     # ---- state callbacks ----
     def camera_info_cb(self, msg: CameraInfo):
         self.K = np.array(msg.k, dtype=float).reshape(3, 3)
+        if self.aruco_detector is not None:
+            self.aruco_detector.set_camera_info(
+                self.K,
+                np.asarray(msg.d, dtype=float),
+                frame_id=msg.header.frame_id or "head_camera",
+            )
 
     def depth_cb(self, msg: Image):
         self._depth_msg = msg
+        self.depth_stamp = self.stamp_sec(msg.header.stamp)
 
     def js_cb(self, msg: JointState):
         jp = {n: msg.position[i] for i, n in enumerate(msg.name) if i < len(msg.position)}
         self.slide = jp.get("slide_joint", self.slide)
         self.head = [jp.get("head_yaw_joint", self.head[0]),
                      jp.get("head_pitch_joint", self.head[1])]
+        self.joint_stamp = self.stamp_sec(msg.header.stamp)
 
     def odom_cb(self, msg: Odometry):
         p = msg.pose.pose.position
         q = msg.pose.pose.orientation
         self.base_pos = [p.x, p.y, p.z]
         self.base_quat = [q.w, q.x, q.y, q.z]
+        self.odom_stamp = self.stamp_sec(msg.header.stamp)
+
+    @staticmethod
+    def stamp_sec(stamp):
+        return float(stamp.sec) + float(stamp.nanosec) * 1e-9
+
+    def state_is_fresh(self, timestamp):
+        stamps = (self.depth_stamp, self.joint_stamp, self.odom_stamp)
+        return public_state_is_fresh(timestamp, stamps, self.maximum_state_age_sec)
 
     # ---- camera->world transform from live state ----
     def camera_world_tmat(self):
@@ -139,10 +179,34 @@ class KeleDetectNode(Node):
         valid = patch[patch > 0]
         return float(np.median(valid)) * 1e-3 if len(valid) else 0.0
 
+    @staticmethod
+    def bbox_depth_m(depth_img, u, v, width, height, inset_fraction=0.15):
+        """Robust median depth from the inner object bbox."""
+        image_height, image_width = depth_img.shape[:2]
+        half_width = max(1.0, float(width) * 0.5)
+        half_height = max(1.0, float(height) * 0.5)
+        inset_x = half_width * float(inset_fraction)
+        inset_y = half_height * float(inset_fraction)
+        x0 = max(0, int(np.floor(float(u) - half_width + inset_x)))
+        x1 = min(image_width, int(np.ceil(float(u) + half_width - inset_x)))
+        y0 = max(0, int(np.floor(float(v) - half_height + inset_y)))
+        y1 = min(image_height, int(np.ceil(float(v) + half_height - inset_y)))
+        if x1 <= x0 or y1 <= y0:
+            return 0.0
+        region = depth_img[y0:y1, x0:x1].astype(np.float32)
+        valid = region[np.isfinite(region) & (region > 0)]
+        return float(np.median(valid)) * 1e-3 if len(valid) else 0.0
+
     # ---- main RGB callback ----
     def rgb_cb(self, msg: Image):
         if self.K is None or self._depth_msg is None:
             return
+        timestamp = self.stamp_sec(msg.header.stamp)
+        if not self.state_is_fresh(timestamp):
+            return
+        if self.last_inference_stamp is not None and timestamp - self.last_inference_stamp < self.minimum_inference_interval_sec:
+            return
+        self.last_inference_stamp = timestamp
         T_cam_world = self.camera_world_tmat()
         if T_cam_world is None:
             return
@@ -150,19 +214,26 @@ class KeleDetectNode(Node):
         rgb = self.bridge.imgmsg_to_cv2(msg, "bgr8")
         depth = self.bridge.imgmsg_to_cv2(self._depth_msg)  # mono16, mm
 
+        self.publish_integrated_aruco(rgb, msg, timestamp, T_cam_world)
+
         dets = self.detector.detect(rgb)
 
         out = []
         vis = rgb.copy() if self.pub_res_img else rgb
         for d in dets:
             u, v = int(d["x"]), int(d["y"])
-            depth_m = self.patch_depth_m(depth, u, v)
+            depth_m = self.bbox_depth_m(depth, u, v, d["w"], d["h"])
             if depth_m <= 0.0:
                 continue
             p_cam = self.pixel_to_cam(u, v, depth_m)
             p_world = (T_cam_world @ np.array([p_cam[0], p_cam[1], p_cam[2], 1.0]))[:3]
 
-            rec = {"class": d["class"], "conf": d.get("conf", 0.0), "world": p_world}
+            rec = {
+                "class": d["class"],
+                "conf": d.get("conf", 0.0),
+                "world": p_world,
+                "bbox": (u, v, int(d["w"]), int(d["h"])),
+            }
             out.append(rec)
 
             if self.pub_res_img:
@@ -175,7 +246,41 @@ class KeleDetectNode(Node):
 
         self.publish_detections(out, msg.header.stamp)
         if self.pub_res_img:
-            self.img_pub.publish(self.bridge.cv2_to_imgmsg(vis, "bgr8"))
+            result = self.bridge.cv2_to_imgmsg(vis, "bgr8")
+            result.header = msg.header
+            self.img_pub.publish(result)
+
+    def publish_integrated_aruco(self, rgb, msg, timestamp, camera_to_world):
+        if self.aruco_detector is None or self.aruco_tracker is None:
+            return
+        frame_id = msg.header.frame_id or "head_camera"
+        self.aruco_detector.set_frame_transform(TimedFrameTransform(
+            camera_to_world, frame_id, "world", timestamp
+        ))
+        observations = self.aruco_detector.detect(
+            rgb, timestamp=timestamp, frame_id=frame_id
+        )
+        current_ids = {observation.marker_id for observation in observations}
+        for track in self.aruco_tracker.update(observations, now=timestamp):
+            if not track.stable or track.pose is None or track.marker_id not in current_ids:
+                continue
+            slot = aruco_id_to_slot(track.marker_id)
+            pixel = self.aruco_detector.last_pixel_evidence.get(track.marker_id)
+            payload = {
+                "marker_id": track.marker_id,
+                "shelf": slot.shelf,
+                "layer": slot.layer,
+                "column": slot.column,
+                "timestamp": track.last_seen,
+                "world_pose": [track.pose.x, track.pose.y, track.pose.z],
+                "samples": track.observation_count,
+                "stable": track.stable,
+                "confidence": track.confidence,
+                "pose_variance": list(track.pose_variance),
+                "pose_source": "PUBLIC_SHARED_RGB_CAMERAINFO_ODOM_JOINT_FK",
+                "image_corners": None if pixel is None else pixel["corners"],
+            }
+            self.aruco_pub.publish(String(data=json.dumps(payload, sort_keys=True)))
 
     def publish_detections(self, recs, stamp):
         msg = Detection3DArray()
@@ -191,6 +296,11 @@ class KeleDetectNode(Node):
             hyp.pose.pose.position.y = float(r["world"][1])
             hyp.pose.pose.position.z = float(r["world"][2])
             det.results.append(hyp)
+            center_u, center_v, width, height = r["bbox"]
+            det.bbox.center.position.x = float(center_u)
+            det.bbox.center.position.y = float(center_v)
+            det.bbox.size.x = float(width)
+            det.bbox.size.y = float(height)
             msg.detections.append(det)
         self.det_pub.publish(msg)
 
@@ -205,13 +315,19 @@ def main():
                         help="disable /kele/result_image publishing")
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"],
                         help="YOLO inference device (default: auto)")
+    parser.add_argument("--minimum-inference-interval", type=float, default=0.10,
+                        help="minimum seconds between public RGB inference frames")
+    parser.add_argument("--publish-aruco", action="store_true",
+                        help="publish stable ArUco observations from the same RGB frames")
     args = parser.parse_args()
 
     rclpy.init()
     node = KeleDetectNode(weights=args.weights,
                           pub_res_img=not args.no_result_image,
                           device=args.device,
-                          confidence=args.confidence)
+                          confidence=args.confidence,
+                          minimum_inference_interval_sec=args.minimum_inference_interval,
+                          publish_aruco=args.publish_aruco)
     try:
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):

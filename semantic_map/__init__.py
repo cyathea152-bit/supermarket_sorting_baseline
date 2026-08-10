@@ -24,6 +24,7 @@ from semantic_map.shelf_observation import (
     ShelfObservationPose,
     load_shelf_observation_poses,
 )
+from semantic_map.slot_projection import PublicSlotProjector, SlotProjectionResult
 
 __all__ = [
     "ObjectInstance", "ObjectStatus", "SemanticMap", "SemanticMapUpdate",
@@ -34,4 +35,5 @@ __all__ = [
     "ObservationWorldPose",
     "OBSERVATION_POSE_SOURCES", "ShelfObservationPose",
     "load_shelf_observation_poses",
+    "PublicSlotProjector", "SlotProjectionResult",
 ]

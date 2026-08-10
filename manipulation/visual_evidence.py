@@ -50,10 +50,27 @@ class ObjectFollowEvidence:
     world_object_motion: float
     world_ee_motion: float
     relative_pose_variation: float
+    relative_pose_std: float
     direction_cosine: float
     follow_score: float
     confirmed: bool
     reason: str
+
+    @property
+    def matched_sample_count(self) -> int:
+        return self.samples
+
+    @property
+    def object_motion_distance(self) -> float:
+        return self.world_object_motion
+
+    @property
+    def ee_motion_distance(self) -> float:
+        return self.world_ee_motion
+
+    @property
+    def object_follow_score(self) -> float:
+        return self.follow_score
 
 
 class ObjectFollowAnalyzer:
@@ -73,7 +90,7 @@ class ObjectFollowAnalyzer:
         if any(not isinstance(sample, VisualPoseSample) for sample in values):
             raise TypeError("object-follow samples must be VisualPoseSample")
         if len(values) < self.minimum_samples:
-            return ObjectFollowEvidence(len(values), 0.0, 0.0, math.inf, -1.0, 0.0, False, "INSUFFICIENT_FOLLOW_SAMPLES")
+            return ObjectFollowEvidence(len(values), 0.0, 0.0, math.inf, math.inf, -1.0, 0.0, False, "INSUFFICIENT_FOLLOW_SAMPLES")
         object_xyz = np.asarray([sample.object_xyz for sample in values], dtype=float)
         ee_xyz = np.asarray([sample.ee_xyz for sample in values], dtype=float)
         object_delta = object_xyz[-1] - object_xyz[0]
@@ -81,10 +98,11 @@ class ObjectFollowAnalyzer:
         object_motion = float(np.linalg.norm(object_delta))
         ee_motion = float(np.linalg.norm(ee_delta))
         if ee_motion < self.minimum_ee_motion_m:
-            return ObjectFollowEvidence(len(values), object_motion, ee_motion, math.inf, -1.0, 0.0, False, "EE_MOTION_TOO_SMALL")
+            return ObjectFollowEvidence(len(values), object_motion, ee_motion, math.inf, math.inf, -1.0, 0.0, False, "EE_MOTION_TOO_SMALL")
         direction_cosine = float(np.dot(object_delta, ee_delta) / max(object_motion * ee_motion, 1e-9))
         relative = object_xyz - ee_xyz
         relative_variation = float(np.max(np.linalg.norm(relative - np.median(relative, axis=0), axis=1)))
+        relative_std = float(np.sqrt(np.mean(np.var(relative, axis=0))))
         motion_ratio = object_motion / ee_motion
         direction_score = float(np.clip((direction_cosine + 1.0) * 0.5, 0.0, 1.0))
         relative_score = float(np.clip(1.0 - relative_variation / self.maximum_relative_variation_m, 0.0, 1.0))
@@ -92,7 +110,7 @@ class ObjectFollowAnalyzer:
         follow_score = 0.4 * direction_score + 0.4 * relative_score + 0.2 * ratio_score
         confirmed = object_motion >= self.minimum_motion_ratio * ee_motion and direction_cosine >= self.minimum_direction_cosine and relative_variation <= self.maximum_relative_variation_m
         reason = "OBJECT_FOLLOWS_EE" if confirmed else "OBJECT_NOT_FOLLOWING_EE"
-        return ObjectFollowEvidence(len(values), object_motion, ee_motion, relative_variation, direction_cosine, follow_score, confirmed, reason)
+        return ObjectFollowEvidence(len(values), object_motion, ee_motion, relative_variation, relative_std, direction_cosine, follow_score, confirmed, reason)
 
 
 @dataclass(frozen=True)

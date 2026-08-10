@@ -1,0 +1,23 @@
+M4.6 起始审计
+日期：2026-08-10（Asia/Shanghai）
+工作区：/mnt/data/4/supermarket_sorting_baseline
+分支：v2.1
+HEAD：18549fb2b93219f78354a6bcf41b006e25901540
+起始工作区：干净
+
+运行容器：
+- supermarket_sorting_server_m45_fixed，supermarket_sorting:server，运行中
+- supermarket_sorting_client_m45，supermarket_sorting:client，运行中
+- 两个容器 DeviceRequests 均为 all GPU
+
+GPU：
+- 宿主审计 namespace 中 nvidia-smi 无法连接驱动
+- 官方 Client 容器中 nvidia-smi 正常：driver 595.71.05，RTX 5060 Laptop GPU
+- torch 2.7.1+cu128，CUDA runtime 12.8，cuda available=true
+- 512x512 CUDA 矩阵乘法和 synchronize 实算通过
+
+/cmd_vel 起始审计：0 个 publisher、1 个官方 Server subscriber；没有第二 publisher。
+真实运动阶段仍只允许 BaseCommandSupervisor 成为唯一 publisher。
+
+未修改官方 Server，未读取 Server 内部商品、货架、配送平台、碰撞或抓取真值，
+未删除用户代码、权重、镜像、旧容器或既有诊断证据。

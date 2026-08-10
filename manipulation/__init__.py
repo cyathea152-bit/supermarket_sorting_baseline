@@ -9,6 +9,11 @@ from manipulation.visual_evidence import (
     ObjectFollowAnalyzer, ObjectFollowEvidence, PreGraspEvidence,
     ShelfVacancyAnalyzer, ShelfVacancyEvidence, VisualPoseSample,
 )
+from manipulation.evidence_recorder import (
+    CarryDecisionGate, EvidenceManipulationState, GraspDetectionEvidence,
+    GraspEvidenceRecorder, GraspEvidenceSample, OcclusionDecision,
+    OcclusionEvidencePolicy,
+)
 
 __all__ = [
     "GraspActionResult", "GraspController", "GraspPhase", "GraspPrecheck",
@@ -17,4 +22,7 @@ __all__ = [
     "CarryEvidence", "CarryMonitor", "CarryMonitorResult", "CarryStatus",
     "ObjectFollowAnalyzer", "ObjectFollowEvidence", "PreGraspEvidence",
     "ShelfVacancyAnalyzer", "ShelfVacancyEvidence", "VisualPoseSample",
+    "CarryDecisionGate", "EvidenceManipulationState", "GraspDetectionEvidence",
+    "GraspEvidenceRecorder", "GraspEvidenceSample", "OcclusionDecision",
+    "OcclusionEvidencePolicy",
 ]

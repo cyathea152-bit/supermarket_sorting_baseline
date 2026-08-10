@@ -1,0 +1,529 @@
+#!/usr/bin/env python3
+"""Execute one safety-gated kele grasp and record synchronized public evidence."""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import asdict
+import json
+import math
+from pathlib import Path
+import sys
+import time
+
+BASELINE_ROOT = Path(__file__).resolve().parents[1]
+if str(BASELINE_ROOT) not in sys.path:
+    sys.path.insert(0, str(BASELINE_ROOT))
+
+import cv2
+from cv_bridge import CvBridge
+import numpy as np
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from sensor_msgs.msg import Image
+from std_msgs.msg import Bool, Float64MultiArray
+
+from manipulation import (
+    CarryEvidence,
+    CarryMonitor,
+    CarryStatus,
+    EvidenceManipulationState,
+    GraspDetectionEvidence,
+    GraspEvidence,
+    GraspEvidenceRecorder,
+    GraspEvidenceSample,
+    GraspVerification,
+    ObjectFollowAnalyzer,
+    VerificationStatus,
+)
+from tools.validate_live_grasp_ik import (
+    GRASP_SLIDE_M,
+    LiveGraspIkAdmissionNode,
+)
+
+
+JOINT_CONVERGENCE_TOLERANCE_RAD = 0.055
+JOINT_CARTESIAN_FALLBACK_LIMIT_RAD = 0.08
+CARTESIAN_POSITION_TOLERANCE_M = 0.025
+CARTESIAN_ORIENTATION_TOLERANCE_RAD = 0.08
+GRIPPER_CLOSED_POSITION = 0.08
+GRIPPER_SETTLE_TIME_SEC = 2.0
+GRASP_HEAD_PAN_RAD = -0.05
+GRASP_HEAD_TILT_RAD = -0.20
+HEAD_CONVERGENCE_TOLERANCE_RAD = 0.03
+
+
+def cartesian_pose_error(target: np.ndarray, measured: np.ndarray) -> tuple[float, float]:
+    position_error = float(np.linalg.norm(target[:3, 3] - measured[:3, 3]))
+    relative_rotation = target[:3, :3].T @ measured[:3, :3]
+    cosine = float(np.clip((np.trace(relative_rotation) - 1.0) * 0.5, -1.0, 1.0))
+    return position_error, float(math.acos(cosine))
+
+
+def carry_status_to_held_after_lift(status: CarryStatus) -> bool | None:
+    if status is CarryStatus.HELD:
+        return True
+    if status is CarryStatus.LOST:
+        return False
+    return None
+
+
+def grasp_posture_converged(joint_positions: dict[str, float]) -> bool:
+    required = ("slide_joint", "head_yaw_joint", "head_pitch_joint")
+    if any(name not in joint_positions for name in required):
+        return False
+    return (
+        abs(float(joint_positions["slide_joint"]) - GRASP_SLIDE_M) < 0.02
+        and abs(float(joint_positions["head_yaw_joint"]) - GRASP_HEAD_PAN_RAD)
+        < HEAD_CONVERGENCE_TOLERANCE_RAD
+        and abs(float(joint_positions["head_pitch_joint"]) - GRASP_HEAD_TILT_RAD)
+        < HEAD_CONVERGENCE_TOLERANCE_RAD
+    )
+
+
+class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
+    def __init__(self, *, minimum_frames: int, output_dir: Path, state_timeout_sec: float) -> None:
+        super().__init__(minimum_frames=minimum_frames)
+        self._node_name = "m46_live_kele_grasp"
+        self.output_dir = output_dir
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        self.state_timeout_sec = float(state_timeout_sec)
+        self.bridge = CvBridge()
+        self.recorder = GraspEvidenceRecorder(maximum_timestamp_skew_sec=0.05)
+        self.follow_analyzer = ObjectFollowAnalyzer()
+        self.grasp_verifier = GraspVerification()
+        self.carry_monitor = CarryMonitor()
+        self.lock_publisher = self.create_publisher(Bool, "/baseline/manipulation_lock", 10)
+        self.spine_publisher = self.create_publisher(
+            Float64MultiArray, "/spine_forward_position_controller/commands", 5
+        )
+        self.right_arm_publisher = self.create_publisher(
+            Float64MultiArray, "/right_arm_forward_position_controller/commands", 5
+        )
+        self.head_publisher = self.create_publisher(
+            Float64MultiArray, "/head_forward_position_controller/commands", 5
+        )
+        self.create_subscription(Image, "/kele/result_image", self.image_cb, 10)
+        self.timer = self.create_timer(0.02, self.tick)
+        self.state = "WAIT_POSTURE"
+        self.state_started = time.monotonic()
+        self.initialized = False
+        self.finished = False
+        self.outcome = None
+        self.ik_payload = None
+        self.waypoint_commands = []
+        self.waypoint_index = 0
+        self.slide_command = 0.0
+        self.slide_target = 0.0
+        self.arm_command = np.zeros(6)
+        self.arm_target = np.zeros(6)
+        self.gripper_command = 0.0
+        self.gripper_target = 0.0
+        self.pending_keyframe = None
+        self.last_object_world = None
+        self.initial_object_world = None
+        self.close_command_sent = False
+
+    def detection_cb(self, msg) -> None:
+        super().detection_cb(msg)
+        if self.state in {
+            "PREGRASP", "FEED", "CLOSE", "LIFT", "RETREAT", "CARRY_CHECK"
+        }:
+            self.record_detection_message(msg)
+
+    def initialize_commands(self) -> bool:
+        if self.joint_positions is None:
+            return False
+        self.slide_command = float(self.joint_positions["slide_joint"])
+        self.slide_target = GRASP_SLIDE_M
+        self.arm_command = np.asarray([
+            self.joint_positions[f"right_arm_joint{index}"] for index in range(1, 7)
+        ])
+        self.arm_target = self.arm_command.copy()
+        self.gripper_command = float(self.joint_positions["right_arm_eef_gripper_joint"])
+        self.gripper_target = self.gripper_command
+        self.initialized = True
+        return True
+
+    def enter_state(self, state: str, *, keyframe: str | None = None) -> None:
+        self.state = state
+        self.state_started = time.monotonic()
+        self.pending_keyframe = keyframe
+        self.get_logger().info(f"live grasp state={state}")
+
+    def motion_converged(self) -> bool:
+        if self.joint_positions is None:
+            return False
+        measured_slide = float(self.joint_positions["slide_joint"])
+        slide_error = abs(measured_slide - self.slide_target)
+        arm_measured = np.asarray([
+            self.joint_positions[f"right_arm_joint{index}"] for index in range(1, 7)
+        ])
+        arm_error = float(np.max(np.abs(arm_measured - self.arm_target)))
+        arm_converged = arm_error < JOINT_CONVERGENCE_TOLERANCE_RAD
+        if not arm_converged and arm_error < JOINT_CARTESIAN_FALLBACK_LIMIT_RAD:
+            target_transform = self._live_kdl.forward_kinematics(
+                np.concatenate([[self.slide_target], self.arm_target]), index="right"
+            )[1]
+            measured_transform = self._live_kdl.forward_kinematics(
+                np.concatenate([[measured_slide], arm_measured]), index="right"
+            )[1]
+            position_error, orientation_error = cartesian_pose_error(
+                target_transform, measured_transform
+            )
+            arm_converged = (
+                position_error <= CARTESIAN_POSITION_TOLERANCE_M
+                and orientation_error <= CARTESIAN_ORIENTATION_TOLERANCE_RAD
+            )
+        gripper_error = abs(
+            float(self.joint_positions["right_arm_eef_gripper_joint"]) - self.gripper_target
+        )
+        gripper_converged = self.state != "OPEN" or gripper_error < 0.06
+        return slide_error < 0.02 and arm_converged and gripper_converged
+
+    def slew_commands(self) -> None:
+        arm_step = 1.0 * 0.02
+        slide_step = 0.20 * 0.02
+        gripper_step = 1.0 * 0.02
+        self.slide_command += float(np.clip(
+            self.slide_target - self.slide_command, -slide_step, slide_step
+        ))
+        self.arm_command += np.clip(
+            self.arm_target - self.arm_command, -arm_step, arm_step
+        )
+        self.gripper_command += float(np.clip(
+            self.gripper_target - self.gripper_command, -gripper_step, gripper_step
+        ))
+
+    def publish_commands(self) -> None:
+        self.lock_publisher.publish(Bool(data=True))
+        self.head_publisher.publish(Float64MultiArray(
+            data=[GRASP_HEAD_PAN_RAD, GRASP_HEAD_TILT_RAD]
+        ))
+        if not self.initialized:
+            return
+        self.slew_commands()
+        self.spine_publisher.publish(Float64MultiArray(data=[self.slide_command]))
+        self.right_arm_publisher.publish(Float64MultiArray(
+            data=[float(value) for value in self.arm_command] + [self.gripper_command]
+        ))
+
+    def release_lock(self) -> None:
+        self.lock_publisher.publish(Bool(data=False))
+
+    def tick(self) -> None:
+        self.publish_commands()
+        if self.finished:
+            return
+        if not self.initialized and not self.initialize_commands():
+            return
+        if time.monotonic() - self.state_started > self.state_timeout_sec:
+            self.finish("UNCERTAIN", f"STATE_TIMEOUT_{self.state}")
+            return
+        if self.state == "WAIT_POSTURE":
+            if not grasp_posture_converged(self.joint_positions):
+                return
+            self.reset_target_evidence()
+            self.enter_state("WAIT_ADMISSION")
+        elif self.state == "WAIT_ADMISSION":
+            if not self.ready():
+                return
+            self.ik_payload = self.validate_ik()
+            if not self.ik_payload["admitted"]:
+                self.finish("UNCERTAIN", self.ik_payload["reason"])
+                return
+            self.waypoint_commands = [
+                np.asarray(waypoint["joint_positions"][1:7], dtype=float)
+                for waypoint in self.ik_payload["waypoints"]
+            ]
+            self.initial_object_world = np.asarray(
+                self.ik_payload["target"]["object_world_pose"], dtype=float
+            )
+            self.last_object_world = self.initial_object_world.copy()
+            self.slide_target = GRASP_SLIDE_M
+            self.gripper_target = 1.0
+            self.enter_state("OPEN")
+        elif self.state == "OPEN" and self.motion_converged():
+            self.arm_target = self.waypoint_commands[0]
+            self.enter_state("PREGRASP", keyframe="pregrasp.png")
+        elif self.state == "PREGRASP" and self.motion_converged():
+            self.waypoint_index = 1
+            self.arm_target = self.waypoint_commands[self.waypoint_index]
+            self.enter_state("FEED")
+        elif self.state == "FEED" and self.motion_converged():
+            self.waypoint_index += 1
+            if self.waypoint_index >= len(self.waypoint_commands):
+                self.gripper_target = GRIPPER_CLOSED_POSITION
+                self.close_command_sent = True
+                self.enter_state("CLOSE", keyframe="close.png")
+            else:
+                self.arm_target = self.waypoint_commands[self.waypoint_index]
+                self.state_started = time.monotonic()
+        elif (
+            self.state == "CLOSE"
+            and time.monotonic() - self.state_started >= GRIPPER_SETTLE_TIME_SEC
+        ):
+            self.slide_target = GRASP_SLIDE_M - 0.05
+            self.enter_state("LIFT", keyframe="lift_start.png")
+        elif self.state == "LIFT" and self.motion_converged():
+            self.arm_target = self.waypoint_commands[0]
+            self.enter_state("RETREAT", keyframe="lift_end.png")
+        elif self.state == "RETREAT" and self.motion_converged():
+            self.enter_state("CARRY_CHECK", keyframe="retreat.png")
+        elif self.state == "CARRY_CHECK" and time.monotonic() - self.state_started >= 2.0:
+            self.pending_keyframe = "carry_check.png"
+            self.evaluate_outcome()
+
+    def evidence_state(self):
+        mapping = {
+            "PREGRASP": EvidenceManipulationState.PREGRASP,
+            "FEED": EvidenceManipulationState.PREGRASP,
+            "CLOSE": EvidenceManipulationState.CLOSE,
+            "LIFT": EvidenceManipulationState.LIFT,
+            "RETREAT": EvidenceManipulationState.RETREAT,
+            "CARRY_CHECK": EvidenceManipulationState.CARRY_CHECK,
+        }
+        return mapping.get(self.state)
+
+    def ee_world_from_state(self, base_xy, base_yaw, joint_positions) -> np.ndarray:
+        measured_arm = np.asarray([
+            joint_positions[f"right_arm_joint{index}"] for index in range(1, 7)
+        ])
+        measured_slide = float(joint_positions["slide_joint"])
+        _, transform = self._live_kdl.forward_kinematics(
+            np.concatenate([[measured_slide], measured_arm]), index="right"
+        )
+        footprint = transform[:3, 3]
+        cosine, sine = math.cos(base_yaw), math.sin(base_yaw)
+        return np.asarray([
+            base_xy[0] + cosine * footprint[0] - sine * footprint[1],
+            base_xy[1] + sine * footprint[0] + cosine * footprint[1],
+            footprint[2],
+        ])
+
+    def ee_world(self) -> np.ndarray:
+        return self.ee_world_from_state(self.base_xy, self.base_yaw, self.joint_positions)
+
+    @property
+    def _live_kdl(self):
+        if not hasattr(self, "_kdl_instance"):
+            from kinematics.mmk2_kdl import MMK2Kdl
+            self._kdl_instance = MMK2Kdl()
+        return self._kdl_instance
+
+    def record_detection_message(self, msg) -> None:
+        state = self.evidence_state()
+        if state is None or self.joint_positions is None or self.base_xy is None:
+            return
+        timestamp = self.stamp_sec(msg.header.stamp)
+        public_state = self.time_aligned_public_state(timestamp)
+        if public_state is None:
+            return
+        candidates = []
+        for detection in msg.detections:
+            if not detection.results:
+                continue
+            hypothesis = detection.results[0]
+            if hypothesis.hypothesis.class_id != "kele":
+                continue
+            position = hypothesis.pose.pose.position
+            world = np.asarray([position.x, position.y, position.z], dtype=float)
+            reference = self.last_object_world if self.last_object_world is not None else self.initial_object_world
+            candidates.append((float(np.linalg.norm(world - reference)), detection, world))
+        detection_evidence = None
+        object_world = None
+        object_timestamp = None
+        if candidates:
+            _, detection, object_world = min(candidates, key=lambda value: value[0])
+            if np.linalg.norm(object_world - self.last_object_world) <= 0.35:
+                self.last_object_world = object_world.copy()
+                hypothesis = detection.results[0]
+                half_width = float(detection.bbox.size.x) * 0.5
+                half_height = float(detection.bbox.size.y) * 0.5
+                center = detection.bbox.center.position
+                detection_evidence = GraspDetectionEvidence(
+                    "kele",
+                    float(hypothesis.hypothesis.score),
+                    (
+                        float(center.x) - half_width,
+                        float(center.y) - half_height,
+                        float(center.x) + half_width,
+                        float(center.y) + half_height,
+                    ),
+                )
+                object_timestamp = timestamp
+            else:
+                object_world = None
+        try:
+            self.recorder.record(GraspEvidenceSample(
+                timestamp=timestamp,
+                camera_timestamp=timestamp,
+                object_timestamp=object_timestamp,
+                ee_timestamp=public_state["joint_stamp"],
+                detection=detection_evidence,
+                object_world_pose=None if object_world is None else tuple(map(float, object_world)),
+                ee_world_pose=tuple(map(float, self.ee_world_from_state(
+                    public_state["base_xy"],
+                    public_state["base_yaw"],
+                    public_state["joint_positions"],
+                ))),
+                gripper_position=float(public_state["joint_positions"]["right_arm_eef_gripper_joint"]),
+                aruco_id=int(self.ik_payload["target"]["aruco_id"]),
+                slot_world_pose=tuple(map(float, self.ik_payload["target"]["marker_world_pose"])),
+                robot_odom=(
+                    float(public_state["base_xy"][0]),
+                    float(public_state["base_xy"][1]),
+                    float(public_state["base_yaw"]),
+                ),
+                manipulation_state=state,
+            ))
+        except ValueError as exc:
+            self.get_logger().warning(f"skip grasp evidence sample: {exc}")
+
+    def image_cb(self, msg: Image) -> None:
+        if self.pending_keyframe is None or self.ik_payload is None:
+            return
+        image = self.bridge.imgmsg_to_cv2(msg, "bgr8")
+        timestamp = self.stamp_sec(msg.header.stamp)
+        ee = self.ee_world() if self.joint_positions is not None else np.full(3, np.nan)
+        target = self.ik_payload["target"]
+        lines = [
+            f"state={self.state} t={timestamp:.3f}",
+            f"aruco={target['aruco_id']} slot={target['slot']}",
+            f"object={np.round(self.last_object_world, 3)}",
+            f"ee={np.round(ee, 3)}",
+        ]
+        for index, line in enumerate(lines):
+            cv2.putText(
+                image, line, (12, 24 + index * 22), cv2.FONT_HERSHEY_SIMPLEX,
+                0.55, (0, 255, 255), 2,
+            )
+        cv2.imwrite(str(self.output_dir / self.pending_keyframe), image)
+        self.pending_keyframe = None
+
+    def evaluate_outcome(self) -> None:
+        follow = self.follow_analyzer.evaluate(self.recorder.object_follow_samples())
+        measured_gripper = float(self.joint_positions["right_arm_eef_gripper_joint"])
+        nonzero_gap = measured_gripper > 0.12
+        post_grasp_states = {
+            EvidenceManipulationState.LIFT,
+            EvidenceManipulationState.RETREAT,
+            EvidenceManipulationState.CARRY_CHECK,
+        }
+        visible_samples = [
+            sample for sample in self.recorder.samples
+            if sample.object_world_pose is not None
+            and sample.manipulation_state in post_grasp_states
+        ]
+        final_sample = visible_samples[-1] if visible_samples else None
+        object_near_gripper = None
+        object_remaining = None
+        object_lifted = None
+        if final_sample is not None:
+            object_near_gripper = math.dist(
+                final_sample.object_world_pose, final_sample.ee_world_pose
+            ) <= 0.18
+            object_remaining = math.dist(
+                final_sample.object_world_pose, tuple(map(float, self.initial_object_world))
+            ) <= 0.08
+            lift_samples = visible_samples
+            if len(lift_samples) >= 2:
+                object_lifted = (
+                    lift_samples[-1].object_world_pose[2]
+                    - lift_samples[0].object_world_pose[2]
+                ) >= 0.025
+        follow_value = follow.confirmed if follow.reason != "INSUFFICIENT_FOLLOW_SAMPLES" else None
+        carry = self.carry_monitor.evaluate(CarryEvidence(
+            gripper_gap_valid=nonzero_gap,
+            object_near_gripper=object_near_gripper,
+            object_follow_confirmed=follow_value,
+            object_in_source_slot=object_remaining,
+            dropped_observed=False,
+        ))
+        verification = self.grasp_verifier.evaluate(GraspEvidence(
+            gripper_position=measured_gripper,
+            close_command_sent=self.close_command_sent,
+            nonzero_gripper_gap=nonzero_gap,
+            source_slot_empty=None,
+            object_lifted=object_lifted,
+            held_after_lift=carry_status_to_held_after_lift(carry.status),
+            pregrasp_target_confirmed=True,
+            object_follow_confirmed=follow_value,
+            object_near_gripper=object_near_gripper,
+            object_remaining_in_slot=object_remaining,
+        ))
+        self.outcome = {
+            "grasp_verification": verification.status.value,
+            "grasp_reason": verification.reason,
+            "carry_status": carry.status.value,
+            "carry_reason": carry.reason,
+            "object_follow": asdict(follow),
+            "measured_gripper_position": measured_gripper,
+            "nonzero_gripper_gap": nonzero_gap,
+            "object_near_gripper": object_near_gripper,
+            "object_remaining_in_slot": object_remaining,
+            "object_lifted": object_lifted,
+        }
+        self.finish(verification.status.value, verification.reason)
+
+    def finish(self, status: str, reason: str) -> None:
+        if self.finished:
+            return
+        self.finished = True
+        if self.outcome is None:
+            self.outcome = {
+                "grasp_verification": status,
+                "grasp_reason": reason,
+                "carry_status": CarryStatus.UNCERTAIN.value,
+            }
+        payload = {
+            "outcome": self.outcome,
+            "ik_admission": self.ik_payload,
+            "samples": [asdict(sample) for sample in self.recorder.samples],
+            "safety": {
+                "manipulation_lock_published": True,
+                "base_desired_command_published_by_grasp_node": False,
+            },
+        }
+        (self.output_dir / "evidence.json").write_text(
+            json.dumps(payload, indent=2), encoding="utf-8"
+        )
+        self.get_logger().info(f"live grasp finished status={status} reason={reason}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--minimum-frames", type=int, default=5)
+    parser.add_argument("--state-timeout", type=float, default=18.0)
+    parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--overall-timeout", type=float, default=120.0)
+    args = parser.parse_args()
+    rclpy.init()
+    node = LiveKeleGraspNode(
+        minimum_frames=args.minimum_frames,
+        output_dir=args.output_dir,
+        state_timeout_sec=args.state_timeout,
+    )
+    deadline = time.monotonic() + args.overall_timeout
+    try:
+        while not node.finished and time.monotonic() < deadline:
+            rclpy.spin_once(node, timeout_sec=0.05)
+    except ExternalShutdownException:
+        pass
+    if not node.finished:
+        node.finish("UNCERTAIN", "OVERALL_TIMEOUT")
+    for _ in range(5):
+        node.publish_commands()
+        rclpy.spin_once(node, timeout_sec=0.02)
+    for _ in range(5):
+        node.release_lock()
+        rclpy.spin_once(node, timeout_sec=0.02)
+    status = node.outcome["grasp_verification"]
+    node.destroy_node()
+    rclpy.shutdown()
+    if status != VerificationStatus.CONFIRMED.value:
+        raise SystemExit(f"GRASP_{status}")
+
+
+if __name__ == "__main__":
+    main()

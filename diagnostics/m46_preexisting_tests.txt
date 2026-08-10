@@ -1,0 +1,12 @@
+M4.6 原有测试回归
+日期：2026-08-10
+容器：supermarket_sorting_client_m45（官方 Client 镜像）
+命令：PYTHONPYCACHEPREFIX=/tmp/m46_preexisting_pycache python3 -m pytest -q
+
+........................................................................ [ 40%]
+........................................................................ [ 81%]
+................................                                         [100%]
+176 passed, 2 warnings in 7.33s
+
+两条 warning 均为只读 bind mount 下 pytest 无法创建 .pytest_cache，
+不影响测试执行与结果。

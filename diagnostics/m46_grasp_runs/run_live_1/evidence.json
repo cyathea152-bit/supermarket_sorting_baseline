@@ -1,0 +1,149 @@
+{
+  "outcome": {
+    "grasp_verification": "UNCERTAIN",
+    "grasp_reason": "PUBLIC_STATE_STALE",
+    "carry_status": "UNCERTAIN"
+  },
+  "ik_admission": {
+    "admitted": false,
+    "reason": "PUBLIC_STATE_STALE",
+    "target": {
+      "aruco_id": 28,
+      "slot": "D_L1_C2",
+      "timestamp": 1786333274.533234,
+      "confidence": 0.7374168634414673,
+      "sample_count": 5,
+      "object_world_pose": [
+        0.9167682755359475,
+        3.2556220262298754,
+        0.9967108258402886
+      ],
+      "marker_world_pose": [
+        0.9012600605505632,
+        3.218416912895568,
+        1.1367692880204143
+      ],
+      "projection_distance_m": 0.1457507602913071,
+      "projection_timestamp_skew_sec": 0.08357453346252441
+    },
+    "base_world_pose": [
+      1.0796730688401128,
+      2.5070640158585533,
+      1.8362472740896414
+    ],
+    "object_center_footprint": [
+      0.7915764066566433,
+      -0.039181099396311786,
+      0.9967108258402886
+    ],
+    "public_state_timestamp_skew_sec": 0.2526204586029053,
+    "waypoints": [
+      {
+        "forward_offset_m": -0.22,
+        "target_footprint": [
+          0.5715764066566433,
+          -0.039181099396311786,
+          0.9867108258402886
+        ],
+        "success": true,
+        "reason": "ok",
+        "joint_positions": [
+          0.11,
+          -0.7343701671666255,
+          -1.6500034147554778,
+          0.8340810589480161,
+          -2.0710788814291377,
+          -1.726828455141241,
+          0.4834207741683417
+        ],
+        "diagnostics": {}
+      },
+      {
+        "forward_offset_m": -0.15,
+        "target_footprint": [
+          0.6415764066566433,
+          -0.039181099396311786,
+          0.9867108258402886
+        ],
+        "success": true,
+        "reason": "ok",
+        "joint_positions": [
+          0.11,
+          -0.6416967531436768,
+          -1.6384386879335153,
+          1.0409768265005375,
+          -2.0089846877006874,
+          -1.500195975007362,
+          0.5191027713658092
+        ],
+        "diagnostics": {}
+      },
+      {
+        "forward_offset_m": -0.09,
+        "target_footprint": [
+          0.7015764066566433,
+          -0.039181099396311786,
+          0.9867108258402886
+        ],
+        "success": true,
+        "reason": "ok",
+        "joint_positions": [
+          0.11,
+          -0.5770733612326351,
+          -1.6752747336098686,
+          1.2629830792310042,
+          -1.9817394003864042,
+          -1.3081901188577718,
+          0.5440463048170715
+        ],
+        "diagnostics": {}
+      },
+      {
+        "forward_offset_m": -0.035,
+        "target_footprint": [
+          0.7565764066566433,
+          -0.039181099396311786,
+          0.9867108258402886
+        ],
+        "success": true,
+        "reason": "ok",
+        "joint_positions": [
+          0.11,
+          -0.5272874177800007,
+          -1.7472325783893534,
+          1.512090914231588,
+          -1.9757790805313284,
+          -1.1268504000069834,
+          0.5726613750473923
+        ],
+        "diagnostics": {}
+      },
+      {
+        "forward_offset_m": 0.035,
+        "target_footprint": [
+          0.8265764066566433,
+          -0.039181099396311786,
+          0.9867108258402886
+        ],
+        "success": true,
+        "reason": "ok",
+        "joint_positions": [
+          0.11,
+          -0.47424619264684187,
+          -1.9123705781988378,
+          1.9423889856016956,
+          -2.009676710418221,
+          -0.8632011719616649,
+          0.6443334874092762
+        ],
+        "diagnostics": {}
+      }
+    ],
+    "command_publishers_created": 0
+  },
+  "samples": [],
+  "safety": {
+    "manipulation_lock_published": true,
+    "base_desired_command_published_by_grasp_node": false
+  }
+}
