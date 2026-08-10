@@ -183,3 +183,17 @@ class PathFollower:
             None,
             None,
         )
+
+
+def final_yaw_rate(current_yaw: float, goal_yaw: float, *, tolerance: float, kp: float, maximum: float) -> tuple[float, bool]:
+    """Return a bounded in-place turn command after the XY path is complete."""
+
+    values = (current_yaw, goal_yaw, tolerance, kp, maximum)
+    if any(not math.isfinite(value) for value in values):
+        raise ValueError("final yaw parameters must be finite")
+    if tolerance <= 0.0 or kp <= 0.0 or maximum <= 0.0:
+        raise ValueError("final yaw thresholds must be positive")
+    error = (goal_yaw - current_yaw + math.pi) % (2.0 * math.pi) - math.pi
+    if abs(error) <= tolerance:
+        return 0.0, True
+    return max(-maximum, min(maximum, kp * error)), False

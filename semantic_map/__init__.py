@@ -15,10 +15,23 @@ from semantic_map.slot_association import (
     SlotAssociationStatus,
     SlotKindBelief,
 )
+from semantic_map.shelf_observation import (
+    ArucoCoverageMatrix,
+    HeadScanSafetyGate,
+    MarkerCoverageObservation,
+    ObservationWorldPose,
+    OBSERVATION_POSE_SOURCES,
+    ShelfObservationPose,
+    load_shelf_observation_poses,
+)
 
 __all__ = [
     "ObjectInstance", "ObjectStatus", "SemanticMap", "SemanticMapUpdate",
     "ShelfSlot", "all_shelf_slots", "aruco_id_to_slot", "slot_to_aruco_id",
     "PoseSample", "SlotAssociation", "SlotAssociationResult",
     "SlotAssociationStatus", "SlotKindBelief",
+    "ArucoCoverageMatrix", "HeadScanSafetyGate", "MarkerCoverageObservation",
+    "ObservationWorldPose",
+    "OBSERVATION_POSE_SOURCES", "ShelfObservationPose",
+    "load_shelf_observation_poses",
 ]

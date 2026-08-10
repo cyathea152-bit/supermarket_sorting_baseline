@@ -17,7 +17,7 @@ from rclpy.signals import SignalHandlerOptions
 from sensor_msgs.msg import LaserScan
 from tf2_msgs.msg import TFMessage
 
-from core.path_follower import PathFollower, PathFollowerConfig
+from core.path_follower import PathFollower, PathFollowerConfig, final_yaw_rate
 from core.scan_safety import ScanSafetyConfig, evaluate_scan
 from core.sensor_health import SensorHealthConfig, SensorHealthMonitor
 from navigation.a_star import AStarPlanner
@@ -41,6 +41,11 @@ class PathFollowerNode(Node):
             float(self.declare_parameter("goal_x", 1.92).value),
             float(self.declare_parameter("goal_y", -1.50).value),
         )
+        goal_yaw_parameter = float(self.declare_parameter("goal_yaw", 999.0).value)
+        self._goal_yaw = goal_yaw_parameter if -math.pi <= goal_yaw_parameter <= math.pi else None
+        self._goal_yaw_tolerance = float(self.declare_parameter("goal_yaw_tolerance", 0.03).value)
+        self._final_yaw_kp = float(self.declare_parameter("final_yaw_kp", 1.5).value)
+        self._final_yaw_max_speed = float(self.declare_parameter("final_yaw_max_speed", 0.35).value)
         follower_config = PathFollowerConfig(
             linear_speed=float(self.declare_parameter("linear_speed", 0.22).value),
             max_angular_speed=float(self.declare_parameter("max_angular_speed", 1.0).value),
@@ -160,7 +165,19 @@ class PathFollowerNode(Node):
                 costmap=self._costmap,
                 sensors_ready=snapshot.ready,
             )
-        self._publish(output.command.linear_x, output.command.angular_z)
+        if output.reached_goal and self._goal_yaw is not None:
+            angular, aligned = final_yaw_rate(
+                self._pose.yaw,
+                self._goal_yaw,
+                tolerance=self._goal_yaw_tolerance,
+                kp=self._final_yaw_kp,
+                maximum=self._final_yaw_max_speed,
+            )
+            self._publish(0.0, angular)
+            if not aligned:
+                return
+        else:
+            self._publish(output.command.linear_x, output.command.angular_z)
         if output.reached_goal and not self._goal_reported:
             self.get_logger().info("m2 path follower reached configured goal")
             self._goal_reported = True

@@ -1,0 +1,29 @@
+shelf_observation_poses:
+- name: shelf_c_public_1
+  world_pose:
+    x: 1.5187207446247373
+    y: 1.0049977204621348
+    yaw: 1.9248813667995337
+    frame_id: world
+  shelf: C
+  allowed_head_pan_range: [-0.3, 0.3]
+  allowed_head_tilt_range: [-0.2, 0.16]
+  minimum_clearance: 0.919345498085022
+  visible_marker_ids_observed: []
+  source: MANUALLY_VALIDATED_PUBLIC_POSE
+  calibrated_at: '2026-08-10T02:32:57.001665+00:00'
+  confidence: 0.4
+- name: shelf_d_public_1
+  world_pose:
+    x: 1.2893010086885832
+    y: 1.791457408781416
+    yaw: 1.8729105183921941
+    frame_id: world
+  shelf: D
+  allowed_head_pan_range: [-0.3, 0.3]
+  allowed_head_tilt_range: [-0.2, 0.16]
+  minimum_clearance: 0.723745584487915
+  visible_marker_ids_observed: [17, 28, 29, 32, 37]
+  source: MANUALLY_VALIDATED_PUBLIC_POSE
+  calibrated_at: '2026-08-10T02:44:24.000358+00:00'
+  confidence: 0.9
