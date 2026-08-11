@@ -7,9 +7,11 @@ from enum import Enum
 import math
 
 from manipulation.visual_evidence import CarryStatus, VisualPoseSample
+from manipulation.slot_relative_displacement import ObservationQuality
 
 
 class EvidenceManipulationState(str, Enum):
+    BASELINE_EVIDENCE = "BASELINE_EVIDENCE"
     PREGRASP = "PREGRASP"
     CLOSE = "CLOSE"
     LIFT = "LIFT"
@@ -46,11 +48,26 @@ class GraspEvidenceSample:
     slot_world_pose: tuple[float, float, float]
     robot_odom: tuple[float, float, float]
     manipulation_state: EvidenceManipulationState
+    depth_timestamp: float | None = None
+    joint_timestamp: float | None = None
+    odom_timestamp: float | None = None
+    marker_timestamp: float | None = None
+    fk_timestamp: float | None = None
+    object_camera_pose: tuple[float, float, float] | None = None
+    marker_camera_pose: tuple[float, float, float] | None = None
+    marker_world_pose: tuple[float, float, float] | None = None
+    slot_relative_pose: tuple[float, float, float] | None = None
+    observation_quality: ObservationQuality | None = None
 
     def __post_init__(self) -> None:
         timestamps = (self.timestamp, self.camera_timestamp, self.ee_timestamp)
         if self.object_timestamp is not None:
             timestamps += (self.object_timestamp,)
+        optional_timestamps = (
+            self.depth_timestamp, self.joint_timestamp, self.odom_timestamp,
+            self.marker_timestamp, self.fk_timestamp,
+        )
+        timestamps += tuple(value for value in optional_timestamps if value is not None)
         if any(not math.isfinite(value) or value < 0.0 for value in timestamps):
             raise ValueError("grasp sample timestamps must be finite and non-negative")
         if self.detection is not None and not isinstance(self.detection, GraspDetectionEvidence):
@@ -60,6 +77,11 @@ class GraspEvidenceSample:
         vectors = (self.ee_world_pose, self.slot_world_pose, self.robot_odom)
         if self.object_world_pose is not None:
             vectors += (self.object_world_pose,)
+        optional_vectors = (
+            self.object_camera_pose, self.marker_camera_pose,
+            self.marker_world_pose, self.slot_relative_pose,
+        )
+        vectors += tuple(value for value in optional_vectors if value is not None)
         if any(len(vector) != 3 or any(not math.isfinite(value) for value in vector) for vector in vectors):
             raise ValueError("grasp sample poses must be finite XYZ/yaw triples")
         if not math.isfinite(self.gripper_position):
@@ -68,6 +90,10 @@ class GraspEvidenceSample:
             raise ValueError("ArUco ID must be in [0, 44]")
         if not isinstance(self.manipulation_state, EvidenceManipulationState):
             raise TypeError("manipulation_state is invalid")
+        if self.observation_quality is not None and not isinstance(
+            self.observation_quality, ObservationQuality
+        ):
+            raise TypeError("observation_quality must be ObservationQuality or None")
 
 
 class GraspEvidenceRecorder:
@@ -87,6 +113,10 @@ class GraspEvidenceRecorder:
         timestamps = [sample.timestamp, sample.camera_timestamp, sample.ee_timestamp]
         if sample.object_timestamp is not None:
             timestamps.append(sample.object_timestamp)
+        timestamps.extend(value for value in (
+            sample.depth_timestamp, sample.joint_timestamp, sample.odom_timestamp,
+            sample.marker_timestamp, sample.fk_timestamp,
+        ) if value is not None)
         if max(timestamps) - min(timestamps) > self.maximum_timestamp_skew_sec:
             raise ValueError("GRASP_SAMPLE_TIME_MISALIGNED")
         if self._samples and sample.timestamp <= self._samples[-1].timestamp:

@@ -70,6 +70,7 @@ class LiveGraspIkAdmissionNode(Node):
         self.odom_stamp = None
         self.joint_positions = None
         self.joint_stamp = None
+        self.marker_public_history = deque(maxlen=200)
         self.create_subscription(String, "/baseline/aruco_observations", self.marker_cb, 10)
         self.create_subscription(Detection3DArray, "/kele/detections", self.detection_cb, 10)
         self.create_subscription(Odometry, "/slamware_ros_sdk_server_node/odom", self.odom_cb, 10)
@@ -93,6 +94,15 @@ class LiveGraspIkAdmissionNode(Node):
         marker_id = int(payload["marker_id"])
         pose = ObjectPose(*map(float, world), "world", timestamp, float(payload["confidence"]))
         self.markers.append(MarkerObservation(marker_id, pose, timestamp))
+        self.marker_public_history.append({
+            "marker_id": marker_id,
+            "timestamp": timestamp,
+            "world_pose": tuple(map(float, world)),
+            "camera_pose": None if payload.get("camera_pose") is None else tuple(map(float, payload["camera_pose"])),
+            "camera_timestamp": payload.get("camera_timestamp"),
+            "stable": bool(payload.get("stable", False)),
+            "confidence": float(payload.get("confidence", 0.0)),
+        })
 
     def odom_cb(self, msg: Odometry) -> None:
         position = msg.pose.pose.position

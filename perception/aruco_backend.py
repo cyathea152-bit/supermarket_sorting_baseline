@@ -92,6 +92,7 @@ class OpenCVArucoDetector(ArucoDetector):
         self.camera: CameraCalibration | None = None
         self.transform: TimedFrameTransform | None = None
         self.last_pixel_evidence: dict[int, dict[str, object]] = {}
+        self.last_camera_poses: dict[int, tuple[float, float, float]] = {}
 
     def set_camera_info(self, matrix: np.ndarray, distortion: np.ndarray, *, frame_id: str) -> None:
         self.camera = CameraCalibration(matrix, distortion, frame_id)
@@ -113,6 +114,7 @@ class OpenCVArucoDetector(ArucoDetector):
         detector = self.cv2.aruco.ArucoDetector(self.dictionary, self.parameters)
         corners, ids, _ = detector.detectMarkers(frame)
         self.last_pixel_evidence = {}
+        self.last_camera_poses = {}
         if ids is None or not corners:
             return ()
         _, tvecs, _ = self.cv2.aruco.estimatePoseSingleMarkers(
@@ -139,6 +141,7 @@ class OpenCVArucoDetector(ArucoDetector):
                 "perimeter_pixels": perimeter,
                 "minimum_side_pixels": float(np.min(side_lengths)),
             }
+            self.last_camera_poses[marker_id] = tuple(map(float, camera_xyz))
             scale = max(frame.shape[0], frame.shape[1], 1)
             confidence = float(np.clip(perimeter / (0.20 * scale), 0.0, 1.0))
             pose = ObjectPose(*map(float, output_xyz), output_frame, timestamp, confidence)

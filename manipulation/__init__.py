@@ -19,6 +19,10 @@ from manipulation.gripper_geometry import (
     ObjectDisplacementStatus, PreCloseAlignmentCheck, PreCloseAlignmentResult,
     PreCloseAlignmentStatus,
 )
+from manipulation.slot_relative_displacement import (
+    DisplacementClassification, ObservationQuality, SlotRelativeDisplacementEstimator,
+    SlotRelativeDisplacementResult, SlotRelativeObservation,
+)
 
 __all__ = [
     "GraspActionResult", "GraspController", "GraspPhase", "GraspPrecheck",
@@ -33,4 +37,7 @@ __all__ = [
     "GripperGeometry", "ObjectDisplacementGuard", "ObjectDisplacementResult",
     "ObjectDisplacementStatus", "PreCloseAlignmentCheck", "PreCloseAlignmentResult",
     "PreCloseAlignmentStatus",
+    "DisplacementClassification", "ObservationQuality",
+    "SlotRelativeDisplacementEstimator", "SlotRelativeDisplacementResult",
+    "SlotRelativeObservation",
 ]

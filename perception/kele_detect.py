@@ -29,7 +29,9 @@ deprojected point maps to world with NO extra axis swap (validated to
 
 import argparse
 import json
+import math
 import sys
+from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -52,7 +54,7 @@ if str(BASELINE_ROOT) not in sys.path:
 from kinematics.mmk2_fk import MMK2FK
 from perception.aruco_backend import MarkerTracker, OpenCVArucoDetector, TimedFrameTransform
 from perception.yolo_backend import YoloBackend
-from perception.timing import public_state_is_fresh
+from perception.timing import nearest_timed_sample, public_state_is_fresh
 from semantic_map import aruco_id_to_slot
 
 DEFAULT_WEIGHTS = BASELINE_ROOT / "weights" / "kele.pt"
@@ -68,6 +70,7 @@ class KeleDetectNode(Node):
         self.K = None
         self._depth_msg = None
         self.depth_stamp = None
+        self._depth_history = deque(maxlen=60)
 
         # live robot state for the camera->world transform
         self.fk = MMK2FK()
@@ -77,6 +80,8 @@ class KeleDetectNode(Node):
         self.head = [0.0, 0.0]
         self.joint_stamp = None
         self.odom_stamp = None
+        self._joint_history = deque(maxlen=120)
+        self._odom_history = deque(maxlen=120)
         self.last_inference_stamp = None
         self.minimum_inference_interval_sec = float(minimum_inference_interval_sec)
         self.maximum_state_age_sec = float(maximum_state_age_sec)
@@ -110,6 +115,7 @@ class KeleDetectNode(Node):
             self.create_publisher(String, "/baseline/aruco_observations", 10)
             if self.publish_aruco else None
         )
+        self.quality_pub = self.create_publisher(String, "/kele/observation_quality", 10)
 
     # ---- state callbacks ----
     def camera_info_cb(self, msg: CameraInfo):
@@ -124,6 +130,7 @@ class KeleDetectNode(Node):
     def depth_cb(self, msg: Image):
         self._depth_msg = msg
         self.depth_stamp = self.stamp_sec(msg.header.stamp)
+        self._depth_history.append((self.depth_stamp, msg))
 
     def js_cb(self, msg: JointState):
         jp = {n: msg.position[i] for i, n in enumerate(msg.name) if i < len(msg.position)}
@@ -131,6 +138,11 @@ class KeleDetectNode(Node):
         self.head = [jp.get("head_yaw_joint", self.head[0]),
                      jp.get("head_pitch_joint", self.head[1])]
         self.joint_stamp = self.stamp_sec(msg.header.stamp)
+        self._joint_history.append((self.joint_stamp, {
+            "slide_joint": float(self.slide),
+            "head_yaw_joint": float(self.head[0]),
+            "head_pitch_joint": float(self.head[1]),
+        }))
 
     def odom_cb(self, msg: Odometry):
         p = msg.pose.pose.position
@@ -138,6 +150,10 @@ class KeleDetectNode(Node):
         self.base_pos = [p.x, p.y, p.z]
         self.base_quat = [q.w, q.x, q.y, q.z]
         self.odom_stamp = self.stamp_sec(msg.header.stamp)
+        self._odom_history.append((self.odom_stamp, {
+            "base_pos": tuple(map(float, self.base_pos)),
+            "base_quat": tuple(map(float, self.base_quat)),
+        }))
 
     @staticmethod
     def stamp_sec(stamp):
@@ -147,14 +163,40 @@ class KeleDetectNode(Node):
         stamps = (self.depth_stamp, self.joint_stamp, self.odom_stamp)
         return public_state_is_fresh(timestamp, stamps, self.maximum_state_age_sec)
 
-    # ---- camera->world transform from live state ----
-    def camera_world_tmat(self):
-        """4x4 camera(optical)->world built from odom + slide/head via MMK2FK."""
-        if self.base_pos is None or self.base_quat is None:
+    def time_aligned_public_state(self, timestamp):
+        """Select public robot/depth samples nearest to one RGB capture."""
+        depth = nearest_timed_sample(timestamp, self._depth_history)
+        joints = nearest_timed_sample(timestamp, self._joint_history)
+        odom = nearest_timed_sample(timestamp, self._odom_history)
+        if depth is None or joints is None or odom is None:
             return None
-        self.fk.set_base_pose(self.base_pos, self.base_quat)
-        self.fk.set_slide_joint(float(self.slide))
-        self.fk.set_head_joints([float(self.head[0]), float(self.head[1])])
+        stamps = (depth[0], joints[0], odom[0])
+        maximum_error = max(abs(timestamp - stamp) for stamp in stamps)
+        if maximum_error > self.maximum_state_age_sec:
+            return None
+        return {
+            "depth_stamp": float(depth[0]),
+            "depth_msg": depth[1],
+            "joint_stamp": float(joints[0]),
+            "joint_positions": dict(joints[1]),
+            "odom_stamp": float(odom[0]),
+            "base_pos": tuple(odom[1]["base_pos"]),
+            "base_quat": tuple(odom[1]["base_quat"]),
+            "maximum_sync_error_sec": float(maximum_error),
+        }
+
+    # ---- camera->world transform from live state ----
+    def camera_world_tmat(self, *, base_pos=None, base_quat=None, slide=None, head=None):
+        """4x4 camera(optical)->world built from odom + slide/head via MMK2FK."""
+        selected_base_pos = self.base_pos if base_pos is None else base_pos
+        selected_base_quat = self.base_quat if base_quat is None else base_quat
+        selected_slide = self.slide if slide is None else slide
+        selected_head = self.head if head is None else head
+        if selected_base_pos is None or selected_base_quat is None:
+            return None
+        self.fk.set_base_pose(selected_base_pos, selected_base_quat)
+        self.fk.set_slide_joint(float(selected_slide))
+        self.fk.set_head_joints([float(selected_head[0]), float(selected_head[1])])
         pos, quat = self.fk.get_head_camera_pose()   # quat wxyz, world
         T = np.eye(4)
         T[:3, 3] = pos
@@ -197,22 +239,68 @@ class KeleDetectNode(Node):
         valid = region[np.isfinite(region) & (region > 0)]
         return float(np.median(valid)) * 1e-3 if len(valid) else 0.0
 
+    @staticmethod
+    def bbox_depth_statistics(depth_img, u, v, width, height, inset_fraction=0.15):
+        """Return robust depth statistics and an explicit ROI truncation metric."""
+        image_height, image_width = depth_img.shape[:2]
+        half_width = max(1.0, float(width) * 0.5)
+        half_height = max(1.0, float(height) * 0.5)
+        inset_x = half_width * float(inset_fraction)
+        inset_y = half_height * float(inset_fraction)
+        raw_x0 = float(u) - half_width + inset_x
+        raw_x1 = float(u) + half_width - inset_x
+        raw_y0 = float(v) - half_height + inset_y
+        raw_y1 = float(v) + half_height - inset_y
+        x0, x1 = max(0, int(np.floor(raw_x0))), min(image_width, int(np.ceil(raw_x1)))
+        y0, y1 = max(0, int(np.floor(raw_y0))), min(image_height, int(np.ceil(raw_y1)))
+        if x1 <= x0 or y1 <= y0:
+            return {
+                "valid_count": 0, "valid_ratio": 0.0, "median_m": 0.0,
+                "mad_m": math.inf, "percentiles_m": [math.nan] * 3,
+                "bbox_truncation": 1.0,
+            }
+        region = np.asarray(depth_img[y0:y1, x0:x1], dtype=np.float64)
+        valid = region[np.isfinite(region) & (region > 0.0)] * 1e-3
+        median = float(np.median(valid)) if valid.size else 0.0
+        mad = float(np.median(np.abs(valid - median))) if valid.size else math.inf
+        percentiles = np.percentile(valid, [10, 50, 90]).tolist() if valid.size else [math.nan] * 3
+        outside = max(0.0, -raw_x0) + max(0.0, raw_x1 - image_width)
+        outside += max(0.0, -raw_y0) + max(0.0, raw_y1 - image_height)
+        perimeter = max(raw_x1 - raw_x0, 1.0) * 2.0 + max(raw_y1 - raw_y0, 1.0) * 2.0
+        return {
+            "valid_count": int(valid.size),
+            "valid_ratio": float(valid.size / max(region.size, 1)),
+            "median_m": median,
+            "mad_m": mad,
+            "percentiles_m": [float(value) for value in percentiles],
+            "bbox_truncation": float(np.clip(outside / max(perimeter, 1.0), 0.0, 1.0)),
+        }
+
     # ---- main RGB callback ----
     def rgb_cb(self, msg: Image):
         if self.K is None or self._depth_msg is None:
             return
         timestamp = self.stamp_sec(msg.header.stamp)
-        if not self.state_is_fresh(timestamp):
+        aligned_state = self.time_aligned_public_state(timestamp)
+        if aligned_state is None:
             return
         if self.last_inference_stamp is not None and timestamp - self.last_inference_stamp < self.minimum_inference_interval_sec:
             return
         self.last_inference_stamp = timestamp
-        T_cam_world = self.camera_world_tmat()
+        T_cam_world = self.camera_world_tmat(
+            base_pos=aligned_state["base_pos"],
+            base_quat=aligned_state["base_quat"],
+            slide=aligned_state["joint_positions"]["slide_joint"],
+            head=(
+                aligned_state["joint_positions"]["head_yaw_joint"],
+                aligned_state["joint_positions"]["head_pitch_joint"],
+            ),
+        )
         if T_cam_world is None:
             return
 
         rgb = self.bridge.imgmsg_to_cv2(msg, "bgr8")
-        depth = self.bridge.imgmsg_to_cv2(self._depth_msg)  # mono16, mm
+        depth = self.bridge.imgmsg_to_cv2(aligned_state["depth_msg"])  # mono16, mm
 
         self.publish_integrated_aruco(rgb, msg, timestamp, T_cam_world)
 
@@ -222,7 +310,8 @@ class KeleDetectNode(Node):
         vis = rgb.copy() if self.pub_res_img else rgb
         for d in dets:
             u, v = int(d["x"]), int(d["y"])
-            depth_m = self.bbox_depth_m(depth, u, v, d["w"], d["h"])
+            depth_stats = self.bbox_depth_statistics(depth, u, v, d["w"], d["h"])
+            depth_m = depth_stats["median_m"]
             if depth_m <= 0.0:
                 continue
             p_cam = self.pixel_to_cam(u, v, depth_m)
@@ -232,7 +321,9 @@ class KeleDetectNode(Node):
                 "class": d["class"],
                 "conf": d.get("conf", 0.0),
                 "world": p_world,
+                "camera": p_cam,
                 "bbox": (u, v, int(d["w"]), int(d["h"])),
+                "depth": depth_stats,
             }
             out.append(rec)
 
@@ -245,6 +336,23 @@ class KeleDetectNode(Node):
                             0.5, (0, 255, 0), 1)
 
         self.publish_detections(out, msg.header.stamp)
+        for rec in out:
+            self.quality_pub.publish(String(data=json.dumps({
+                "timestamp": timestamp,
+                "image_timestamp": timestamp,
+                "depth_timestamp": aligned_state["depth_stamp"],
+                "joint_timestamp": aligned_state["joint_stamp"],
+                "odom_timestamp": aligned_state["odom_stamp"],
+                "maximum_sync_error_sec": aligned_state["maximum_sync_error_sec"],
+                "class": rec["class"],
+                "confidence": rec["conf"],
+                "bbox": list(rec["bbox"]),
+                "object_camera_pose": rec["camera"].tolist(),
+                "object_world_pose": rec["world"].tolist(),
+                "depth": rec["depth"],
+                "bbox_truncation": rec["depth"]["bbox_truncation"],
+                "occlusion_indicator": False,
+            }, sort_keys=True)))
         if self.pub_res_img:
             result = self.bridge.cv2_to_imgmsg(vis, "bgr8")
             result.header = msg.header
@@ -273,12 +381,15 @@ class KeleDetectNode(Node):
                 "column": slot.column,
                 "timestamp": track.last_seen,
                 "world_pose": [track.pose.x, track.pose.y, track.pose.z],
+                "marker_world_timestamp": track.pose.timestamp,
                 "samples": track.observation_count,
                 "stable": track.stable,
                 "confidence": track.confidence,
                 "pose_variance": list(track.pose_variance),
                 "pose_source": "PUBLIC_SHARED_RGB_CAMERAINFO_ODOM_JOINT_FK",
                 "image_corners": None if pixel is None else pixel["corners"],
+                "camera_pose": None if self.aruco_detector.last_camera_poses.get(track.marker_id) is None else list(self.aruco_detector.last_camera_poses[track.marker_id]),
+                "camera_timestamp": timestamp,
             }
             self.aruco_pub.publish(String(data=json.dumps(payload, sort_keys=True)))
 

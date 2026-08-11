@@ -21,7 +21,7 @@ import numpy as np
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from sensor_msgs.msg import CameraInfo, Image
-from std_msgs.msg import Bool, Float64MultiArray
+from std_msgs.msg import Bool, Float64MultiArray, String
 from scipy.spatial.transform import Rotation
 
 from manipulation import (
@@ -40,6 +40,10 @@ from manipulation import (
     PreCloseAlignmentCheck,
     PreCloseAlignmentStatus,
     VerificationStatus,
+    DisplacementClassification,
+    ObservationQuality,
+    SlotRelativeDisplacementEstimator,
+    SlotRelativeObservation,
 )
 from kinematics.mmk2_fk import MMK2FK
 from tools.validate_live_grasp_ik import (
@@ -201,6 +205,10 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         self.recorder = GraspEvidenceRecorder(maximum_timestamp_skew_sec=0.05)
         self.alignment_check = PreCloseAlignmentCheck.load(self.gripper_geometry)
         self.displacement_guard = ObjectDisplacementGuard.load()
+        self.slot_displacement_estimator = SlotRelativeDisplacementEstimator(
+            maximum_displacement_m=self.displacement_guard.maximum_displacement_m,
+            minimum_stable_samples=3,
+        )
         self.follow_analyzer = ObjectFollowAnalyzer()
         self.grasp_verifier = GraspVerification()
         self.carry_monitor = CarryMonitor()
@@ -215,6 +223,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
             Float64MultiArray, "/head_forward_position_controller/commands", 5
         )
         self.create_subscription(Image, "/kele/result_image", self.image_cb, 10)
+        self.create_subscription(String, "/kele/observation_quality", self.observation_quality_cb, 10)
         self.create_subscription(
             CameraInfo, "/head_camera/color/camera_info", self.camera_info_cb, 10
         )
@@ -253,7 +262,17 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         self.pregrasp_review_ready = False
         self.latest_pregrasp_review = None
         self.latest_marker_pixels = {}
+        self.latest_observation_quality = None
+        self.baseline_observations = []
+        self.post_pregrasp_observations = []
+        self.slot_displacement_result = None
         self.last_feed_guard_status = None
+
+    def observation_quality_cb(self, msg) -> None:
+        try:
+            self.latest_observation_quality = json.loads(msg.data)
+        except (TypeError, ValueError, json.JSONDecodeError):
+            self.latest_observation_quality = None
 
     def marker_cb(self, msg) -> None:
         payload = json.loads(msg.data)
@@ -270,7 +289,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         if self.state in {"WAIT_POSTURE", "WAIT_ADMISSION"}:
             super().detection_cb(msg)
         if self.state in {
-            "PREGRASP", "FEED", "PRECLOSE_CHECK", "CLOSE", "LIFT", "RETREAT", "CARRY_CHECK"
+            "BASELINE_EVIDENCE", "PREGRASP", "FEED", "PRECLOSE_CHECK", "CLOSE", "LIFT", "RETREAT", "CARRY_CHECK"
         }:
             self.record_detection_message(msg)
 
@@ -363,13 +382,15 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
             return
         if not self.initialized and not self.initialize_commands():
             return
-        if self.state in {"PREGRASP", "FEED", "PRECLOSE_CHECK"} and self.displacement_guard.displaced:
-            self.finish("UNCERTAIN", "OBJECT_DISPLACED_DURING_FEED")
+        if self.state in {"FEED", "PRECLOSE_CHECK"} and self.displacement_guard.displaced:
+            self.finish("UNCERTAIN", "OBSERVATION_UNCERTAIN_WORLD_FRAME_JUMP")
             return
         if time.monotonic() - self.state_started > self.state_timeout_sec:
             reason = (
                 "PRECLOSE_ALIGNMENT_UNCERTAIN"
                 if self.state == "PRECLOSE_CHECK"
+                else "OBSERVATION_UNCERTAIN_INSUFFICIENT_STABLE_WINDOW"
+                if self.state in {"BASELINE_EVIDENCE", "PREGRASP"}
                 else "FEED_OBJECT_EVIDENCE_UNCERTAIN"
                 if self.state in {"PREGRASP", "FEED"}
                 and self.last_feed_guard_status is not None
@@ -408,11 +429,25 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
             )
             self.slide_target = self.trajectory_spine_height
             self.gripper_target = 1.0
-            self.enter_state("OPEN")
+            self.enter_state("BASELINE_EVIDENCE")
+        elif self.state == "BASELINE_EVIDENCE":
+            if len(self.baseline_observations) >= self.slot_displacement_estimator.minimum_stable_samples:
+                self.enter_state("OPEN")
         elif self.state == "OPEN" and self.motion_converged():
             self.arm_target = self.waypoint_commands[0]
             self.enter_state("PREGRASP", keyframe="pregrasp.png")
         elif self.state == "PREGRASP" and self.motion_converged():
+            if len(self.post_pregrasp_observations) < self.slot_displacement_estimator.minimum_stable_samples:
+                return
+            self.slot_displacement_result = self.slot_displacement_estimator.evaluate(
+                self.baseline_observations, self.post_pregrasp_observations
+            )
+            if self.slot_displacement_result.classification is DisplacementClassification.CONFIRMED_DISPLACEMENT:
+                self.finish("UNCERTAIN", "OBJECT_DISPLACED_DURING_PREGRASP")
+                return
+            if self.slot_displacement_result.classification is DisplacementClassification.OBSERVATION_UNCERTAIN:
+                self.finish("UNCERTAIN", self.slot_displacement_result.reason)
+                return
             if not self.feed_evidence_stable():
                 return
             alignment, context = self.current_planned_final_alignment()
@@ -489,6 +524,7 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
 
     def evidence_state(self):
         mapping = {
+            "BASELINE_EVIDENCE": EvidenceManipulationState.BASELINE_EVIDENCE,
             "PREGRASP": EvidenceManipulationState.PREGRASP,
             "FEED": EvidenceManipulationState.PREGRASP,
             "PRECLOSE_CHECK": EvidenceManipulationState.PREGRASP,
@@ -568,6 +604,11 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
         detection_evidence = None
         object_world = None
         object_timestamp = None
+        object_camera = None
+        depth_timestamp = joint_timestamp = odom_timestamp = None
+        maximum_sync_error = math.inf
+        observation_quality = None
+        marker_record = None
         if candidates:
             _, detection, object_world = min(candidates, key=lambda value: value[0])
             if np.linalg.norm(object_world - self.last_object_world) <= 0.35:
@@ -589,6 +630,74 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
                 )
                 self.last_detection_bbox = detection_evidence.bbox
                 object_timestamp = timestamp
+                quality_payload = self.latest_observation_quality
+                if (
+                    isinstance(quality_payload, dict)
+                    and quality_payload.get("class") == "kele"
+                    and abs(float(quality_payload.get("timestamp", math.inf)) - timestamp) <= 0.10
+                ):
+                    try:
+                        object_camera = tuple(map(float, quality_payload["object_camera_pose"]))
+                        depth_timestamp = float(quality_payload["depth_timestamp"])
+                        joint_timestamp = float(quality_payload["joint_timestamp"])
+                        odom_timestamp = float(quality_payload["odom_timestamp"])
+                        maximum_sync_error = float(quality_payload["maximum_sync_error_sec"])
+                        observation_quality = ObservationQuality(
+                            detection_confidence=float(quality_payload.get("confidence", 0.0)),
+                            valid_depth_ratio=float(quality_payload.get("depth", {}).get("valid_ratio", 0.0)),
+                            depth_mad=float(quality_payload.get("depth", {}).get("mad_m", math.inf)),
+                            bbox_truncation=float(quality_payload.get("bbox_truncation", 1.0)),
+                            occlusion_indicator=bool(quality_payload.get("occlusion_indicator", False)),
+                            marker_stability=True,
+                            timestamp_alignment=maximum_sync_error,
+                        )
+                    except (KeyError, TypeError, ValueError):
+                        object_camera = None
+                        observation_quality = None
+                marker_id = int(self.ik_payload["target"]["aruco_id"])
+                marker_record = min(
+                    (item for item in self.marker_public_history if item["marker_id"] == marker_id),
+                    key=lambda item: abs(float(item["timestamp"]) - timestamp),
+                    default=None,
+                )
+                if (
+                    marker_record is not None
+                    and observation_quality is not None
+                    and abs(float(marker_record["timestamp"]) - timestamp) <= 0.10
+                ):
+                    marker_world = tuple(map(float, marker_record["world_pose"]))
+                    marker_camera = marker_record.get("camera_pose")
+                    marker_timestamp = float(marker_record["timestamp"])
+                    marker_stable = bool(marker_record.get("stable", False))
+                    if observation_quality is not None:
+                        observation_quality = ObservationQuality(
+                            detection_confidence=observation_quality.detection_confidence,
+                            valid_depth_ratio=observation_quality.valid_depth_ratio,
+                            depth_mad=observation_quality.depth_mad,
+                            bbox_truncation=observation_quality.bbox_truncation,
+                            occlusion_indicator=observation_quality.occlusion_indicator,
+                            marker_stability=marker_stable,
+                            timestamp_alignment=max(
+                                observation_quality.timestamp_alignment,
+                                abs(timestamp - marker_timestamp),
+                            ),
+                        )
+                    try:
+                        slot_observation = SlotRelativeObservation(
+                            timestamp=timestamp,
+                            object_world_pose=tuple(map(float, object_world)),
+                            marker_world_pose=marker_world,
+                            object_camera_pose=object_camera,
+                            marker_camera_pose=marker_camera,
+                            marker_timestamp=marker_timestamp,
+                            quality=observation_quality,
+                        )
+                        if self.state == "BASELINE_EVIDENCE":
+                            self.baseline_observations.append(slot_observation)
+                        elif self.state in {"PREGRASP", "FEED", "PRECLOSE_CHECK"}:
+                            self.post_pregrasp_observations.append(slot_observation)
+                    except (TypeError, ValueError):
+                        pass
                 if self.state in {"PREGRASP", "FEED", "PRECLOSE_CHECK"}:
                     self.displacement_guard.observe(object_world, timestamp=timestamp)
             else:
@@ -615,6 +724,24 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
                     float(public_state["base_yaw"]),
                 ),
                 manipulation_state=state,
+                depth_timestamp=depth_timestamp,
+                joint_timestamp=joint_timestamp,
+                odom_timestamp=odom_timestamp,
+                marker_timestamp=(
+                    None if marker_record is None else float(marker_record["timestamp"])
+                ),
+                fk_timestamp=joint_timestamp,
+                object_camera_pose=object_camera,
+                marker_camera_pose=(
+                    None if marker_record is None else marker_record.get("camera_pose")
+                ),
+                marker_world_pose=(
+                    None if marker_record is None else tuple(map(float, marker_record["world_pose"]))
+                ),
+                slot_relative_pose=(
+                    None if marker_record is None else tuple(map(float, object_world - np.asarray(marker_record["world_pose"], dtype=float)))
+                ),
+                observation_quality=observation_quality,
             ))
         except ValueError as exc:
             self.get_logger().warning(f"skip grasp evidence sample: {exc}")
@@ -1091,6 +1218,12 @@ class LiveKeleGraspNode(LiveGraspIkAdmissionNode):
                     self.displacement_guard.maximum_displacement_m
                 ),
             },
+            "slot_relative_displacement": (
+                None if self.slot_displacement_result is None
+                else asdict(self.slot_displacement_result)
+            ),
+            "baseline_observation_count": len(self.baseline_observations),
+            "post_pregrasp_observation_count": len(self.post_pregrasp_observations),
             "samples": [asdict(sample) for sample in self.recorder.samples],
             "safety": {
                 "manipulation_lock_published": True,
