@@ -161,7 +161,12 @@ class KeleDetectNode(Node):
             p_cam = self.pixel_to_cam(u, v, depth_m)
             p_world = (T_cam_world @ np.array([p_cam[0], p_cam[1], p_cam[2], 1.0]))[:3]
 
-            rec = {"class": d["class"], "conf": d.get("conf", 0.0), "world": p_world}
+            rec = {
+                "class": d["class"],
+                "conf": d.get("conf", 0.0),
+                "world": p_world,
+                "bbox": (u, v, int(d["w"]), int(d["h"])),
+            }
             out.append(rec)
 
             if self.pub_res_img:
@@ -190,6 +195,15 @@ class KeleDetectNode(Node):
             hyp.pose.pose.position.y = float(r["world"][1])
             hyp.pose.pose.position.z = float(r["world"][2])
             det.results.append(hyp)
+            # Preserve the detector's image-space box for visual-only checks.
+            # Detection3D has no native pixel-box field, so the established
+            # baseline convention stores (center_u, center_v, width, height)
+            # in bbox x/y and size x/y; z remains zero.
+            center_u, center_v, width, height = r["bbox"]
+            det.bbox.center.position.x = float(center_u)
+            det.bbox.center.position.y = float(center_v)
+            det.bbox.size.x = float(width)
+            det.bbox.size.y = float(height)
             msg.detections.append(det)
         self.det_pub.publish(msg)
 

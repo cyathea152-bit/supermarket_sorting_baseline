@@ -7,8 +7,6 @@ import numpy as np
 
 
 class YoloBackend:
-    CLASS_NAMES = ["kele"]
-
     def __init__(self, weights: Path, confidence: float = 0.65, device: str = "auto"):
         self.confidence = confidence
         self.model = None
@@ -32,10 +30,34 @@ class YoloBackend:
         try:
             self.model = YOLO(str(weights)).to(selected_device)
             self.model.model.eval()
+            self.class_names = self._normalise_class_names(self.model.names)
         finally:
             torch.load = original_load
 
-        print(f"[YoloBackend] loaded {weights} on {selected_device}")
+        print(
+            f"[YoloBackend] loaded {weights} on {selected_device}; "
+            f"classes={self.class_names}"
+        )
+
+    @staticmethod
+    def _normalise_class_names(names) -> dict[int, str]:
+        """Return Ultralytics model names as an integer-keyed mapping."""
+        if isinstance(names, dict):
+            try:
+                normalised = {int(class_id): str(name) for class_id, name in names.items()}
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"Invalid YOLO model.names mapping: {names!r}") from exc
+        elif isinstance(names, (list, tuple)):
+            normalised = {class_id: str(name) for class_id, name in enumerate(names)}
+        else:
+            raise TypeError(
+                "YOLO model.names must be a dict, list, or tuple; "
+                f"got {type(names).__name__}"
+            )
+
+        if not normalised:
+            raise ValueError("YOLO model contains no class names")
+        return normalised
 
     @staticmethod
     def _select_device(torch, requested: str):
@@ -80,12 +102,13 @@ class YoloBackend:
             if confidence < self.confidence:
                 continue
             class_id = int(box.cls.item())
-            if class_id >= len(self.CLASS_NAMES):
+            class_name = self.class_names.get(class_id)
+            if class_name is None:
                 continue
             x0, y0, x1, y1 = map(int, box.xyxy[0].cpu().numpy())
             detections.append(
                 {
-                    "class": self.CLASS_NAMES[class_id],
+                    "class": class_name,
                     "x": (x0 + x1) // 2,
                     "y": (y0 + y1) // 2,
                     "w": x1 - x0,
