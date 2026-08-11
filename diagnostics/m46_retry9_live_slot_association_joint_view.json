@@ -1,0 +1,243 @@
+{
+  "graspable": true,
+  "result": {
+    "kind": "kele",
+    "aruco_id": 28,
+    "slot": "D_L1_C2",
+    "object_world_pose": [
+      0.9188061670123053,
+      3.243930943279378,
+      0.9618070047886925
+    ],
+    "sample_count": 8,
+    "confidence": 0.9564254879951477,
+    "status": "GRASPABLE",
+    "reason": "STABLE_PER_KIND_EVIDENCE",
+    "latest_projection_distance_m": 0.15584608995606375,
+    "latest_timestamp_skew_sec": 0.0
+  },
+  "maximum_slot_projection_distance_m": 0.25,
+  "projection_history": [
+    {
+      "timestamp": 1786380189.8447332,
+      "object_world_pose": [
+        0.918806174172089,
+        3.2439309211086576,
+        0.961807004789109
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786380189.8447332,
+      "object_world_pose": [
+        0.24469096494496068,
+        3.2444824048685237,
+        0.9260052070860519
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786380189.969784,
+      "object_world_pose": [
+        0.918806174172089,
+        3.2439309211086576,
+        0.961807004789109
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.15584609229573612,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380189.969784,
+      "object_world_pose": [
+        0.24469096494496068,
+        3.2444824048685237,
+        0.9260052070860519
+      ],
+      "valid": false,
+      "reason": "OBJECT_OUTSIDE_SLOT_NEIGHBORHOOD",
+      "distance_m": 0.6776992752359863,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.0949633,
+      "object_world_pose": [
+        0.918806173070584,
+        3.243930924519537,
+        0.9618070047890405
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.15584609171083244,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.0949633,
+      "object_world_pose": [
+        0.24469096384344824,
+        3.2444824082703994,
+        0.9260052070859832
+      ],
+      "valid": false,
+      "reason": "OBJECT_OUTSIDE_SLOT_NEIGHBORHOOD",
+      "distance_m": 0.6776992762001929,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.2199502,
+      "object_world_pose": [
+        0.9188061697660685,
+        3.2439309347521776,
+        0.9618070047888434
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.15584608995611327,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.2199502,
+      "object_world_pose": [
+        0.2446909605389107,
+        3.2444824184760277,
+        0.9260052070857863
+      ],
+      "valid": false,
+      "reason": "OBJECT_OUTSIDE_SLOT_NEIGHBORHOOD",
+      "distance_m": 0.6776992790928105,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.3450532,
+      "object_world_pose": [
+        0.9188061697660685,
+        3.2439309347521776,
+        0.9618070047888434
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.15584609054101664,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.3450532,
+      "object_world_pose": [
+        0.2446909605389107,
+        3.2444824184760277,
+        0.9260052070857863
+      ],
+      "valid": false,
+      "reason": "OBJECT_OUTSIDE_SLOT_NEIGHBORHOOD",
+      "distance_m": 0.6776992781286036,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.5110745,
+      "object_world_pose": [
+        0.9188061642585421,
+        3.2439309518065778,
+        0.9618070047885416
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.15584608937117803,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.5110745,
+      "object_world_pose": [
+        0.2446909550313474,
+        3.244482435485407,
+        0.9260052070854842
+      ],
+      "valid": false,
+      "reason": "OBJECT_OUTSIDE_SLOT_NEIGHBORHOOD",
+      "distance_m": 0.677699280057009,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.6366942,
+      "object_world_pose": [
+        0.9188061642585421,
+        3.2439309518065778,
+        0.9618070047885416
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.15584608937117803,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.6366942,
+      "object_world_pose": [
+        0.2446909550313474,
+        3.244482435485407,
+        0.9260052070854842
+      ],
+      "valid": false,
+      "reason": "OBJECT_OUTSIDE_SLOT_NEIGHBORHOOD",
+      "distance_m": 0.677699280057009,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.7610018,
+      "object_world_pose": [
+        0.9188061642585421,
+        3.2439309518065778,
+        0.9618070047885416
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.15584609229573598,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.7610018,
+      "object_world_pose": [
+        0.2446909550313474,
+        3.244482435485407,
+        0.9260052070854842
+      ],
+      "valid": false,
+      "reason": "OBJECT_OUTSIDE_SLOT_NEIGHBORHOOD",
+      "distance_m": 0.6776992752359862,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786380190.928331,
+      "object_world_pose": [
+        0.918806159852521,
+        3.2439309654501036,
+        0.9618070047883256
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.15584608995606375,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    }
+  ]
+}

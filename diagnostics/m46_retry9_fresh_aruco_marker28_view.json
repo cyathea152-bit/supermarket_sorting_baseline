@@ -1,0 +1,64 @@
+{
+  "observed_count": 1,
+  "validated_count": 1,
+  "observed_ids": [
+    32
+  ],
+  "validated_ids": [
+    32
+  ],
+  "missing_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "image_frame_count": 72,
+  "observation_pose": "run_retry9_marker28_view_fresh",
+  "pan_values": [
+    0.3
+  ],
+  "tilt_values": [
+    -0.2
+  ]
+}

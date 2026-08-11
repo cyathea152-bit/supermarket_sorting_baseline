@@ -1,0 +1,75 @@
+{
+  "admitted": false,
+  "reason": "IK_APPROACH_PATH_UNREACHABLE",
+  "target": {
+    "aruco_id": 28,
+    "slot": "D_L1_C2",
+    "timestamp": 1786379023.302847,
+    "confidence": 0.9506258368492126,
+    "sample_count": 8,
+    "object_world_pose": [
+      0.9202640518982474,
+      3.2496284122778527,
+      0.9245970722821326
+    ],
+    "marker_world_pose": [
+      0.8667078357872091,
+      3.356028684212115,
+      1.102422760427963
+    ],
+    "projection_distance_m": 0.2140356548352705,
+    "projection_timestamp_skew_sec": 0.0
+  },
+  "base_world_pose": [
+    1.2428919158768013,
+    2.0641070581855643,
+    1.8605929498125187
+  ],
+  "object_center_footprint": [
+    1.2547807770811175,
+    -0.029596490960649147,
+    0.9245970722821326
+  ],
+  "gripper_geometry": {
+    "ee_to_grasp_center": [
+      0.0,
+      0.01,
+      -0.023
+    ],
+    "finger_length": 0.095,
+    "finger_inner_offset": 0.002,
+    "effective_grasp_width": 0.08,
+    "tool_orientation": [
+      [
+        0.93909533,
+        -0.3434862,
+        0.01082593
+      ],
+      [
+        0.34365571,
+        0.93870412,
+        -0.02711702
+      ],
+      [
+        -0.00084802,
+        0.02918586,
+        0.99957364
+      ]
+    ]
+  },
+  "public_state_timestamp_skew_sec": 0.0,
+  "maximum_slot_projection_distance_m": 0.25,
+  "trajectory_admission": "FAIL",
+  "required_base_forward_adjustment_m": 0.0,
+  "selected_spine_height_m": null,
+  "selected_trajectory_name": null,
+  "maximum_joint_delta": null,
+  "worst_joint": null,
+  "minimum_joint_margin": null,
+  "all_waypoints_checked": false,
+  "final_grasp_center_preserved": false,
+  "spine_scan_candidate_count": 33,
+  "orientation_scan_candidate_count": 17,
+  "waypoints": [],
+  "command_publishers_created": 0
+}
