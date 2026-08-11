@@ -41,6 +41,11 @@ def parse_args():
         default=95,
         help="JPEG quality from 1 to 100 (default: 95)",
     )
+    parser.add_argument(
+        "--max-images",
+        type=int,
+        help="save this many images and exit normally (default: no limit)",
+    )
     return parser.parse_args()
 
 
@@ -63,6 +68,8 @@ def main():
         raise SystemExit("--interval must be greater than zero")
     if not 1 <= args.quality <= 100:
         raise SystemExit("--quality must be between 1 and 100")
+    if args.max_images is not None and args.max_images <= 0:
+        raise SystemExit("--max-images must be greater than zero")
 
     output_dir = args.output.expanduser()
     if args.scene:
@@ -77,7 +84,6 @@ def main():
     import rclpy
     from cv_bridge import CvBridge
     from rclpy.node import Node
-    from rclpy.qos import qos_profile_sensor_data
     from sensor_msgs.msg import Image
 
     class DatasetCaptureNode(Node):
@@ -88,8 +94,9 @@ def main():
             self.index = next_image_index(output_dir)
             self.last_saved_at = None
             self.saved_count = 0
+            self.done = False
             self.create_subscription(
-                Image, args.topic, self.image_cb, qos_profile_sensor_data
+                Image, args.topic, self.image_cb, 10
             )
             self.get_logger().info(
                 f"capturing {args.topic} to {output_dir} every {args.interval:.3f}s; "
@@ -119,17 +126,22 @@ def main():
             self.index += 1
             self.saved_count += 1
             self.get_logger().info(f"saved {destination}")
+            if args.max_images is not None and self.saved_count >= args.max_images:
+                self.get_logger().info(f"reached --max-images={args.max_images}; stopping")
+                self.done = True
 
     rclpy.init()
     node = DatasetCaptureNode()
     try:
-        rclpy.spin(node)
+        while rclpy.ok() and not node.done:
+            rclpy.spin_once(node, timeout_sec=0.2)
     except KeyboardInterrupt:
         pass
     finally:
         node.get_logger().info(f"capture stopped; saved {node.saved_count} images")
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == "__main__":
