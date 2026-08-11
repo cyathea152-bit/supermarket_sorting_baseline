@@ -3,3 +3,19 @@ __pycache__/
 .pytest_cache/
 .idea/
 .vscode/
+runs/
+*.pt
+
+# Training images and labels are local artifacts. Keep only directory markers.
+datasets/raw/**/*
+!datasets/raw/**/
+!datasets/raw/**/.gitkeep
+datasets/annotated/**/*
+!datasets/annotated/**/
+!datasets/annotated/**/.gitkeep
+datasets/supermarket/images/**/*
+!datasets/supermarket/images/**/
+!datasets/supermarket/images/**/.gitkeep
+datasets/supermarket/labels/**/*
+!datasets/supermarket/labels/**/
+!datasets/supermarket/labels/**/.gitkeep
