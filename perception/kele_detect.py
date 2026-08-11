@@ -264,6 +264,7 @@ class KeleDetectNode(Node):
         median = float(np.median(valid)) if valid.size else 0.0
         mad = float(np.median(np.abs(valid - median))) if valid.size else math.inf
         percentiles = np.percentile(valid, [10, 50, 90]).tolist() if valid.size else [math.nan] * 3
+        depth_spread = float(percentiles[2] - percentiles[0]) if valid.size else math.inf
         outside = max(0.0, -raw_x0) + max(0.0, raw_x1 - image_width)
         outside += max(0.0, -raw_y0) + max(0.0, raw_y1 - image_height)
         perimeter = max(raw_x1 - raw_x0, 1.0) * 2.0 + max(raw_y1 - raw_y0, 1.0) * 2.0
@@ -274,6 +275,10 @@ class KeleDetectNode(Node):
             "mad_m": mad,
             "percentiles_m": [float(value) for value in percentiles],
             "bbox_truncation": float(np.clip(outside / max(perimeter, 1.0), 0.0, 1.0)),
+            "occlusion_indicator": bool(
+                valid.size == 0 or valid.size / max(region.size, 1) < 0.25
+                or mad > 0.03 or depth_spread > 0.12
+            ),
         }
 
     # ---- main RGB callback ----
@@ -351,7 +356,7 @@ class KeleDetectNode(Node):
                 "object_world_pose": rec["world"].tolist(),
                 "depth": rec["depth"],
                 "bbox_truncation": rec["depth"]["bbox_truncation"],
-                "occlusion_indicator": False,
+                "occlusion_indicator": rec["depth"]["occlusion_indicator"],
             }, sort_keys=True)))
         if self.pub_res_img:
             result = self.bridge.cv2_to_imgmsg(vis, "bgr8")

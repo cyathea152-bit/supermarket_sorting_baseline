@@ -266,15 +266,19 @@ class SlotRelativeDisplacementEstimator:
         world_large = world_delta > threshold
         relative_large = relative_delta > threshold
         marker_large = marker_delta > threshold
-        if relative_large and world_large:
+        camera_large = camera_delta is not None and camera_delta > threshold
+        if world_large and not relative_large and marker_large:
+            classification = DisplacementClassification.NO_DISPLACEMENT
+            reason = "OBJECT_AND_MARKER_COMMON_WORLD_SHIFT"
+        elif camera_large and not relative_large:
+            classification = DisplacementClassification.OBSERVATION_UNCERTAIN
+            reason = "CAMERA_FRAME_POSE_JUMP"
+        elif relative_large and world_large:
             classification = DisplacementClassification.CONFIRMED_DISPLACEMENT
             reason = "SLOT_RELATIVE_AND_WORLD_DISPLACEMENT_CONFIRMED"
         elif not relative_large and not world_large:
             classification = DisplacementClassification.NO_DISPLACEMENT
             reason = "SLOT_RELATIVE_OBJECT_STABLE"
-        elif world_large and not relative_large and marker_large:
-            classification = DisplacementClassification.NO_DISPLACEMENT
-            reason = "OBJECT_AND_MARKER_COMMON_WORLD_SHIFT"
         else:
             classification = DisplacementClassification.OBSERVATION_UNCERTAIN
             reason = "WORLD_AND_SLOT_RELATIVE_EVIDENCE_CONFLICT"

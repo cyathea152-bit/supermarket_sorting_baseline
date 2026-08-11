@@ -1,0 +1,10 @@
+M4.6-P2f final automated test evidence
+
+Git HEAD: a1ea56cc3cf7ce3739d31d0d427ca2de4dcbe297
+Command: docker exec supermarket_sorting_client_m46_p2f_clean bash -lc 'source /opt/ros/humble/setup.bash && cd /workspace/baseline && PYTHONPYCACHEPREFIX=/tmp/m46_p2f_final_pycache python3 -m pytest -q'
+
+........................................................................ [ 29%]
+........................................................................ [ 58%]
+........................................................................ [ 87%]
+................................                                         [100%]
+248 passed in 8.33s
