@@ -1,0 +1,16 @@
+path: /workspace/baseline/datasets/supermarket_9class_final
+
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: kele
+  1: sanmingzhi
+  2: heweidao
+  3: shupian
+  4: zhijin
+  5: maidong
+  6: kouxiangtang
+  7: pingguo
+  8: chengzi
