@@ -13,6 +13,8 @@ datasets/raw/**/*
 datasets/annotated/**/*
 !datasets/annotated/**/
 !datasets/annotated/**/.gitkeep
+datasets/preannotated/
+diagnostics/yolo_prelabel/
 datasets/supermarket/images/**/*
 !datasets/supermarket/images/**/
 !datasets/supermarket/images/**/.gitkeep
