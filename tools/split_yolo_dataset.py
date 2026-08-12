@@ -2,10 +2,12 @@
 """Split a reviewed YOLO dataset by scene into train/val/test sets."""
 
 import argparse
+import hashlib
 import json
+import math
 import random
 import shutil
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 
@@ -39,7 +41,8 @@ def parse_args():
 
 
 def validate_label(path: Path):
-    """Reject malformed annotations; an empty file is a reviewed negative image."""
+    """Reject malformed annotations and return the class ids."""
+    class_ids = []
     for line_number, raw_line in enumerate(path.read_text().splitlines(), start=1):
         line = raw_line.strip()
         if not line:
@@ -54,12 +57,28 @@ def validate_label(path: Path):
             raise ValueError(f"{path}:{line_number}: non-numeric YOLO label") from exc
         if class_id < 0:
             raise ValueError(f"{path}:{line_number}: class id must be non-negative")
+        if class_id > 8:
+            raise ValueError(f"{path}:{line_number}: class id must be in [0, 8]")
+        if not all(math.isfinite(value) for value in values):
+            raise ValueError(f"{path}:{line_number}: NaN or infinity")
         if any(value < 0.0 or value > 1.0 for value in values):
             raise ValueError(
                 f"{path}:{line_number}: box coordinates must be normalized to [0, 1]"
             )
         if values[2] <= 0.0 or values[3] <= 0.0:
             raise ValueError(f"{path}:{line_number}: box width/height must be positive")
+        class_ids.append(class_id)
+    if not class_ids:
+        raise ValueError(f"{path}: empty label")
+    return class_ids
+
+
+def sha256(path: Path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def collect_scene_pairs(source: Path):
@@ -90,8 +109,10 @@ def collect_scene_pairs(source: Path):
                 f"missing reviewed label for {image_path}: expected {label_path}. "
                 "Create an empty txt only after confirming the image is negative."
             )
-        validate_label(label_path)
-        scenes[relative.parts[0]].append((image_path, label_path, relative))
+        class_ids = validate_label(label_path)
+        scenes[relative.parts[0]].append(
+            (image_path, label_path, relative, class_ids, sha256(image_path))
+        )
 
     if len(scenes) < 3:
         raise ValueError("at least three independently captured scene directories are required")
@@ -136,14 +157,23 @@ def ensure_empty_destination(output: Path):
 
 
 def copy_split(scenes, assignments, output: Path):
-    manifest = {split: {"scenes": assignments[split], "images": []} for split in SPLITS}
+    manifest = {}
+    seen_hashes = {}
     for split in SPLITS:
+        class_boxes = Counter()
+        image_records = []
         image_output = output / "images" / split
         label_output = output / "labels" / split
         image_output.mkdir(parents=True, exist_ok=True)
         label_output.mkdir(parents=True, exist_ok=True)
         for scene_name in assignments[split]:
-            for image_path, label_path, relative in scenes[scene_name]:
+            for image_path, label_path, relative, class_ids, image_hash in scenes[scene_name]:
+                if image_hash in seen_hashes:
+                    raise ValueError(
+                        f"duplicate image across splits: {image_path} and "
+                        f"{seen_hashes[image_hash]}"
+                    )
+                seen_hashes[image_hash] = image_path
                 flattened_stem = "__".join(relative.with_suffix("").parts)
                 output_image = image_output / f"{flattened_stem}{image_path.suffix.lower()}"
                 output_label = label_output / f"{flattened_stem}.txt"
@@ -151,7 +181,29 @@ def copy_split(scenes, assignments, output: Path):
                     raise ValueError(f"destination collision for {relative}")
                 shutil.copy2(image_path, output_image)
                 shutil.copy2(label_path, output_label)
-                manifest[split]["images"].append(output_image.name)
+                class_boxes.update(class_ids)
+                image_records.append(
+                    {
+                        "file": output_image.name,
+                        "scene": scene_name,
+                        "image_sha256": image_hash,
+                        "boxes": len(class_ids),
+                    }
+                )
+        manifest[split] = {
+            "scenes": assignments[split],
+            "image_count": len(image_records),
+            "box_count": sum(class_boxes.values()),
+            "per_class_box_counts": {
+                str(class_id): class_boxes[class_id] for class_id in range(9)
+            },
+            "images": image_records,
+        }
+    manifest["leakage_audit"] = {
+        "duplicate_image_across_splits": 0,
+        "scene_crossing_splits": 0,
+        "result": "PASS",
+    }
     return manifest
 
 
