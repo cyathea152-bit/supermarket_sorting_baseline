@@ -102,8 +102,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--batch",
         type=int,
-        default=16,
-        help="Ultralytics inference batch size (default: 16)",
+        default=1,
+        help="Ultralytics inference batch size (default: 1, safest for limited VRAM)",
     )
     parser.add_argument(
         "--diagnostics",

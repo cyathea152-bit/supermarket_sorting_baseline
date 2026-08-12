@@ -9,6 +9,7 @@ from tools.prelabel_yolo_dataset import (
     REVIEW_NORMAL,
     REVIEW_ZERO,
     discover_images,
+    parse_args,
     review_category,
     valid_yolo_box,
     validate_model_classes,
@@ -36,6 +37,23 @@ class ModelClassValidationTests(unittest.TestCase):
     def test_rejects_a_different_class_zero(self):
         with self.assertRaisesRegex(ValueError, "refusing to remap"):
             validate_model_classes({0: "shupian", 1: "kele"}, "kele")
+
+
+class ArgumentParsingTests(unittest.TestCase):
+    def test_default_batch_is_safe_for_limited_vram(self):
+        args = parse_args(
+            [
+                "--images",
+                "images",
+                "--output",
+                "preannotated",
+                "--weights",
+                "kele.pt",
+                "--class-name",
+                "kele",
+            ]
+        )
+        self.assertEqual(args.batch, 1)
 
 
 class LabelValidationTests(unittest.TestCase):
