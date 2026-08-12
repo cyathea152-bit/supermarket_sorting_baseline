@@ -35,6 +35,11 @@ def parse_args():
         required=True,
         help="reviewed dataset containing images/ and labels/; repeat per source",
     )
+    parser.add_argument(
+        "--prefer-source",
+        type=Path,
+        help="reviewed source to keep when duplicate images have different labels",
+    )
     parser.add_argument("--output", type=Path, required=True)
     return parser.parse_args()
 
@@ -147,8 +152,9 @@ def ensure_empty(output: Path):
         raise ValueError(f"output must be absent or empty: {output}")
 
 
-def archive(sources: list[Path], output: Path):
+def archive(sources: list[Path], output: Path, prefer_source: Path | None = None):
     ensure_empty(output)
+    preferred = str(prefer_source.resolve()) if prefer_source else None
     records = []
     for source in sources:
         records.extend(collect(source.resolve()))
@@ -156,10 +162,14 @@ def archive(sources: list[Path], output: Path):
     by_hash = defaultdict(list)
     for record in records:
         by_hash[record["image_sha256"]].append(record)
+    resolutions = {}
     for digest, group in by_hash.items():
         if len({record["label_sha256"] for record in group}) != 1:
-            paths = [record["source_image"] for record in group]
-            raise ValueError(f"duplicate image has conflicting labels: {digest}: {paths}")
+            preferred_records = [record for record in group if record["source"] == preferred]
+            if len(preferred_records) != 1:
+                paths = [record["source_image"] for record in group]
+                raise ValueError(f"duplicate image has conflicting labels: {digest}: {paths}")
+            resolutions[digest] = preferred_records[0]
 
     images_output = output / "images"
     labels_output = output / "labels"
@@ -174,7 +184,7 @@ def archive(sources: list[Path], output: Path):
             duplicate_group = f"duplicate_{duplicate_index:03d}"
         else:
             duplicate_group = None
-        kept_record = group[0]
+        kept_record = resolutions.get(digest, group[0])
         relative = kept_record["relative"]
         final_image = images_output / relative
         final_label = labels_output / relative.with_suffix(".txt")
@@ -189,7 +199,7 @@ def archive(sources: list[Path], output: Path):
         ids = set(kept_record["class_ids"])
         class_boxes.update(kept_record["class_ids"])
         class_images.update(ids)
-        for index, record in enumerate(group):
+        for record in group:
             manifest_records.append(
                 {
                     "source": record["source"],
@@ -197,8 +207,11 @@ def archive(sources: list[Path], output: Path):
                     "source_label": record["source_label"],
                     "image_sha256": digest,
                     "duplicate_group": duplicate_group,
-                    "kept": index == 0,
+                    "kept": record is kept_record,
                     "final_image": str(final_image),
+                    "conflict_resolution": (
+                        "preferred_reviewed_source" if digest in resolutions else None
+                    ),
                 }
             )
 
@@ -225,7 +238,9 @@ def archive(sources: list[Path], output: Path):
 def main():
     args = parse_args()
     try:
-        summary, manifest_path = archive(args.source, args.output.resolve())
+        summary, manifest_path = archive(
+            args.source, args.output.resolve(), args.prefer_source
+        )
     except ValueError as exc:
         raise SystemExit(f"archive failed: {exc}") from exc
     print(json.dumps(summary, indent=2))
