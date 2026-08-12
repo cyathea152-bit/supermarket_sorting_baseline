@@ -155,6 +155,28 @@ def json_metrics(metrics) -> dict:
     return output
 
 
+def per_class_metrics(metrics, names: dict[int, str]) -> dict:
+    output = {}
+    box = getattr(metrics, "box", None)
+    if box is None:
+        return output
+    for class_id, name in names.items():
+        output[name] = {
+            "precision": float(box.p[class_id]),
+            "recall": float(box.r[class_id]),
+            "mAP50": float(box.ap50[class_id]),
+            "mAP50-95": float(box.ap[class_id]),
+        }
+    return output
+
+
+def confusion_matrix(metrics):
+    matrix = getattr(getattr(metrics, "confusion_matrix", None), "matrix", None)
+    if matrix is None:
+        return []
+    return [[int(value) for value in row] for row in matrix.tolist()]
+
+
 def main():
     args = parse_args()
     data_path = args.data.expanduser().resolve()
@@ -195,7 +217,16 @@ def main():
         if not best_path.is_file():
             raise RuntimeError(f"training did not produce {best_path}")
         best_model = YOLO(str(best_path))
-        validation = best_model.val(data=str(data_path), device=args.device)
+        validation = best_model.val(data=str(data_path), split="val", device=args.device)
+        test = best_model.val(
+            data=str(data_path),
+            split="test",
+            device=args.device,
+            plots=True,
+            project=str(args.project),
+            name=f"{args.name}_test",
+            exist_ok=True,
+        )
     finally:
         torch.load = original_load
 
@@ -211,7 +242,14 @@ def main():
             "device": args.device,
         },
         "best_checkpoint": str(best_path),
+        "model_names": {str(key): value for key, value in best_model.names.items()},
         "validation": json_metrics(validation),
+        "test": {
+            "overall": json_metrics(test),
+            "per_class": per_class_metrics(test, names),
+            "confusion_matrix": confusion_matrix(test),
+            "results_directory": str(getattr(test, "save_dir", "")),
+        },
     }
     report.update(best_epoch_and_losses(run_dir / "results.csv"))
     report_path = run_dir / "training_report.json"
