@@ -43,6 +43,8 @@ def test_marker_pixel_evidence_records_resolved_corners():
     assert len(evidence["corners"]) == 4
     assert evidence["minimum_side_pixels"] > 100.0
     assert evidence["perimeter_pixels"] > 400.0
+    assert len(detector.last_camera_quaternions[7]) == 4
+    assert len(detector.last_world_quaternions[7]) == 4
 
 
 def test_degenerate_marker_pixel_geometry_is_rejected():

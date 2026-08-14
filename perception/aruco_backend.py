@@ -8,6 +8,7 @@ import math
 from typing import Iterable
 
 import numpy as np
+from scipy.spatial.transform import Rotation
 
 from core.perception import ArucoDetector, MarkerObservation, ObjectPose
 
@@ -93,6 +94,8 @@ class OpenCVArucoDetector(ArucoDetector):
         self.transform: TimedFrameTransform | None = None
         self.last_pixel_evidence: dict[int, dict[str, object]] = {}
         self.last_camera_poses: dict[int, tuple[float, float, float]] = {}
+        self.last_camera_quaternions: dict[int, tuple[float, float, float, float]] = {}
+        self.last_world_quaternions: dict[int, tuple[float, float, float, float]] = {}
 
     def set_camera_info(self, matrix: np.ndarray, distortion: np.ndarray, *, frame_id: str) -> None:
         self.camera = CameraCalibration(matrix, distortion, frame_id)
@@ -115,9 +118,11 @@ class OpenCVArucoDetector(ArucoDetector):
         corners, ids, _ = detector.detectMarkers(frame)
         self.last_pixel_evidence = {}
         self.last_camera_poses = {}
+        self.last_camera_quaternions = {}
+        self.last_world_quaternions = {}
         if ids is None or not corners:
             return ()
-        _, tvecs, _ = self.cv2.aruco.estimatePoseSingleMarkers(
+        rvecs, tvecs, _ = self.cv2.aruco.estimatePoseSingleMarkers(
             corners, self.marker_length_m, self.camera.matrix, self.camera.distortion
         )
         observations = []
@@ -135,6 +140,14 @@ class OpenCVArucoDetector(ArucoDetector):
             if not np.all(np.isfinite(camera_xyz)) or camera_xyz[2] <= 0.0:
                 continue
             output_xyz, output_frame = self._transform_point(camera_xyz, timestamp)
+            camera_rotation = Rotation.from_rotvec(
+                np.asarray(rvecs[index], dtype=np.float64).reshape(3)
+            )
+            world_rotation = camera_rotation
+            if self.transform is not None:
+                world_rotation = Rotation.from_matrix(
+                    self.transform.matrix[:3, :3] @ camera_rotation.as_matrix()
+                )
             perimeter = float(self.cv2.arcLength(image_corners.astype(np.float32), True))
             self.last_pixel_evidence[marker_id] = {
                 "corners": image_corners.tolist(),
@@ -142,6 +155,12 @@ class OpenCVArucoDetector(ArucoDetector):
                 "minimum_side_pixels": float(np.min(side_lengths)),
             }
             self.last_camera_poses[marker_id] = tuple(map(float, camera_xyz))
+            self.last_camera_quaternions[marker_id] = tuple(
+                map(float, camera_rotation.as_quat())
+            )
+            self.last_world_quaternions[marker_id] = tuple(
+                map(float, world_rotation.as_quat())
+            )
             scale = max(frame.shape[0], frame.shape[1], 1)
             confidence = float(np.clip(perimeter / (0.20 * scale), 0.0, 1.0))
             pose = ObjectPose(*map(float, output_xyz), output_frame, timestamp, confidence)

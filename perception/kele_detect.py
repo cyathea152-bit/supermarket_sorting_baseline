@@ -53,6 +53,7 @@ if str(BASELINE_ROOT) not in sys.path:
 
 from kinematics.mmk2_fk import MMK2FK
 from perception.aruco_backend import MarkerTracker, OpenCVArucoDetector, TimedFrameTransform
+from perception.p2g_joint_observation import audit_depth_rois
 from perception.yolo_backend import YoloBackend
 from perception.timing import nearest_timed_sample, public_state_is_fresh
 from semantic_map import aruco_id_to_slot
@@ -242,44 +243,16 @@ class KeleDetectNode(Node):
     @staticmethod
     def bbox_depth_statistics(depth_img, u, v, width, height, inset_fraction=0.15):
         """Return robust depth statistics and an explicit ROI truncation metric."""
-        image_height, image_width = depth_img.shape[:2]
-        half_width = max(1.0, float(width) * 0.5)
-        half_height = max(1.0, float(height) * 0.5)
-        inset_x = half_width * float(inset_fraction)
-        inset_y = half_height * float(inset_fraction)
-        raw_x0 = float(u) - half_width + inset_x
-        raw_x1 = float(u) + half_width - inset_x
-        raw_y0 = float(v) - half_height + inset_y
-        raw_y1 = float(v) + half_height - inset_y
-        x0, x1 = max(0, int(np.floor(raw_x0))), min(image_width, int(np.ceil(raw_x1)))
-        y0, y1 = max(0, int(np.floor(raw_y0))), min(image_height, int(np.ceil(raw_y1)))
-        if x1 <= x0 or y1 <= y0:
-            return {
-                "valid_count": 0, "valid_ratio": 0.0, "median_m": 0.0,
-                "mad_m": math.inf, "percentiles_m": [math.nan] * 3,
-                "bbox_truncation": 1.0,
-            }
-        region = np.asarray(depth_img[y0:y1, x0:x1], dtype=np.float64)
-        valid = region[np.isfinite(region) & (region > 0.0)] * 1e-3
-        median = float(np.median(valid)) if valid.size else 0.0
-        mad = float(np.median(np.abs(valid - median))) if valid.size else math.inf
-        percentiles = np.percentile(valid, [10, 50, 90]).tolist() if valid.size else [math.nan] * 3
-        depth_spread = float(percentiles[2] - percentiles[0]) if valid.size else math.inf
-        outside = max(0.0, -raw_x0) + max(0.0, raw_x1 - image_width)
-        outside += max(0.0, -raw_y0) + max(0.0, raw_y1 - image_height)
-        perimeter = max(raw_x1 - raw_x0, 1.0) * 2.0 + max(raw_y1 - raw_y0, 1.0) * 2.0
-        return {
-            "valid_count": int(valid.size),
-            "valid_ratio": float(valid.size / max(region.size, 1)),
-            "median_m": median,
-            "mad_m": mad,
-            "percentiles_m": [float(value) for value in percentiles],
-            "bbox_truncation": float(np.clip(outside / max(perimeter, 1.0), 0.0, 1.0)),
-            "occlusion_indicator": bool(
-                valid.size == 0 or valid.size / max(region.size, 1) < 0.25
-                or mad > 0.03 or depth_spread > 0.12
-            ),
-        }
+        selected_fraction = 1.0 - 2.0 * float(inset_fraction)
+        candidates = audit_depth_rois(
+            depth_img,
+            (u, v, width, height),
+            fractions=(0.30, 0.50, selected_fraction),
+        )
+        selected_key = f"central_{int(round(selected_fraction * 100))}_percent"
+        selected = dict(candidates[selected_key])
+        selected["roi_candidates"] = candidates
+        return selected
 
     # ---- main RGB callback ----
     def rgb_cb(self, msg: Image):
@@ -307,7 +280,13 @@ class KeleDetectNode(Node):
         rgb = self.bridge.imgmsg_to_cv2(msg, "bgr8")
         depth = self.bridge.imgmsg_to_cv2(aligned_state["depth_msg"])  # mono16, mm
 
-        self.publish_integrated_aruco(rgb, msg, timestamp, T_cam_world)
+        head_joints = (
+            aligned_state["joint_positions"]["head_yaw_joint"],
+            aligned_state["joint_positions"]["head_pitch_joint"],
+        )
+        self.publish_integrated_aruco(
+            rgb, msg, timestamp, T_cam_world, head_joints=head_joints
+        )
 
         dets = self.detector.detect(rgb)
 
@@ -349,9 +328,17 @@ class KeleDetectNode(Node):
                 "joint_timestamp": aligned_state["joint_stamp"],
                 "odom_timestamp": aligned_state["odom_stamp"],
                 "maximum_sync_error_sec": aligned_state["maximum_sync_error_sec"],
+                "head_joints": list(head_joints),
                 "class": rec["class"],
                 "confidence": rec["conf"],
                 "bbox": list(rec["bbox"]),
+                "image_size": [int(rgb.shape[1]), int(rgb.shape[0])],
+                "bbox_margin_to_image_edges": [
+                    float(rec["bbox"][0] - rec["bbox"][2] * 0.5),
+                    float(rec["bbox"][1] - rec["bbox"][3] * 0.5),
+                    float(rgb.shape[1] - rec["bbox"][0] - rec["bbox"][2] * 0.5),
+                    float(rgb.shape[0] - rec["bbox"][1] - rec["bbox"][3] * 0.5),
+                ],
                 "object_camera_pose": rec["camera"].tolist(),
                 "object_world_pose": rec["world"].tolist(),
                 "depth": rec["depth"],
@@ -363,7 +350,9 @@ class KeleDetectNode(Node):
             result.header = msg.header
             self.img_pub.publish(result)
 
-    def publish_integrated_aruco(self, rgb, msg, timestamp, camera_to_world):
+    def publish_integrated_aruco(
+        self, rgb, msg, timestamp, camera_to_world, *, head_joints
+    ):
         if self.aruco_detector is None or self.aruco_tracker is None:
             return
         frame_id = msg.header.frame_id or "head_camera"
@@ -393,8 +382,12 @@ class KeleDetectNode(Node):
                 "pose_variance": list(track.pose_variance),
                 "pose_source": "PUBLIC_SHARED_RGB_CAMERAINFO_ODOM_JOINT_FK",
                 "image_corners": None if pixel is None else pixel["corners"],
+                "marker_pixel_edge": None if pixel is None else pixel["minimum_side_pixels"],
                 "camera_pose": None if self.aruco_detector.last_camera_poses.get(track.marker_id) is None else list(self.aruco_detector.last_camera_poses[track.marker_id]),
+                "camera_quaternion_xyzw": None if self.aruco_detector.last_camera_quaternions.get(track.marker_id) is None else list(self.aruco_detector.last_camera_quaternions[track.marker_id]),
+                "world_quaternion_xyzw": None if self.aruco_detector.last_world_quaternions.get(track.marker_id) is None else list(self.aruco_detector.last_world_quaternions[track.marker_id]),
                 "camera_timestamp": timestamp,
+                "head_joints": list(map(float, head_joints)),
             }
             self.aruco_pub.publish(String(data=json.dumps(payload, sort_keys=True)))
 
