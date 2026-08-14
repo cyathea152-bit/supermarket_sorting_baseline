@@ -1,0 +1,13 @@
+{
+  "duration_seconds": 60.03461614099979,
+  "current_kind": "sanmingzhi",
+  "task_messages": 1,
+  "detection_frames": 1433,
+  "selected_frames": 1432,
+  "empty_selected_frames": 0,
+  "selected_counts": {
+    "sanmingzhi": 1432
+  },
+  "class_mismatches": 0,
+  "not_highest_same_class": 0
+}

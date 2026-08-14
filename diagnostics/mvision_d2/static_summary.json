@@ -1,0 +1,19 @@
+{
+  "attempted_frames": 100,
+  "valid_frames": 100,
+  "invalid_frames": 0,
+  "valid_ratio": 1.0,
+  "mean_x": 6.3769167285103405,
+  "mean_y": 0.11845435739879115,
+  "mean_z": 0.9692423792765051,
+  "std_x": 0.0,
+  "std_y": 1.2021721300496787e-17,
+  "std_z": 0.0,
+  "mean_3d_error": 1.1177401331263452e-16,
+  "p95_3d_error": 1.1443916996305594e-16,
+  "max_3d_error": 1.1443916996305594e-16,
+  "max_frame_jump": 2.7755575615628914e-17,
+  "result": "PASS",
+  "failures": [],
+  "capture_timeout": false
+}

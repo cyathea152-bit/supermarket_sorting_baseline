@@ -1,0 +1,64 @@
+{
+  "per_kind": {
+    "kele": {
+      "class_name": "kele",
+      "confidence": 0.8,
+      "bbox_x": 200.0
+    },
+    "sanmingzhi": {
+      "class_name": "sanmingzhi",
+      "confidence": 0.8,
+      "bbox_x": 201.0
+    },
+    "heweidao": {
+      "class_name": "heweidao",
+      "confidence": 0.8,
+      "bbox_x": 202.0
+    },
+    "shupian": {
+      "class_name": "shupian",
+      "confidence": 0.8,
+      "bbox_x": 203.0
+    },
+    "zhijin": {
+      "class_name": "zhijin",
+      "confidence": 0.8,
+      "bbox_x": 204.0
+    },
+    "maidong": {
+      "class_name": "maidong",
+      "confidence": 0.8,
+      "bbox_x": 205.0
+    },
+    "kouxiangtang": {
+      "class_name": "kouxiangtang",
+      "confidence": 0.8,
+      "bbox_x": 206.0
+    },
+    "pingguo": {
+      "class_name": "pingguo",
+      "confidence": 0.32,
+      "bbox_x": 207.0
+    },
+    "chengzi": {
+      "class_name": "chengzi",
+      "confidence": 0.8,
+      "bbox_x": 208.0
+    }
+  },
+  "no_match": null,
+  "unsupported": null,
+  "task_change": {
+    "before": {
+      "class_name": "kele",
+      "confidence": 0.8,
+      "bbox_x": 11.0
+    },
+    "after": {
+      "class_name": "maidong",
+      "confidence": 0.7,
+      "bbox_x": 22.0
+    },
+    "stale_reused": false
+  }
+}

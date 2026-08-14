@@ -1,0 +1,19 @@
+{
+  "scene": "multi_product",
+  "attempted_frames": 30,
+  "passed_frames": 30,
+  "detected_classes": [
+    "chengzi",
+    "heweidao",
+    "kele",
+    "kouxiangtang",
+    "maidong",
+    "pingguo",
+    "sanmingzhi",
+    "shupian",
+    "zhijin"
+  ],
+  "failures": {},
+  "result": "PASS",
+  "capture_timeout": false
+}
