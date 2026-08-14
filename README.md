@@ -7,8 +7,9 @@
 - ROS2：Humble
 
 本仓库是独立 Baseline。Server 运行仿真，Client 提供固定运行环境，Baseline 源码通过
-挂载进入 Client。固定 Baseline 用于验证一次抓取流程。正式任务中，选手需要在规定时间内
-尽可能多地完成商品抓取和放置。
+挂载进入 Client。当前 `scripts/run_baseline.sh` 是 R1 安全入口：按任务类别搜索并完成
+多帧 RGB-D 三维锁定后停车，不执行抓取。旧的单次抓取控制器仍保留在
+`client_task_1.py`，但 R1 不会启动它。
 
 ## 部署
 
@@ -132,10 +133,10 @@ docker run -dit \
 
 选手程序通过 `docker exec` 在 Client 容器内启动。
 
-替换权重：
+替换权重（默认正式九类模型）：
 
 ```text
-weights/kele.pt
+weights/supermarket_9class_final.pt
 ```
 
 也可以设置 `SUPERMARKET_BASELINE_WEIGHTS=/workspace/baseline/weights/custom.pt`。
@@ -199,8 +200,10 @@ ros2 topic echo --once /supermarket_sorting/task
 
 | Topic | Type | 说明 |
 | --- | --- | --- |
-| `/kele/detections` | `vision_msgs/msg/Detection3DArray` | 可乐世界坐标检测结果 |
+| `/kele/detections` | `vision_msgs/msg/Detection3DArray` | 当前任务类别的 `base_link` 三维候选 |
 | `/kele/result_image` | `sensor_msgs/msg/Image` | 检测可视化图 |
+| `/kele/localization_diagnostics` | `std_msgs/msg/String` | RGB-D/FK 有效性与拒绝原因 JSON |
+| `/supermarket_sorting/r1_target_lock` | `std_msgs/msg/String` | R1 稳定三维锁定结果 JSON |
 
 `/joint_states` 顺序：
 
@@ -232,7 +235,9 @@ right_arm_joint1..right_arm_joint6, right_arm_eef_gripper_joint
 
 ```text
 client_task_1.py             # 任务一控制程序
-perception/kele_detect.py    # 可乐视觉检测
+random_target_search.py      # R1 随机目标搜索与三维锁定（不抓取）
+perception/kele_detect.py    # 九类任务筛选与 RGB-D 定位
+perception/random_target_lock.py # 多帧锁定纯逻辑
 perception/yolo_backend.py   # YOLO 后端
 kinematics/                  # MMK2 FK/IK
 models/mmk2_head_fk.xml      # 相机 FK 模型

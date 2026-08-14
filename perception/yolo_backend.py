@@ -2,6 +2,7 @@
 """YOLO backend used by the participant baseline."""
 
 from pathlib import Path
+import warnings
 
 import numpy as np
 
@@ -38,6 +39,28 @@ class YoloBackend:
             f"[YoloBackend] loaded {weights} on {selected_device}; "
             f"classes={self.class_names}"
         )
+
+    @classmethod
+    def load_class_names(cls, weights: Path) -> dict[int, str]:
+        """Load only model metadata for consumers that do not run inference."""
+        weights = Path(weights)
+        if not weights.is_file():
+            raise FileNotFoundError(f"YOLO weights not found: {weights}")
+        import torch
+        from ultralytics import YOLO
+
+        original_load = torch.load
+
+        def compatible_load(*args, **kwargs):
+            kwargs.setdefault("weights_only", False)
+            return original_load(*args, **kwargs)
+
+        torch.load = compatible_load
+        try:
+            names = cls._normalise_class_names(YOLO(str(weights)).names)
+        finally:
+            torch.load = original_load
+        return names
 
     @staticmethod
     def _normalise_class_names(names) -> dict[int, str]:
@@ -104,15 +127,25 @@ class YoloBackend:
             class_id = int(box.cls.item())
             class_name = self.class_names.get(class_id)
             if class_name is None:
+                warnings.warn(
+                    f"Skipping YOLO detection with unknown class id {class_id}; "
+                    f"model.names={self.class_names}",
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
                 continue
             x0, y0, x1, y1 = map(int, box.xyxy[0].cpu().numpy())
             detections.append(
                 {
+                    "class_id": class_id,
+                    "class_name": class_name,
+                    # Preserve the original key for existing ROS consumers.
                     "class": class_name,
                     "x": (x0 + x1) // 2,
                     "y": (y0 + y1) // 2,
                     "w": x1 - x0,
                     "h": y1 - y0,
+                    "xyxy": (x0, y0, x1, y1),
                     "conf": confidence,
                 }
             )

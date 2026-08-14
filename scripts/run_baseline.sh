@@ -7,8 +7,9 @@ set -u
 cd "$baseline_root"
 
 python3 -m perception.kele_detect \
-  --weights "${SUPERMARKET_BASELINE_WEIGHTS:-$baseline_root/weights/kele.pt}" \
-  --device "${SUPERMARKET_DETECTOR_DEVICE:-auto}" &
+  --weights "${SUPERMARKET_BASELINE_WEIGHTS:-$baseline_root/weights/supermarket_9class_final.pt}" \
+  --device "${SUPERMARKET_DETECTOR_DEVICE:-auto}" \
+  --confidence "${SUPERMARKET_DETECTOR_CONFIDENCE:-0.25}" &
 detector_pid=$!
 
 cleanup() {
@@ -17,4 +18,6 @@ cleanup() {
 }
 trap cleanup EXIT
 
-python3 client_task_1.py
+# R1 deliberately starts the search/lock-only controller.  The legacy
+# client_task_1.py contains grasp phases and must not run in this stage.
+python3 random_target_search.py
