@@ -1,2 +1,0 @@
-[YoloBackend] loaded /workspace/baseline/weights/supermarket_9class_final.pt on cuda:0; classes={0: 'kele', 1: 'sanmingzhi', 2: 'heweidao', 3: 'shupian', 4: 'zhijin', 5: 'maidong', 6: 'kouxiangtang', 7: 'pingguo', 8: 'chengzi'}
-[INFO] [1786687113.504513228] [kele_detect]: kele_detect up; weights=/workspace/baseline/weights/supermarket_9class_final.pt
