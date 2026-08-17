@@ -1,0 +1,22 @@
+{
+  "snapshot_type": "OdomTargetSnapshot",
+  "stable_frame": "/odom",
+  "base_frame": "base_link",
+  "task_id": "item_run_7619219f564f_32",
+  "kind": "kele",
+  "lock_stamp": 1786690873.6420398,
+  "P_odom_object": [2.0198602169955815, 3.2242601139144567, 0.9486600149318782],
+  "P_camera_near": [0.04185026866994715, 0.28973262925348026, 1.854],
+  "P_base_near": [2.023355797870332, 0.001940753691628716, 0.9456970954230041],
+  "bbox_xyxy": [323.0, 305.0, 343.0, 355.0],
+  "rgb_stamp": 1786690873.603572,
+  "depth_stamp": 1786690873.5615513,
+  "joint_stamp": 1786690873.603572,
+  "sample_count": 5,
+  "position_std_m": [0.0021830223077439525, 0.002766365694762541, 0.007495468793017014],
+  "max_jump_m": 0.021208222732870995,
+  "overview_world_residual_m": 0.01212031349459114,
+  "valid": true,
+  "arm_motion_allowed": false,
+  "source": "/supermarket_sorting/r1_5_near_target_lock"
+}

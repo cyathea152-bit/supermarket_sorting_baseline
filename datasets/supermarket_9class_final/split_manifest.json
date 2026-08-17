@@ -1,0 +1,977 @@
+{
+  "train": {
+    "scenes": [
+      "seed_018",
+      "seed_025",
+      "seed_024",
+      "seed_020",
+      "seed_019",
+      "seed_023",
+      "seed_027",
+      "seed_022",
+      "seed_016",
+      "seed_015",
+      "seed_014",
+      "seed_011",
+      "seed_017"
+    ],
+    "image_count": 113,
+    "box_count": 2650,
+    "per_class_box_counts": {
+      "0": 325,
+      "1": 257,
+      "2": 327,
+      "3": 315,
+      "4": 267,
+      "5": 343,
+      "6": 248,
+      "7": 284,
+      "8": 284
+    },
+    "images": [
+      {
+        "file": "seed_018__000001.jpg",
+        "scene": "seed_018",
+        "image_sha256": "f3225341db697d283b6db3e684ae9186dcf79f4d8754ade6ef8388734e37e539",
+        "boxes": 24
+      },
+      {
+        "file": "seed_018__000002.jpg",
+        "scene": "seed_018",
+        "image_sha256": "433b3fe1bc746e828e91ca0f572172861c1cd4b078772d5addc5a5d1a2250034",
+        "boxes": 18
+      },
+      {
+        "file": "seed_018__000003.jpg",
+        "scene": "seed_018",
+        "image_sha256": "514bacb87f51ae2d421af0827fb08d520549f85c94013d00378bbe65e9f5d45a",
+        "boxes": 26
+      },
+      {
+        "file": "seed_018__000004.jpg",
+        "scene": "seed_018",
+        "image_sha256": "4c456b32a53ba3378193f92e35ace5e3cdcb512fe9ccfb304b6c8b4a8f229540",
+        "boxes": 27
+      },
+      {
+        "file": "seed_018__000005.jpg",
+        "scene": "seed_018",
+        "image_sha256": "4276cd8f65d22c4911e85a1c6467cf0ce0d93163f67b7bcd59d9035c6d86ffe5",
+        "boxes": 18
+      },
+      {
+        "file": "seed_018__000006.jpg",
+        "scene": "seed_018",
+        "image_sha256": "a1720f1a14b4b42f9a1be4bce13cd1bb9855d96a5d3e229e86ee6ea5f17c6805",
+        "boxes": 28
+      },
+      {
+        "file": "seed_018__000007.jpg",
+        "scene": "seed_018",
+        "image_sha256": "988643bbc3bca23d4b0879dacbc0bbed33280b03fd61470ab668a2a51bdd7108",
+        "boxes": 18
+      },
+      {
+        "file": "seed_018__000008.jpg",
+        "scene": "seed_018",
+        "image_sha256": "8164b6e5dd946df1d45e82943b078ab1da03c7737cc5ad7a8985e6af33eebbba",
+        "boxes": 27
+      },
+      {
+        "file": "seed_018__000009.jpg",
+        "scene": "seed_018",
+        "image_sha256": "10892a53800f64c7d5bdc407196d826e0f9ec13732597079904400c00964bb0a",
+        "boxes": 18
+      },
+      {
+        "file": "seed_018__000010.jpg",
+        "scene": "seed_018",
+        "image_sha256": "54fbde874a14cdc77bd7a26e86e600c4ee3d1f0970f753a3c6dc69b007ab07f5",
+        "boxes": 27
+      },
+      {
+        "file": "seed_025__000001.jpg",
+        "scene": "seed_025",
+        "image_sha256": "5697cfc1d19856d628aa6c5e78033bbd915678204311c63085fa94dd1a4d4e1d",
+        "boxes": 26
+      },
+      {
+        "file": "seed_025__000002.jpg",
+        "scene": "seed_025",
+        "image_sha256": "8bcd74823996bbaeaac35d75e50fb1ab5bbe7c5087be3579a4e055cc6cecfaed",
+        "boxes": 19
+      },
+      {
+        "file": "seed_025__000003.jpg",
+        "scene": "seed_025",
+        "image_sha256": "87d5b2202a0da78ae52a7003a2a1326061c3c3c60681b80650f6b2ee1fa6403f",
+        "boxes": 25
+      },
+      {
+        "file": "seed_025__000004.jpg",
+        "scene": "seed_025",
+        "image_sha256": "7ceed6ea4f7bbcdebc2fdbbcf0765f57e1b5f780bbbae4dd4d1af93321c20e95",
+        "boxes": 28
+      },
+      {
+        "file": "seed_025__000005.jpg",
+        "scene": "seed_025",
+        "image_sha256": "a2febd13fe15e7a8ef148ba8469e0cef7ddd2b438304182a28918f445fa05d69",
+        "boxes": 18
+      },
+      {
+        "file": "seed_025__000006.jpg",
+        "scene": "seed_025",
+        "image_sha256": "f3fb42bd68d111772188d98b250b6902d0a70bb56e56266eed5ba787058dd8bd",
+        "boxes": 29
+      },
+      {
+        "file": "seed_025__000007.jpg",
+        "scene": "seed_025",
+        "image_sha256": "17214d83667d55b46471ee8488a33df7ccb2d1ea7affc6db8d29426c180989de",
+        "boxes": 18
+      },
+      {
+        "file": "seed_025__000008.jpg",
+        "scene": "seed_025",
+        "image_sha256": "eab01ba43cfc00e224b4bec757be8758e7084ccc9a36877c2b4b1931e13bc011",
+        "boxes": 28
+      },
+      {
+        "file": "seed_025__000009.jpg",
+        "scene": "seed_025",
+        "image_sha256": "848d8747353757de2cf28ee39e548bdd94e0c0b63965c3853367bf9c898ceaf7",
+        "boxes": 19
+      },
+      {
+        "file": "seed_025__000010.jpg",
+        "scene": "seed_025",
+        "image_sha256": "88450f5319e0a410a9eca83e4b0deea4aed580c5759b81b255e8e96ab700d148",
+        "boxes": 27
+      },
+      {
+        "file": "seed_024__000001.jpg",
+        "scene": "seed_024",
+        "image_sha256": "e781a6a17769027e79de58d3bbc251718a579c129f1818a1b33caf4897d1e199",
+        "boxes": 25
+      },
+      {
+        "file": "seed_024__000002.jpg",
+        "scene": "seed_024",
+        "image_sha256": "fa44cd7d79b0148e127923bfb9da3c598a5a5f3d5dac7be1911184a31ffa8340",
+        "boxes": 18
+      },
+      {
+        "file": "seed_024__000003.jpg",
+        "scene": "seed_024",
+        "image_sha256": "4c4c7298ad3f9767fad2bf7559cf65989cddc4116fa3e9672edc34fb24c62204",
+        "boxes": 26
+      },
+      {
+        "file": "seed_024__000004.jpg",
+        "scene": "seed_024",
+        "image_sha256": "4e01ca81e7c840387b43343eff8153d82fc28f5440e554fb1c2bae5d42c841f0",
+        "boxes": 28
+      },
+      {
+        "file": "seed_024__000005.jpg",
+        "scene": "seed_024",
+        "image_sha256": "52771073cd1a0c8058d01bd2ae95de8677620b730e9f89c341022cc3e8b2d686",
+        "boxes": 18
+      },
+      {
+        "file": "seed_024__000006.jpg",
+        "scene": "seed_024",
+        "image_sha256": "f9af2f28cbbf391f49f24f6554c0d8ac852334a777d761d6045b6d8047368054",
+        "boxes": 26
+      },
+      {
+        "file": "seed_024__000007.jpg",
+        "scene": "seed_024",
+        "image_sha256": "b339e86002adf99c7dab6fc68d53e9e35fe9efcca338f0dd1e0bc6009dfced1f",
+        "boxes": 18
+      },
+      {
+        "file": "seed_024__000008.jpg",
+        "scene": "seed_024",
+        "image_sha256": "3c12e0ed4aeafae1e7e81a8623b7a65aaa534e6e0ab727f658a4097f3880406c",
+        "boxes": 27
+      },
+      {
+        "file": "seed_024__000009.jpg",
+        "scene": "seed_024",
+        "image_sha256": "b69496fd3aa03ebb9c36fc490a7fb2838e1924886011ad85b51dfea6d221d1ed",
+        "boxes": 20
+      },
+      {
+        "file": "seed_024__000010.jpg",
+        "scene": "seed_024",
+        "image_sha256": "23103b700a123cfb76bb7b44630bf42f35984cc817922a8c6f21abc67b3fd8a5",
+        "boxes": 27
+      },
+      {
+        "file": "seed_020__000001.jpg",
+        "scene": "seed_020",
+        "image_sha256": "793b4d57dfa025e4c0bcf22065d990064f32f095e24368d452879e4217ea03e6",
+        "boxes": 27
+      },
+      {
+        "file": "seed_020__000002.jpg",
+        "scene": "seed_020",
+        "image_sha256": "1a754bf237ff34f37a12859d67bc5537db62ad5fcef33ea928704fd3c21bd664",
+        "boxes": 18
+      },
+      {
+        "file": "seed_020__000003.jpg",
+        "scene": "seed_020",
+        "image_sha256": "aed4da81019711d846e293c9187fcef7fe257081abf60ffa035e9ffc688ffa39",
+        "boxes": 24
+      },
+      {
+        "file": "seed_020__000004.jpg",
+        "scene": "seed_020",
+        "image_sha256": "7dae1f6ed439d7cee1affc8f9f638aa9ced5053b5fcbd790d75093133f0214ad",
+        "boxes": 29
+      },
+      {
+        "file": "seed_020__000005.jpg",
+        "scene": "seed_020",
+        "image_sha256": "1ae49ec01140e6996c34a010f156765aeebdd641e22981c729acd604fb099c1c",
+        "boxes": 18
+      },
+      {
+        "file": "seed_020__000006.jpg",
+        "scene": "seed_020",
+        "image_sha256": "22e075d9dbaece8f22c2c2ed70eede0fd9b687932c4818a750064e26eade276e",
+        "boxes": 28
+      },
+      {
+        "file": "seed_020__000007.jpg",
+        "scene": "seed_020",
+        "image_sha256": "bfa110f84e638a4c54570c09fd5d34f0bdf5f34e5b175631d89f2356495631de",
+        "boxes": 18
+      },
+      {
+        "file": "seed_020__000008.jpg",
+        "scene": "seed_020",
+        "image_sha256": "3afa58a5300daf647137b2cbe55ee13cfbfd48c14fd3495d10c935db6d031790",
+        "boxes": 27
+      },
+      {
+        "file": "seed_020__000009.jpg",
+        "scene": "seed_020",
+        "image_sha256": "f5f1100421ef4ad4db624eecac36b78012cd4126ab17e4de49575b5bc48167e7",
+        "boxes": 18
+      },
+      {
+        "file": "seed_020__000010.jpg",
+        "scene": "seed_020",
+        "image_sha256": "16fd88412a9f0c3adfd2976eaa7ab9d036b4f474a70d50726163d5a8bc5259e6",
+        "boxes": 27
+      },
+      {
+        "file": "seed_019__000001.jpg",
+        "scene": "seed_019",
+        "image_sha256": "642ec47f716f03b4cf9fb233d7258bc6f48479cd754faa6fc5acefce318a1082",
+        "boxes": 24
+      },
+      {
+        "file": "seed_019__000002.jpg",
+        "scene": "seed_019",
+        "image_sha256": "33963aeff5b4846e4bcd167fcc13302f495505d88359bcbde4ee310e08a08c3a",
+        "boxes": 18
+      },
+      {
+        "file": "seed_019__000003.jpg",
+        "scene": "seed_019",
+        "image_sha256": "eb7b13b81faebad300993abe55624b08d60657cea2faee19db5fa6a029c22cbe",
+        "boxes": 25
+      },
+      {
+        "file": "seed_019__000004.jpg",
+        "scene": "seed_019",
+        "image_sha256": "550e63a5ac22ca3cbc4b35121c59b227229d1e7bb573ff88e77469c327bcc738",
+        "boxes": 27
+      },
+      {
+        "file": "seed_019__000005.jpg",
+        "scene": "seed_019",
+        "image_sha256": "3e7304c1b0c40883707e0597af5336581624926783ac3e314be9b57a248358ac",
+        "boxes": 18
+      },
+      {
+        "file": "seed_019__000006.jpg",
+        "scene": "seed_019",
+        "image_sha256": "6b079ea8b6fb8fb4f1f4609d51276783592fbae0f365bcfaa54e936e24b571bd",
+        "boxes": 27
+      },
+      {
+        "file": "seed_019__000007.jpg",
+        "scene": "seed_019",
+        "image_sha256": "5ea6efa8a5d87a8bcd407741ac928d03c77d41c7a40dc99bd8cd89c6c39ca4a4",
+        "boxes": 18
+      },
+      {
+        "file": "seed_019__000008.jpg",
+        "scene": "seed_019",
+        "image_sha256": "564fc68d8695b83ba12e42830c8477db10fde1ad47707468903018e7b786a243",
+        "boxes": 27
+      },
+      {
+        "file": "seed_019__000009.jpg",
+        "scene": "seed_019",
+        "image_sha256": "f35101785a687e7c436427483a2ab55d18a5b999e2f7ffe8288e51056949fccd",
+        "boxes": 18
+      },
+      {
+        "file": "seed_019__000010.jpg",
+        "scene": "seed_019",
+        "image_sha256": "b277ee7b68ae54c8e0e0c8319a196ffa18baeb14fbd3d37353597ee01b95d615",
+        "boxes": 27
+      },
+      {
+        "file": "seed_023__000001.jpg",
+        "scene": "seed_023",
+        "image_sha256": "b487dd3ddb313bf216eeefff2c612e4ce1b0411c4153dfc1b6b8668245bdff34",
+        "boxes": 24
+      },
+      {
+        "file": "seed_023__000002.jpg",
+        "scene": "seed_023",
+        "image_sha256": "f1eedddb08b513278d6442b7ca10f2b075a6f7bffea7c22b315d848cd6921197",
+        "boxes": 18
+      },
+      {
+        "file": "seed_023__000003.jpg",
+        "scene": "seed_023",
+        "image_sha256": "4e3b67bc0581a13cbf65cab46945f6eea5cda91e6f5f123483b4a9e63c343348",
+        "boxes": 24
+      },
+      {
+        "file": "seed_023__000004.jpg",
+        "scene": "seed_023",
+        "image_sha256": "c32417a7687eb801f50c03dc083df6324634f2bd70e7ac471cca42b3bda5b22d",
+        "boxes": 29
+      },
+      {
+        "file": "seed_023__000005.jpg",
+        "scene": "seed_023",
+        "image_sha256": "52dd1f3cffaf4eeb7ea5f622dc5b5cae24bdb5dfac7cfc66e2aacef1705bd4aa",
+        "boxes": 18
+      },
+      {
+        "file": "seed_023__000006.jpg",
+        "scene": "seed_023",
+        "image_sha256": "52a8d1c96d70471237fa62c0870c634c99ad49553d5257227df2ac4037f398e2",
+        "boxes": 28
+      },
+      {
+        "file": "seed_023__000007.jpg",
+        "scene": "seed_023",
+        "image_sha256": "6a7141f03a84b0d335f77db33565df1b5d79fa46628636e1a63593a0f33399bd",
+        "boxes": 19
+      },
+      {
+        "file": "seed_023__000008.jpg",
+        "scene": "seed_023",
+        "image_sha256": "4cdbd1f818b40e7ba6e1405a7f01de89b34ad6600c79509bf0b39609aa1ce944",
+        "boxes": 28
+      },
+      {
+        "file": "seed_023__000009.jpg",
+        "scene": "seed_023",
+        "image_sha256": "487d5352d52557629d63cfe3aa4d748b20fa7529e762351f58261969f3bf25a9",
+        "boxes": 19
+      },
+      {
+        "file": "seed_023__000010.jpg",
+        "scene": "seed_023",
+        "image_sha256": "e95b699e877bbec92a802f748c10ddc31c22249924a263aebab897be3f15d602",
+        "boxes": 28
+      },
+      {
+        "file": "seed_027__000001.jpg",
+        "scene": "seed_027",
+        "image_sha256": "ed1c033641607731513594200a8d8287999cbe38f7935144477c198ac9f08224",
+        "boxes": 24
+      },
+      {
+        "file": "seed_027__000002.jpg",
+        "scene": "seed_027",
+        "image_sha256": "24147f1f2f8ae2a2c3066820aa47001d5780cdcb4a7ef7a8bea2d0d9688baa73",
+        "boxes": 18
+      },
+      {
+        "file": "seed_027__000003.jpg",
+        "scene": "seed_027",
+        "image_sha256": "d3b908c26f4ee8bba2ec852b51c33c19cd003bf1d8fc1403457d8f0e7dbfc133",
+        "boxes": 24
+      },
+      {
+        "file": "seed_027__000004.jpg",
+        "scene": "seed_027",
+        "image_sha256": "ed11876c8985ffbf91ef8ab915b7ad18e3b5ce6621100bc2f1405fd28fbd091f",
+        "boxes": 27
+      },
+      {
+        "file": "seed_027__000005.jpg",
+        "scene": "seed_027",
+        "image_sha256": "74dce8b50c664307c0da5eb5ad7f85d6dd028bf1bfc5dbd1ccef23359b4ce9f7",
+        "boxes": 18
+      },
+      {
+        "file": "seed_027__000006.jpg",
+        "scene": "seed_027",
+        "image_sha256": "3d25fc30409f4e57ee3f72f8edc8569be18141c281ebd704bf9e03ff9a718961",
+        "boxes": 29
+      },
+      {
+        "file": "seed_027__000007.jpg",
+        "scene": "seed_027",
+        "image_sha256": "1b1810dfb5df82539156822569ed58e40b4ca04b53f4965069742e8f86c61b06",
+        "boxes": 18
+      },
+      {
+        "file": "seed_027__000008.jpg",
+        "scene": "seed_027",
+        "image_sha256": "6fe66db336a2ba21b03718448a6d989995522734c1dc2c2993b7d09cabefece8",
+        "boxes": 27
+      },
+      {
+        "file": "seed_027__000009.jpg",
+        "scene": "seed_027",
+        "image_sha256": "cec39146097218c93f5f088b577c26230fc8361a58adb24bea334b65d4011f8d",
+        "boxes": 19
+      },
+      {
+        "file": "seed_027__000010.jpg",
+        "scene": "seed_027",
+        "image_sha256": "038fb1852a1e1c9a38af05f0fbb695304bdff0ecc81ab8340bd5488e5178d7a9",
+        "boxes": 29
+      },
+      {
+        "file": "seed_022__000001.jpg",
+        "scene": "seed_022",
+        "image_sha256": "8ef536de295d295c0acb3870ad425d4817f854eaaef221cb8bff13e93e436e3d",
+        "boxes": 27
+      },
+      {
+        "file": "seed_022__000002.jpg",
+        "scene": "seed_022",
+        "image_sha256": "ace59ecabd157aab655c99dc78cd9488e73033dc07c2af5315671ec8876e9e7e",
+        "boxes": 18
+      },
+      {
+        "file": "seed_022__000003.jpg",
+        "scene": "seed_022",
+        "image_sha256": "27dd4f0c302e62bc47f349b6f73299066db53b8e73fb1681dc299925f83df877",
+        "boxes": 25
+      },
+      {
+        "file": "seed_022__000004.jpg",
+        "scene": "seed_022",
+        "image_sha256": "40f209bff2fe381aa8267f5b0edfcb503ac0d09dc8f79f507a5cd1e084c9254f",
+        "boxes": 30
+      },
+      {
+        "file": "seed_022__000005.jpg",
+        "scene": "seed_022",
+        "image_sha256": "1453f6ec7a1c1416776eb747de19f0d9b2fcde353072bea25cec79366249262b",
+        "boxes": 18
+      },
+      {
+        "file": "seed_022__000006.jpg",
+        "scene": "seed_022",
+        "image_sha256": "f014348efcfa41726a01cf14715aed2601fb309c03057ee752888ce1ad59620e",
+        "boxes": 29
+      },
+      {
+        "file": "seed_022__000007.jpg",
+        "scene": "seed_022",
+        "image_sha256": "d4c2577a0acf1c5ed230df3cc0526a4b9b61bea5b1af8d70ea537f1526bb6ecd",
+        "boxes": 19
+      },
+      {
+        "file": "seed_022__000008.jpg",
+        "scene": "seed_022",
+        "image_sha256": "c4649d72c86c5e60797b5e6c7243c0a94d7b7783a17c0ae08d1a5247dbac832c",
+        "boxes": 27
+      },
+      {
+        "file": "seed_022__000009.jpg",
+        "scene": "seed_022",
+        "image_sha256": "281be8fc73ce66fcd882e1608f70bf3d3a8f6589b214f5d8b24edac85eecceb4",
+        "boxes": 19
+      },
+      {
+        "file": "seed_022__000010.jpg",
+        "scene": "seed_022",
+        "image_sha256": "3b00da60efbeefadc4ecc04ba3a5209efd0f61cdbe359eabb2a2dbf62646edf4",
+        "boxes": 27
+      },
+      {
+        "file": "seed_016__000001.jpg",
+        "scene": "seed_016",
+        "image_sha256": "3c8844705294ba44f0e586142f1614aeee3559095bb16e1bc01bf1848ff55d63",
+        "boxes": 24
+      },
+      {
+        "file": "seed_016__000002.jpg",
+        "scene": "seed_016",
+        "image_sha256": "1ebde12a6f484449e2aaee4d32af7ed6936ad048324719c5895f7606054b88b5",
+        "boxes": 24
+      },
+      {
+        "file": "seed_016__000003.jpg",
+        "scene": "seed_016",
+        "image_sha256": "e1c25f81fc5a7ae75b3951e6eabdb3b5cd7355b69827b2254580570b2a8a409c",
+        "boxes": 28
+      },
+      {
+        "file": "seed_016__000004.jpg",
+        "scene": "seed_016",
+        "image_sha256": "821f167b9446f4d8f4503e60307571eae50779605e051026c64a8a36dbaa178b",
+        "boxes": 28
+      },
+      {
+        "file": "seed_016__000005.jpg",
+        "scene": "seed_016",
+        "image_sha256": "c54ac8ec226997bf3ac23f91c26d1c28b4a5b70d83b1986b0aa8322f649182c9",
+        "boxes": 16
+      },
+      {
+        "file": "seed_016__000006.jpg",
+        "scene": "seed_016",
+        "image_sha256": "4bed3139b85659156488f4589ce83ef095461672069317b540030aef00eed842",
+        "boxes": 28
+      },
+      {
+        "file": "seed_016__000007.jpg",
+        "scene": "seed_016",
+        "image_sha256": "820e3dd653b33ffbca4c21dba8a9a4fbcef7c635a1b9fac4555edae1c116c52d",
+        "boxes": 21
+      },
+      {
+        "file": "seed_016__000008.jpg",
+        "scene": "seed_016",
+        "image_sha256": "f7d25d916998c7f8162b0f8b65b18fc75c77f6205db505f3f5f6d6eebd990047",
+        "boxes": 27
+      },
+      {
+        "file": "seed_015__000001.jpg",
+        "scene": "seed_015",
+        "image_sha256": "b9630648c03681eccffc54d8ce208f083a3b90d12455ce20ff34318a0e3c8bb9",
+        "boxes": 24
+      },
+      {
+        "file": "seed_015__000002.jpg",
+        "scene": "seed_015",
+        "image_sha256": "ae6f26c64130bdde6b1325d8d048961c486964b5182b72591bf5bb9371e2e5b9",
+        "boxes": 24
+      },
+      {
+        "file": "seed_015__000003.jpg",
+        "scene": "seed_015",
+        "image_sha256": "240c9ffc6696177e7ae3bef8cec9528a2800d7194ed668e904bb66480a77341e",
+        "boxes": 27
+      },
+      {
+        "file": "seed_015__000004.jpg",
+        "scene": "seed_015",
+        "image_sha256": "6cdc8de10c01574b11b476f1dd3023ca3594590956df7e91a10f36b404b98356",
+        "boxes": 26
+      },
+      {
+        "file": "seed_015__000005.jpg",
+        "scene": "seed_015",
+        "image_sha256": "520dd05bcbc8f7fd8fdcf22d706944fa696bb4999d389cb00ce263f885e20c7a",
+        "boxes": 15
+      },
+      {
+        "file": "seed_015__000006.jpg",
+        "scene": "seed_015",
+        "image_sha256": "04d7dd133c827cf1329de701c31c1beeea726f88197dbeb2f26a9c739d75e57b",
+        "boxes": 25
+      },
+      {
+        "file": "seed_015__000007.jpg",
+        "scene": "seed_015",
+        "image_sha256": "b33bfa8e29893c530288dfc222cb2b0a6f8fb7b4159dbf8bc61ac8df7bb0db17",
+        "boxes": 18
+      },
+      {
+        "file": "seed_015__000008.jpg",
+        "scene": "seed_015",
+        "image_sha256": "9ebfdeb75217f239b86ea0d03515336977782b6b4677cbbcd8c2702797c411db",
+        "boxes": 27
+      },
+      {
+        "file": "seed_014__000001.jpg",
+        "scene": "seed_014",
+        "image_sha256": "4cd008113d130b600ea29744707137258bcb0787f854aa66baa7769e82c38c10",
+        "boxes": 24
+      },
+      {
+        "file": "seed_014__000002.jpg",
+        "scene": "seed_014",
+        "image_sha256": "878bf4a6f46bb1684e6f79b8085a6a6a8012531b28a9ec415c5ee2921aee8435",
+        "boxes": 24
+      },
+      {
+        "file": "seed_014__000003.jpg",
+        "scene": "seed_014",
+        "image_sha256": "04c91966bae644c3db367dc8af9cba8a6ba89fbbb2745e7dfc6cdaddca2c287b",
+        "boxes": 26
+      },
+      {
+        "file": "seed_014__000004.jpg",
+        "scene": "seed_014",
+        "image_sha256": "7336967c07984db4f3009a7aba7cd7fe80bd46fc5d4b89e4b84383cefe35b2c8",
+        "boxes": 26
+      },
+      {
+        "file": "seed_014__000005.jpg",
+        "scene": "seed_014",
+        "image_sha256": "41a5c6eef9e999904a28d88ad184d524b94262d666811d0128a7baf7da099935",
+        "boxes": 15
+      },
+      {
+        "file": "seed_014__000006.jpg",
+        "scene": "seed_014",
+        "image_sha256": "001794387a1e949857bc572dc6f166b4c818060783c7373183b344cd7444b594",
+        "boxes": 26
+      },
+      {
+        "file": "seed_014__000007.jpg",
+        "scene": "seed_014",
+        "image_sha256": "0579e5990b7056cc34a209c0b32b7a27b8b548e96bd884c186af402951b96a8d",
+        "boxes": 18
+      },
+      {
+        "file": "seed_014__000008.jpg",
+        "scene": "seed_014",
+        "image_sha256": "3345fc7355498921ea938cbf7a010674b478c139ad9f7c38d83a01ee257e8955",
+        "boxes": 26
+      },
+      {
+        "file": "seed_011__000001.jpg",
+        "scene": "seed_011",
+        "image_sha256": "e54fbd8cd2ee1631c66ce4e2d7b8557f4f2f4446a487f824a4f7b4e87fb987a2",
+        "boxes": 24
+      },
+      {
+        "file": "seed_011__000002.jpg",
+        "scene": "seed_011",
+        "image_sha256": "f44ad427277f6e5b69bbb422c81d4422bf2c3f8264a068861eac09d922fe4b65",
+        "boxes": 24
+      },
+      {
+        "file": "seed_011__000003.jpg",
+        "scene": "seed_011",
+        "image_sha256": "70f3fa5cd5a03b7b4171aca98b13ff7092aae6b7eca38dcde33316a4f310ee2d",
+        "boxes": 27
+      },
+      {
+        "file": "seed_011__000004.jpg",
+        "scene": "seed_011",
+        "image_sha256": "85279dcc07a8ede535135066caefb4e9db4ed09ce124a54ae476cad4ed5107da",
+        "boxes": 27
+      },
+      {
+        "file": "seed_011__000005.jpg",
+        "scene": "seed_011",
+        "image_sha256": "45cd07d3d342e67f1cf524f0fc41152ab7bfb8d8747e1e7ee9d5726c4f2946b8",
+        "boxes": 15
+      },
+      {
+        "file": "seed_011__000006.jpg",
+        "scene": "seed_011",
+        "image_sha256": "73a73d7b5ae9fd7f33939770c2f8f4c0478285d54f5aeec737c0bd0c7a3d139f",
+        "boxes": 27
+      },
+      {
+        "file": "seed_011__000007.jpg",
+        "scene": "seed_011",
+        "image_sha256": "0e87e4a00d5f0f4b752a61cd40c81eb5ef41d76dc636525332d73d996fa6bfc0",
+        "boxes": 18
+      },
+      {
+        "file": "seed_017__000001.jpg",
+        "scene": "seed_017",
+        "image_sha256": "10fa3f834db0fcc37ef043919aa3a6d1f45f4b79a50799a0c5247c07005f5519",
+        "boxes": 25
+      },
+      {
+        "file": "seed_017__000002.jpg",
+        "scene": "seed_017",
+        "image_sha256": "6c5244d5aa9498f08df452f3acb42c4465da0ff62168377993d4f65bffce1aab",
+        "boxes": 25
+      }
+    ]
+  },
+  "val": {
+    "scenes": [
+      "seed_021",
+      "seed_012"
+    ],
+    "image_count": 18,
+    "box_count": 425,
+    "per_class_box_counts": {
+      "0": 42,
+      "1": 69,
+      "2": 52,
+      "3": 38,
+      "4": 56,
+      "5": 39,
+      "6": 47,
+      "7": 39,
+      "8": 43
+    },
+    "images": [
+      {
+        "file": "seed_021__000001.jpg",
+        "scene": "seed_021",
+        "image_sha256": "c87ac16f28f5afbf0e9858c4d695fb9be16305bd1dc14b9c3576bcd141a0a755",
+        "boxes": 25
+      },
+      {
+        "file": "seed_021__000002.jpg",
+        "scene": "seed_021",
+        "image_sha256": "c621c735add52f8bc93a258fe6ef14d967e732ceead2e66dc0042a9fd4b1a2f7",
+        "boxes": 18
+      },
+      {
+        "file": "seed_021__000003.jpg",
+        "scene": "seed_021",
+        "image_sha256": "f6f304748ae029663bac634c57c0da888823010dcfb67a8c56d760044492234b",
+        "boxes": 25
+      },
+      {
+        "file": "seed_021__000004.jpg",
+        "scene": "seed_021",
+        "image_sha256": "a2040e58cc19280d96926d588a8d0e3e77a5da3bc347c63ed1d8981100f023d1",
+        "boxes": 28
+      },
+      {
+        "file": "seed_021__000005.jpg",
+        "scene": "seed_021",
+        "image_sha256": "6aa075d74ab3a753ccb9b63db172aa79aabf8238ec88f5bd1c849727d80823dc",
+        "boxes": 18
+      },
+      {
+        "file": "seed_021__000006.jpg",
+        "scene": "seed_021",
+        "image_sha256": "b9e4a2320505c3cf11a1f523c7e47402058eaf3bc24155b56d22f0ca9ed9b2b4",
+        "boxes": 29
+      },
+      {
+        "file": "seed_021__000007.jpg",
+        "scene": "seed_021",
+        "image_sha256": "86eab24b6ca4866a9c476f6c7fe561b2e71d0fce792689824a11337ec38f81f6",
+        "boxes": 18
+      },
+      {
+        "file": "seed_021__000008.jpg",
+        "scene": "seed_021",
+        "image_sha256": "488e4ad2758a9f944ceb4c430838aa9265d0197c93352ca7fcc9177653f25704",
+        "boxes": 27
+      },
+      {
+        "file": "seed_021__000009.jpg",
+        "scene": "seed_021",
+        "image_sha256": "babb017d59c22adc8ce9c8c914b5db1eac4790d3231bc173a83e00327bb51f16",
+        "boxes": 20
+      },
+      {
+        "file": "seed_021__000010.jpg",
+        "scene": "seed_021",
+        "image_sha256": "b7ea3279eb9676e2442cbc0808b08cd8b13244b20392d5ee1fa960bc6efef32a",
+        "boxes": 28
+      },
+      {
+        "file": "seed_012__000001.jpg",
+        "scene": "seed_012",
+        "image_sha256": "c2108b3511930af2b7ddeeedc00e1d3b66c66ee857ca2da6605fa1f836d2ec87",
+        "boxes": 24
+      },
+      {
+        "file": "seed_012__000002.jpg",
+        "scene": "seed_012",
+        "image_sha256": "b6d24ea222d2ef87a4e7f6dd0ce279a382d4a649b8b6296f7daef63ba4ab4894",
+        "boxes": 24
+      },
+      {
+        "file": "seed_012__000003.jpg",
+        "scene": "seed_012",
+        "image_sha256": "eb33abdc1e0e251d4ce59673f032e4360c75a77dc6bf3613d9f988a1067bd3da",
+        "boxes": 27
+      },
+      {
+        "file": "seed_012__000004.jpg",
+        "scene": "seed_012",
+        "image_sha256": "bb15600f3694603aea5149ab6ef373c3cbb2c2f15164672c1f32a1ca0a3eb6ce",
+        "boxes": 27
+      },
+      {
+        "file": "seed_012__000005.jpg",
+        "scene": "seed_012",
+        "image_sha256": "807e86b20a600573702a50b16a9de2f385fa28d5748deee2475bb4acdac6bd22",
+        "boxes": 15
+      },
+      {
+        "file": "seed_012__000006.jpg",
+        "scene": "seed_012",
+        "image_sha256": "7560d6400c88f76362a0cb85f2aeefaa92647f4913d87facc41d7eacdc51d80b",
+        "boxes": 27
+      },
+      {
+        "file": "seed_012__000007.jpg",
+        "scene": "seed_012",
+        "image_sha256": "d441a9914c01d35c15222de542bde75366cb3524d1e395ab19e19b468237d827",
+        "boxes": 18
+      },
+      {
+        "file": "seed_012__000008.jpg",
+        "scene": "seed_012",
+        "image_sha256": "7493c01348193bdd6af7f48b9194dffc959bcef33f4525eb9823f4b636a095d8",
+        "boxes": 27
+      }
+    ]
+  },
+  "test": {
+    "scenes": [
+      "seed_026",
+      "seed_013"
+    ],
+    "image_count": 18,
+    "box_count": 416,
+    "per_class_box_counts": {
+      "0": 52,
+      "1": 60,
+      "2": 48,
+      "3": 60,
+      "4": 31,
+      "5": 46,
+      "6": 25,
+      "7": 60,
+      "8": 34
+    },
+    "images": [
+      {
+        "file": "seed_026__000001.jpg",
+        "scene": "seed_026",
+        "image_sha256": "11057a6a7b26945b8150565c45814e2124fe1c85aaddb5c87e70e079168ae1ac",
+        "boxes": 24
+      },
+      {
+        "file": "seed_026__000002.jpg",
+        "scene": "seed_026",
+        "image_sha256": "079a5690fd64964e9b3d2dd5eb2e98384b2edee6f50dcd1a040e224a0b7aa68e",
+        "boxes": 18
+      },
+      {
+        "file": "seed_026__000003.jpg",
+        "scene": "seed_026",
+        "image_sha256": "b9553c9acc6b49f980c6b0f433a8505019c42d67eb2236d16225beaff04255db",
+        "boxes": 24
+      },
+      {
+        "file": "seed_026__000004.jpg",
+        "scene": "seed_026",
+        "image_sha256": "68ad896f8d161877e919c1f38ae1b2425542c56e5eefe162efdb16c8d92642d1",
+        "boxes": 27
+      },
+      {
+        "file": "seed_026__000005.jpg",
+        "scene": "seed_026",
+        "image_sha256": "7185c9d216539a8e79f4d5f8d361886b84db16057e739f19eb6541ae70f18a9e",
+        "boxes": 18
+      },
+      {
+        "file": "seed_026__000006.jpg",
+        "scene": "seed_026",
+        "image_sha256": "45d31a5093a0122e50e310e023d99e8131530206e415967ff2a6444bceb93618",
+        "boxes": 28
+      },
+      {
+        "file": "seed_026__000007.jpg",
+        "scene": "seed_026",
+        "image_sha256": "172101b64b550d21acd7cff66cffcc88390576269d66b9f07bfc9c498c6f3be4",
+        "boxes": 19
+      },
+      {
+        "file": "seed_026__000008.jpg",
+        "scene": "seed_026",
+        "image_sha256": "6d9b6eb79c328e104248170de8db777123ac2694d6d6d67b4b52a6bee84c88ea",
+        "boxes": 27
+      },
+      {
+        "file": "seed_026__000009.jpg",
+        "scene": "seed_026",
+        "image_sha256": "93ec086fd67b9e2d6e7070e9f10b559c0540a6f46ef340a58f02fff3c755da00",
+        "boxes": 18
+      },
+      {
+        "file": "seed_026__000010.jpg",
+        "scene": "seed_026",
+        "image_sha256": "26bb4516b38d1de884cff391e5d1d634938ac58c7eabeb487f1f2555e7d51e99",
+        "boxes": 27
+      },
+      {
+        "file": "seed_013__000001.jpg",
+        "scene": "seed_013",
+        "image_sha256": "23ef001b3608ea145378d0aa8b720f3d7070f1728969aa26aa0c24f43cf5a39e",
+        "boxes": 24
+      },
+      {
+        "file": "seed_013__000002.jpg",
+        "scene": "seed_013",
+        "image_sha256": "cf8b1fb674a9e7ec7f8cb5df1f3858536b5768cb1ad8d1763933be5553d693c1",
+        "boxes": 24
+      },
+      {
+        "file": "seed_013__000003.jpg",
+        "scene": "seed_013",
+        "image_sha256": "2ed6a94604fe1c083d43297d4bb9cd232cac41fef712ba8f1f4abc9734c390af",
+        "boxes": 26
+      },
+      {
+        "file": "seed_013__000004.jpg",
+        "scene": "seed_013",
+        "image_sha256": "f44d625c07b07bd84d4069de75fe1e8fa99260263ac9290b6262e1e25c07f7bf",
+        "boxes": 26
+      },
+      {
+        "file": "seed_013__000005.jpg",
+        "scene": "seed_013",
+        "image_sha256": "4b72a28ef68ed4ce3683277b823211c6c3e235d95ccf79d02725165326f1d0ae",
+        "boxes": 15
+      },
+      {
+        "file": "seed_013__000006.jpg",
+        "scene": "seed_013",
+        "image_sha256": "f5256b69fcf5ae85e217894839994b223ac8150604c0a8a27962bb59835a9bda",
+        "boxes": 27
+      },
+      {
+        "file": "seed_013__000007.jpg",
+        "scene": "seed_013",
+        "image_sha256": "6ce8a21cd6af828bba9a244ee947f31fbd7d54986b518aa0f4ba32bdc8c0b45d",
+        "boxes": 18
+      },
+      {
+        "file": "seed_013__000008.jpg",
+        "scene": "seed_013",
+        "image_sha256": "e8a3f3b2430f49339e3cdfb7babc861a22f0ce85a2f287cee314bb9e65e183e1",
+        "boxes": 26
+      }
+    ]
+  },
+  "leakage_audit": {
+    "duplicate_image_across_splits": 0,
+    "scene_crossing_splits": 0,
+    "result": "PASS"
+  },
+  "random_seed": 42,
+  "source": "/mnt/data/4/supermarket_sorting_baseline (2)/datasets/annotated/supermarket_9class_final"
+}

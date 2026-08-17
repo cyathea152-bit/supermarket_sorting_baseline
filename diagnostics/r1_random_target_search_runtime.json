@@ -1,0 +1,61 @@
+{
+  "stage": "R1_RANDOM_TARGET_SEARCH",
+  "date": "2026-08-14",
+  "base_commit": "b3555f928f03f36bfff0d7150ff67fa85179e387",
+  "branch": "V3",
+  "server_mode": {
+    "randomize_products": true,
+    "randomize_obstacles": false,
+    "gui": true,
+    "ros_domain_id": 101
+  },
+  "search_path": [
+    "task_start_overview (captured from public /odom at task receipt)",
+    "aisle_overview (existing route point [1.92, 2.475])",
+    "shelf_approach (existing route point [0.852, 2.475])"
+  ],
+  "runs": [
+    {
+      "seed": 31,
+      "task_kind": "sanmingzhi",
+      "observation_points_visited": 1,
+      "confidence": 0.916684,
+      "rgb_depth_fk_sample_count": 5,
+      "camera_xyz_m": [-0.9592899950413301, -1.0122894422811826, 6.098],
+      "base_xyz_m": [6.382170805827636, 0.9948012823263436, 0.5693368650385908],
+      "position_std_m": [0.0, 1.1102230246251565e-16, 6.661338147750939e-15],
+      "max_jump_m": 0.0,
+      "depth_valid_ratio": 1.0,
+      "result": "PASS"
+    },
+    {
+      "seed": 32,
+      "task_kind": "sanmingzhi",
+      "observation_points_visited": 1,
+      "confidence": 0.8916677832603455,
+      "rgb_depth_fk_sample_count": 5,
+      "camera_xyz_m": [-0.740640766762035, -1.6651647583753337, 5.877],
+      "base_xyz_m": [6.382824043438717, 0.7761520017118891, 1.2586022194261968],
+      "position_std_m": [0.0, 1.1102230246251565e-16, 0.0],
+      "max_jump_m": 3.3306690738754696e-16,
+      "depth_valid_ratio": 0.65,
+      "result": "PASS"
+    }
+  ],
+  "tests": {
+    "compile": "PASS",
+    "unittest": "PASS (47/47)",
+    "case_target_present": "PASS (seeds 31 and 32)",
+    "case_non_target_only": "PASS (no lock; continued search)",
+    "case_no_target": "PASS (no fallback; advanced observation point)",
+    "case_multiple_random_seeds": "PASS (locked coordinates changed)"
+  },
+  "safety": {
+    "cmd_vel_after_lock": [0.0, 0.0],
+    "arm_publishers_in_r1_node": 0,
+    "gripper_publishers_in_r1_node": 0,
+    "grasp_allowed": false,
+    "random_obstacles_allowed": false
+  },
+  "result": "PASS"
+}
