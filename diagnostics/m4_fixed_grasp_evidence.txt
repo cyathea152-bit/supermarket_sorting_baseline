@@ -1,0 +1,33 @@
+M4 固定 kele 阶段 A 证据摘要
+日期：2026-08-07（Asia/Shanghai）
+运行：run_m4_fixed_arm_feed_v4
+官方 Server：supermarket_sorting_server_m4_fixed
+官方 Client：supermarket_sorting_client_m4_task
+配置：FIXED_BASELINE=1, RANDOMIZE=0, RANDOMIZE_OBSTACLES=0, TASKS=product_032
+
+公开视觉：
+- 初次 5 帧锁定 raw=[0.920, 3.170, 0.905]。
+- 第一次和第二次预抓取 IK 返回空解，均被拒绝，机械臂保持。
+- 后续 5 帧重新锁定后 IK 成功。
+- 部署完成后重新采样，fresh raw=[0.911, 3.217, 0.968]。
+- 最终目标由 footprint 相对位姿生成，未使用固定商品或货架世界坐标。
+
+手臂进给：
+- CREEP 改为 5 个笛卡尔小步，底盘 desired 始终为 0。
+- Supervisor 在 1786090691..1786090698 的 350 条记录中：
+  desired_linear_x=0，desired_angular_z=0，published_linear_x=0，published_angular_z=0。
+- 状态机随后执行 close 和 0.05 m 抬升，末端由约 z=0.938 到 z=0.993。
+- 公开 RGB 图像显示夹爪包围 kele；夹爪反馈 0.662（命令 0.08），存在非完全闭合间隙。
+
+结论：
+- 固定场景抓取动作链及安全门控通过阶段 A 回归。
+- 由于没有独立证明商品随抬升运动、离开原货位并在运输中持续持有，
+  M4 GraspVerification 仍记录为 UNCERTAIN，不把 close 或旧 baseline DONE 当作任务成功。
+- 官方 ROS 图未公开 ArUco 观测话题；当前运行未完成货位确认。
+- 配送平台没有公开、合法、可靠的世界锚点，停止真实配送：
+  DELIVERY_PLATFORM_POSE_UNKNOWN。
+- 未运行随机商品位置或随机障碍阶段，未声称 M4 核心通过。
+
+安全退出：
+- 先停止 controller/detector，再等待 Supervisor TTL，最后停止 Supervisor。
+- 退出后 /cmd_vel publisher count=0，/baseline/cmd_vel_desired 不存在。

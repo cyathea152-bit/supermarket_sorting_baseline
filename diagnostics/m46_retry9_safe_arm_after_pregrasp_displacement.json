@@ -1,0 +1,26 @@
+{
+  "returned": true,
+  "phase": "DONE",
+  "reason": "SAFE_ARM_RETURNED",
+  "manipulation_lock_published": true,
+  "base_desired_command_published": false,
+  "final_joint_positions": {
+    "slide_joint": 0.006033129223204335,
+    "head_yaw_joint": 0.0025887504117095006,
+    "head_pitch_joint": -0.19795761835529266,
+    "left_arm_joint1": 2.8771645809528406e-05,
+    "left_arm_joint2": -1.4198411365406588e-05,
+    "left_arm_joint3": 1.9192108891636724e-05,
+    "left_arm_joint4": -0.0001982159774216321,
+    "left_arm_joint5": -0.001456908342746078,
+    "left_arm_joint6": -0.00016467617555982107,
+    "left_arm_eef_gripper_joint": 0.0028107216510114804,
+    "right_arm_joint1": -2.784630424868009e-05,
+    "right_arm_joint2": 4.500096482601852e-06,
+    "right_arm_joint3": 0.00030892270187713177,
+    "right_arm_joint4": 0.00024129803903720948,
+    "right_arm_joint5": 0.001455934926201595,
+    "right_arm_joint6": 0.00019218098112097946,
+    "right_arm_eef_gripper_joint": 0.9974615497232444
+  }
+}

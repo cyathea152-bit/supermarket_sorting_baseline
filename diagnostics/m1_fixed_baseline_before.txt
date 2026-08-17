@@ -1,0 +1,11 @@
+固定 Baseline 修改前回归前状态
+
+官方 Server 启动时间：2026-08-07T01:57:58.059302819Z
+Baseline HEAD：5e11f1706c7900da7369415a34ee0db21bddeda3
+weights/kele.pt SHA-256：0ac0003bfe7a68729f76bb89c5d58cc244ab2679629f5ebda644bca368f08834
+
+GPU（官方 Client 内）：
+NVIDIA-SMI 595.71.05，显存 3470MiB / 8151MiB。
+
+官方 Topic 列表已保存于 official_topic_list.txt。
+RGB/scan rclpy 计数器稳态复测：RGB 831 帧/35.036s，23.718 Hz；scan 92 帧/35.036s，2.626 Hz。

@@ -1,0 +1,29 @@
+2026-08-07T01:55:41.797663607Z [server] fixed baseline layout (target=product_032, shelf D/L2 has one cola)
+2026-08-07T01:55:41.797670828Z [server] fixed corridor obstacles (SUPERMARKET_RANDOMIZE_OBSTACLES=0)
+2026-08-07T01:55:41.797682912Z mjcf found: /tmp/retail_competition_ros2_runtime.xml
+2026-08-07T01:55:41.797685451Z screeninfo error: No enumerators available, using default screen size: 1920x1080
+2026-08-07T01:55:41.769028011Z Authorization required, but no authorization protocol specified
+2026-08-07T01:55:41.777081169Z Authorization required, but no authorization protocol specified
+2026-08-07T01:55:41.796669850Z Authorization required, but no authorization protocol specified
+2026-08-07T01:55:41.797273981Z /usr/local/lib/python3.10/dist-packages/glfw/__init__.py:917: GLFWError: (65550) b'X11: Failed to open display :1'
+2026-08-07T01:55:41.797283913Z   warnings.warn(message, GLFWError)
+2026-08-07T01:55:41.797286686Z /usr/local/lib/python3.10/dist-packages/glfw/__init__.py:917: GLFWError: (65537) b'The GLFW library is not initialized'
+2026-08-07T01:55:41.797289001Z   warnings.warn(message, GLFWError)
+2026-08-07T01:55:41.797692013Z Traceback (most recent call last):
+2026-08-07T01:55:41.797694482Z   File "/workspace/supermarket_sorting_task/examples/supermarket_sorting/supermarket_sorting_server.py", line 455, in <module>
+2026-08-07T01:55:41.797701706Z     main()
+2026-08-07T01:55:41.797704150Z   File "/workspace/supermarket_sorting_task/examples/supermarket_sorting/supermarket_sorting_server.py", line 431, in main
+2026-08-07T01:55:41.797962247Z     exec_node = TaskMMK2ROS2(build_config())
+2026-08-07T01:55:41.797970933Z   File "/workspace/supermarket_sorting_task/examples/supermarket_sorting/supermarket_sorting_server.py", line 398, in __init__
+2026-08-07T01:55:41.798165629Z     super().__init__(config)
+2026-08-07T01:55:41.798173238Z   File "/workspace/supermarket_sorting_task/examples/ros2/mmk2_ros2.py", line 30, in __init__
+2026-08-07T01:55:41.798178454Z     super().__init__(config)
+2026-08-07T01:55:41.798180862Z   File "/workspace/supermarket_sorting_task/discoverse/robots_env/mmk2_base.py", line 66, in __init__
+2026-08-07T01:55:41.798361782Z     super().__init__(config)
+2026-08-07T01:55:41.798380572Z   File "/workspace/supermarket_sorting_task/discoverse/envs/simulator.py", line 88, in __init__
+2026-08-07T01:55:41.798382805Z     self.load_mjcf()
+2026-08-07T01:55:41.798384167Z   File "/workspace/supermarket_sorting_task/discoverse/envs/simulator.py", line 260, in load_mjcf
+2026-08-07T01:55:41.798389797Z     self.renderer = mujoco.Renderer(self.mj_model, self.config.render_set["height"], self.config.render_set["width"])
+2026-08-07T01:55:41.798394045Z   File "/usr/local/lib/python3.10/dist-packages/mujoco/rendering/classic/renderer.py", line 92, in __init__
+2026-08-07T01:55:41.798783805Z     self._mjr_context = mujoco.MjrContext(model, font_scale.value)
+2026-08-07T01:55:41.798796031Z mujoco.FatalError: gladLoadGL error

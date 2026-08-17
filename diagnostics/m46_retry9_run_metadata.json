@@ -1,0 +1,54 @@
+{
+  "phase": "M4.6-P2d",
+  "acceptance_run": "retry9",
+  "acceptance_status": "STOPPED_AT_PREGRASP_DISPLACEMENT_GUARD",
+  "official_task_run_prefix": "run_5bb21d7f6ea2",
+  "git_head_at_live_run": "1f61d8265ff3d1e9c09fe6272420e44969e3048b",
+  "server": {
+    "container_name": "supermarket_sorting_server_m46_retry9",
+    "container_id": "3087242d038ca3322e4d3c583ee1ef9ba10d3e4ce110dcb68bd60f158e60f730",
+    "image": "supermarket_sorting:server",
+    "image_id": "sha256:eb0b58a600b85910c2e5392852e9268ca6a5aaca02385ab8a0f69981d833c4b2",
+    "environment": {
+      "SUPERMARKET_FIXED_BASELINE": "1",
+      "SUPERMARKET_RANDOMIZE": "0",
+      "SUPERMARKET_RANDOMIZE_OBSTACLES": "0",
+      "SUPERMARKET_TASKS": "product_032",
+      "SUPERMARKET_ENABLE_LIDAR": "1"
+    },
+    "final_status": "exited_0"
+  },
+  "client": {
+    "container_name": "supermarket_sorting_client_m46_retry9",
+    "container_id": "34eefdc85aa70c1733ca08a8834722667e14708b3edeb8c27fed0961bc611ae2",
+    "image": "supermarket_sorting:client",
+    "image_id": "sha256:dbe0bfd2c75e34af430e2e79f07c0ab9528d843e6fc6b8ce067216fd28168f0e",
+    "final_status": "exited_137_after_docker_stop"
+  },
+  "public_sensor_chain": [
+    "Task",
+    "LaserScan",
+    "odometry",
+    "YOLO kele Detection",
+    "RGB-D ObjectPose",
+    "OpenCV ArUco",
+    "SlotAssociation",
+    "joint_states",
+    "complete trajectory IK"
+  ],
+  "server_source_modified": false,
+  "server_internal_truth_read": false,
+  "cmd_vel_owner": "base_command_supervisor",
+  "final_cmd_vel_publisher_count": 0,
+  "close_command_sent": false,
+  "feed_started": false,
+  "retry10_started": false,
+  "stop_gate": "OBJECT_DISPLACEMENT_GUARD_AT_PREGRASP",
+  "stop_reason": "OBJECT_DISPLACED_DURING_FEED",
+  "maximum_observed_object_displacement_m": 0.061924072295228096,
+  "maximum_allowed_object_displacement_m": 0.025,
+  "grasp_verification": "UNCERTAIN",
+  "carry_monitor": "UNCERTAIN",
+  "kele_grasp_ready": false,
+  "p3_allowed": false
+}

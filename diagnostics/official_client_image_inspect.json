@@ -1,0 +1,99 @@
+[
+    {
+        "Id": "sha256:dbe0bfd2c75e34af430e2e79f07c0ab9528d843e6fc6b8ce067216fd28168f0e",
+        "RepoTags": [
+            "crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:client",
+            "supermarket_sorting:client"
+        ],
+        "RepoDigests": [
+            "crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final@sha256:dbe0bfd2c75e34af430e2e79f07c0ab9528d843e6fc6b8ce067216fd28168f0e",
+            "supermarket_sorting@sha256:dbe0bfd2c75e34af430e2e79f07c0ab9528d843e6fc6b8ce067216fd28168f0e"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-07-27T17:44:18.566404816+08:00",
+        "Config": {
+            "Env": [
+                "PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NVARCH=x86_64",
+                "NVIDIA_REQUIRE_CUDA=cuda>=12.8 brand=unknown,driver>=470,driver<471 brand=grid,driver>=470,driver<471 brand=tesla,driver>=470,driver<471 brand=nvidia,driver>=470,driver<471 brand=quadro,driver>=470,driver<471 brand=quadrortx,driver>=470,driver<471 brand=nvidiartx,driver>=470,driver<471 brand=vapps,driver>=470,driver<471 brand=vpc,driver>=470,driver<471 brand=vcs,driver>=470,driver<471 brand=vws,driver>=470,driver<471 brand=cloudgaming,driver>=470,driver<471 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=560,driver<561 brand=grid,driver>=560,driver<561 brand=tesla,driver>=560,driver<561 brand=nvidia,driver>=560,driver<561 brand=quadro,driver>=560,driver<561 brand=quadrortx,driver>=560,driver<561 brand=nvidiartx,driver>=560,driver<561 brand=vapps,driver>=560,driver<561 brand=vpc,driver>=560,driver<561 brand=vcs,driver>=560,driver<561 brand=vws,driver>=560,driver<561 brand=cloudgaming,driver>=560,driver<561 brand=unknown,driver>=565,driver<566 brand=grid,driver>=565,driver<566 brand=tesla,driver>=565,driver<566 brand=nvidia,driver>=565,driver<566 brand=quadro,driver>=565,driver<566 brand=quadrortx,driver>=565,driver<566 brand=nvidiartx,driver>=565,driver<566 brand=vapps,driver>=565,driver<566 brand=vpc,driver>=565,driver<566 brand=vcs,driver>=565,driver<566 brand=vws,driver>=565,driver<566 brand=cloudgaming,driver>=565,driver<566",
+                "NV_CUDA_CUDART_VERSION=12.8.57-1",
+                "CUDA_VERSION=12.8.0",
+                "LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+                "NVIDIA_VISIBLE_DEVICES=all",
+                "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+                "NV_CUDA_LIB_VERSION=12.8.0-1",
+                "NV_NVTX_VERSION=12.8.55-1",
+                "NV_LIBNPP_VERSION=12.3.3.65-1",
+                "NV_LIBNPP_PACKAGE=libnpp-12-8=12.3.3.65-1",
+                "NV_LIBCUSPARSE_VERSION=12.5.7.53-1",
+                "NV_LIBCUBLAS_PACKAGE_NAME=libcublas-12-8",
+                "NV_LIBCUBLAS_VERSION=12.8.3.14-1",
+                "NV_LIBCUBLAS_PACKAGE=libcublas-12-8=12.8.3.14-1",
+                "NV_LIBNCCL_PACKAGE_NAME=libnccl2",
+                "NV_LIBNCCL_PACKAGE_VERSION=2.25.1-1",
+                "NCCL_VERSION=2.25.1-1",
+                "NV_LIBNCCL_PACKAGE=libnccl2=2.25.1-1+cuda12.8",
+                "NVIDIA_PRODUCT_NAME=CUDA",
+                "DEBIAN_FRONTEND=noninteractive",
+                "LANG=C.UTF-8",
+                "LC_ALL=C.UTF-8",
+                "ROS_DISTRO=humble",
+                "ROS_DOMAIN_ID=99",
+                "RMW_IMPLEMENTATION=rmw_cyclonedds_cpp",
+                "PYTHONUNBUFFERED=1"
+            ],
+            "Entrypoint": [
+                "/usr/local/bin/supermarket-client-entrypoint"
+            ],
+            "Cmd": [
+                "sleep",
+                "infinity"
+            ],
+            "WorkingDir": "/workspace/baseline",
+            "Labels": {
+                "maintainer": "NVIDIA CORPORATION <cudatools@nvidia.com>",
+                "org.opencontainers.image.ref.name": "ubuntu",
+                "org.opencontainers.image.version": "22.04"
+            },
+            "ArgsEscaped": true,
+            "Shell": [
+                "/bin/bash",
+                "-c"
+            ]
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 12112086744,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:2573e0d8158209ed54ab25c87bcdcb00bd3d2539246960a3d592a1c599d70465",
+                "sha256:17918215a5d0d001987ff4056d0fb0bc0cfd9b1571d2aaf747a6cdd518bbf07e",
+                "sha256:3bb0a9bdf97037d09dd93de26182475475169aa1d21faead5231f27dfe37320b",
+                "sha256:f8536c24d0ef1f08b7e38038221cb1f7a6e042ee376c763247553bbab5d3cb10",
+                "sha256:2f78c715c25604b415e26f7560720d3209d0b12c57a2c609fd92aedbfb3a3458",
+                "sha256:590b988706aa885b96c71672f410cd5bc4f13ee72073a043993b2d85682f57bf",
+                "sha256:ba91037c6fd32f797de152b1561325c9d063c914f9978fea631153edde69b21f",
+                "sha256:a4e004b9ed71451b8043756c57fff2397a77d77ccd8a58820f66c2e1475e7d7e",
+                "sha256:55741ac563f891a96053fdd02ae687dbd6049f9ad6590d4cbdee92b2e239d80e",
+                "sha256:04de2cf044af926a0f3f8499bef4f5f0c0df07e7472f05d998cbe39b9a925085",
+                "sha256:6bb757440b657f2f21fefd8497ef2501e1296231974b008bdb1e3640e7826813",
+                "sha256:f9718584dfe7f88e3873b1e83f8774874a9f2251051bec7a65b00db811985044",
+                "sha256:17ffd81d148ebadb3f1a30c7f15d41731a2788daed51b273f8ffc191868a0a49",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-08-03T03:50:42.146354264Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:dbe0bfd2c75e34af430e2e79f07c0ab9528d843e6fc6b8ce067216fd28168f0e",
+            "size": 2384,
+            "annotations": {
+                "io.containerd.image.name": "crpi-1pzq998p9m7w0auy.cn-hangzhou.personal.cr.aliyuncs.com/challengecup/supermarket_sorting_final:client",
+                "org.opencontainers.image.ref.name": "client"
+            }
+        }
+    }
+]

@@ -1,0 +1,86 @@
+{
+  "graspable": true,
+  "result": {
+    "kind": "kele",
+    "aruco_id": 28,
+    "slot": "D_L1_C2",
+    "object_world_pose": [
+      0.9242648761734547,
+      3.216771193582501,
+      0.9567827116338081
+    ],
+    "sample_count": 5,
+    "confidence": 0.9526782035827637,
+    "status": "GRASPABLE",
+    "reason": "STABLE_PER_KIND_EVIDENCE",
+    "latest_projection_distance_m": 0.17867536287901575,
+    "latest_timestamp_skew_sec": 0.0
+  },
+  "projection_history": [
+    {
+      "timestamp": 1786335574.981257,
+      "object_world_pose": [
+        0.9242648727987393,
+        3.2167712068080836,
+        0.9567827116793659
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.1786753600431611,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786335575.1062796,
+      "object_world_pose": [
+        0.9242648761734547,
+        3.216771193582501,
+        0.9567827116338081
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.17867536288255553,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786335575.231209,
+      "object_world_pose": [
+        0.9242648761734547,
+        3.216771193582501,
+        0.9567827116338081
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.17867536288255553,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786335575.3558874,
+      "object_world_pose": [
+        0.9242648761734547,
+        3.216771193582501,
+        0.9567827116338081
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.17867536004316106,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    },
+    {
+      "timestamp": 1786335575.481183,
+      "object_world_pose": [
+        0.924264879548169,
+        3.2167711803569214,
+        0.9567827115919092
+      ],
+      "valid": true,
+      "reason": "PUBLIC_POSE_NEAREST_SLOT",
+      "distance_m": 0.17867536287901575,
+      "timestamp_skew_sec": 0.0,
+      "marker_id": 28
+    }
+  ]
+}

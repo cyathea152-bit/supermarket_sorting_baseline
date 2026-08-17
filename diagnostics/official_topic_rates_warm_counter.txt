@@ -1,0 +1,3 @@
+官方 Server 预热后的 rclpy 计数器复测：
+rgb count= 831 elapsed= 35.036 rate= 23.718 min= 0.0011 max= 0.2099 std= 0.01992
+scan count= 92 elapsed= 35.036 rate= 2.626 min= 0.2981 max= 0.4876 std= 0.059

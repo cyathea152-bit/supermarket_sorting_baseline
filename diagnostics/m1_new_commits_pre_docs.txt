@@ -1,0 +1,3 @@
+179fc34 refactor: route baseline velocity through safety supervisor
+28b5825 safety: add independent base command supervisor
+110bbba test: add deterministic baseline safety tests

@@ -1,0 +1,12 @@
+环境: supermarket_sorting:client, ROS_DISTRO=humble
+命令: python3 -m pytest -q tests/integration
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../../usr/lib/python3/dist-packages/_pytest/cacheprovider.py:428
+  Warning: could not create cache path /workspace/baseline/.pytest_cache/v/cache/nodeids
+
+../../usr/lib/python3/dist-packages/_pytest/stepwise.py:49
+  Warning: could not create cache path /workspace/baseline/.pytest_cache/v/cache/stepwise
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+2 passed, 2 warnings in 3.26s

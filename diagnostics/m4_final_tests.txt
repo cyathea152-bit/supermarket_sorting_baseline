@@ -1,0 +1,12 @@
+M4 最终测试
+日期：2026-08-07
+容器：supermarket_sorting_client_m4_task（官方 Client 镜像）
+命令：PYTHONPYCACHEPREFIX=/tmp/m4_final_pycache python3 -m pytest -q
+
+........................................................................ [ 47%]
+........................................................................ [ 94%]
+........                                                                 [100%]
+152 passed, 2 warnings in 7.07s
+
+两条 warning 均为只读 bind mount 下 pytest 无法创建 .pytest_cache，
+不影响测试执行与结果。M4 开始前的原 99 项测试全部保留并通过，新增 53 项。

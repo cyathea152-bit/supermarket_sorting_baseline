@@ -1,0 +1,109 @@
+{
+  "admitted": false,
+  "reason": "IK_UNREACHABLE",
+  "target": {
+    "aruco_id": 28,
+    "slot": "D_L1_C2",
+    "timestamp": 1786343296.5352893,
+    "confidence": 0.9550305008888245,
+    "sample_count": 8,
+    "object_world_pose": [
+      0.9228708347572216,
+      3.2340006444696874,
+      0.9364961972702086
+    ],
+    "marker_world_pose": [
+      0.8950085263148183,
+      3.25073808014411,
+      1.1430186957696153
+    ],
+    "projection_distance_m": 0.20895668277408627,
+    "projection_timestamp_skew_sec": 0.0
+  },
+  "base_world_pose": [
+    1.1129918588904688,
+    2.350670083430299,
+    1.8612429972865654
+  ],
+  "object_center_footprint": [
+    0.9272800910073722,
+    -0.07081039138703735,
+    0.9364961972702086
+  ],
+  "public_state_timestamp_skew_sec": 0.0,
+  "waypoints": [
+    {
+      "forward_offset_m": -0.15,
+      "target_footprint": [
+        0.7772800910073722,
+        -0.07081039138703735,
+        0.9564961972702086
+      ],
+      "success": true,
+      "reason": "ok",
+      "joint_positions": [
+        0.11,
+        -0.5961579067456554,
+        -1.7604094890867255,
+        1.661421133604068,
+        -2.051402503680343,
+        -1.0328370000002638,
+        0.708392670828686
+      ],
+      "diagnostics": {}
+    },
+    {
+      "forward_offset_m": -0.12,
+      "target_footprint": [
+        0.8072800910073722,
+        -0.07081039138703735,
+        0.9564961972702086
+      ],
+      "success": true,
+      "reason": "ok",
+      "joint_positions": [
+        0.11,
+        -0.5698987770232108,
+        -1.8343065654221822,
+        1.848174199958991,
+        -2.070543214795892,
+        -0.920903777811218,
+        0.7445361664934795
+      ],
+      "diagnostics": {}
+    },
+    {
+      "forward_offset_m": -0.09,
+      "target_footprint": [
+        0.8372800910073722,
+        -0.07081039138703735,
+        0.9564961972702086
+      ],
+      "success": true,
+      "reason": "ok",
+      "joint_positions": [
+        0.11,
+        -0.5456282893062429,
+        -1.9371113657480559,
+        2.0863862474191963,
+        -2.1128388169942136,
+        -0.7913639578961846,
+        0.8059093346484838
+      ],
+      "diagnostics": {}
+    },
+    {
+      "forward_offset_m": -0.035,
+      "target_footprint": [
+        0.8922800910073722,
+        -0.07081039138703735,
+        0.9564961972702086
+      ],
+      "success": false,
+      "reason": "ik_returned_none",
+      "joint_positions": [],
+      "diagnostics": {}
+    }
+  ],
+  "command_publishers_created": 0
+}

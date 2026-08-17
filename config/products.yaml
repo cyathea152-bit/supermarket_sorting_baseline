@@ -1,0 +1,55 @@
+products:
+  kele:
+    id: kele
+    name: 可乐
+    category: beverage
+    detection_class: kele
+    grasp_profile: cylindrical_bottle
+  sanmingzhi:
+    id: sanmingzhi
+    name: 三明治
+    category: prepared_food
+    detection_class: sanmingzhi
+    grasp_profile: boxed_food
+  heweidao:
+    id: heweidao
+    name: 合味道
+    category: instant_food
+    detection_class: heweidao
+    grasp_profile: cup_container
+  shupian:
+    id: shupian
+    name: 薯片
+    category: snack
+    detection_class: shupian
+    grasp_profile: flexible_bag
+  zhijin:
+    id: zhijin
+    name: 纸巾
+    category: household
+    detection_class: zhijin
+    grasp_profile: soft_box
+  maidong:
+    id: maidong
+    name: 脉动
+    category: beverage
+    detection_class: maidong
+    grasp_profile: cylindrical_bottle
+  kouxiangtang:
+    id: kouxiangtang
+    name: 口香糖
+    category: snack
+    detection_class: kouxiangtang
+    grasp_profile: small_box
+  pingguo:
+    id: pingguo
+    name: 苹果
+    category: produce
+    detection_class: pingguo
+    grasp_profile: round_fruit
+  chengzi:
+    id: chengzi
+    name: 橙子
+    category: produce
+    detection_class: chengzi
+    grasp_profile: round_fruit

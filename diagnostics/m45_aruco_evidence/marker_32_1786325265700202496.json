@@ -1,0 +1,46 @@
+{
+  "camera_pose": [
+    0.3243638527878916,
+    0.4481181988204612,
+    1.3900408019925552
+  ],
+  "column": 3,
+  "confidence": 0.389985166490078,
+  "image_corners": [
+    [
+      449.0,
+      418.0
+    ],
+    [
+      461.0,
+      421.0
+    ],
+    [
+      460.0,
+      433.0
+    ],
+    [
+      447.0,
+      430.0
+    ]
+  ],
+  "layer": 2,
+  "marker_id": 32,
+  "marker_perimeter_pixels": 49.91810131072998,
+  "minimum_side_pixels": 12.041594578792296,
+  "pose_source": "PUBLIC_RGB_CAMERAINFO_ODOM_JOINT_FK",
+  "pose_variance": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "samples": 3,
+  "shelf": "D",
+  "stable": true,
+  "timestamp": 1786325265.7002025,
+  "world_pose": [
+    1.1082867358741622,
+    3.358803297285865,
+    0.7029036811484469
+  ]
+}

@@ -1,0 +1,12 @@
+2026-08-07T01:58:14.638983904Z [server] fixed baseline layout (target=product_032, shelf D/L2 has one cola)
+2026-08-07T01:58:14.638991378Z [server] fixed corridor obstacles (SUPERMARKET_RANDOMIZE_OBSTACLES=0)
+2026-08-07T01:58:14.638994105Z mjcf found: /tmp/retail_competition_ros2_runtime.xml
+2026-08-07T01:58:14.638996348Z [server] task published: {"schema_version":1,"run_prefix":"run_54bed4349078","count":1,"targets":[{"id":"item_run_54bed4349078_32","kind":"kele"}]}
+2026-08-07T01:58:01.671127937Z MESA: error: Failed to query drm device.
+2026-08-07T01:58:01.671167170Z libGL error: glx: failed to create dri3 screen
+2026-08-07T01:58:01.671169069Z libGL error: failed to load driver: iris
+2026-08-07T01:58:01.673090913Z libGL error: failed to open /dev/dri/card1: No such file or directory
+2026-08-07T01:58:01.673101752Z libGL error: failed to load driver: iris
+2026-08-07T01:58:14.638414479Z /usr/local/lib/python3.10/dist-packages/torch/utils/cpp_extension.py:2356: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+2026-08-07T01:58:14.638636394Z If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+2026-08-07T01:58:14.638642195Z   warnings.warn(

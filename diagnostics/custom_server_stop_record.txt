@@ -1,0 +1,35 @@
+自定义 Server 停止记录
+命令：docker stop --time 15 supermarket_sorting_server_route_m7
+结果：
+Flag --time has been deprecated, use --timeout instead
+supermarket_sorting_server_route_m7
+
+停止后 docker ps：
+CONTAINER ID                                                       IMAGE                        COMMAND                                                         CREATED        STATUS          PORTS     NAMES
+5545e13b385b32e7914b2b256ae79596ba41a54f86ffc6c201710d2f83bb1a50   supermarket_sorting:client   "/usr/local/bin/supermarket-client-entrypoint sleep infinity"   16 hours ago   Up 53 minutes             supermarket_sorting_client_m3
+
+停止后 docker stats：
+CONTAINER ID   NAME                            CPU %     MEM USAGE / LIMIT     MEM %     NET I/O   BLOCK I/O        PIDS
+5545e13b385b   supermarket_sorting_client_m3   5.17%     1.571GiB / 15.25GiB   10.30%    0B / 0B   837MB / 26.3MB   176
+
+停止后官方 Client 容器内 nvidia-smi：
+Fri Aug  7 01:52:42 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 ...    Off |   00000000:01:00.0  On |                  N/A |
+| N/A   56C    P4             21W /   35W |     414MiB /   8151MiB |      5%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A             641      C   python3                                 280MiB |
++-----------------------------------------------------------------------------------------+

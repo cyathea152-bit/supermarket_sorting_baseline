@@ -1,0 +1,13 @@
+M1 最终官方容器安全停止记录
+2026-08-07T10:49:34+08:00
+
+停止目标：supermarket_sorting_client
+停止目标：supermarket_sorting_server_m1_regression
+
+docker ps --no-trunc（停止后）
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+相关容器状态（包括已停止证据）
+CONTAINER ID                                                       IMAGE                        COMMAND                                                                                                              CREATED        STATUS                        PORTS     NAMES
+8fec0e2dce3848ebce9a236af27994768bb5cb04c886d934a2448c9b21a473f3   supermarket_sorting:server   "bash -lc 'source /opt/ros/humble/setup.bash && python3 /workspace/baseline/scripts/run_cpu_validation_server.py'"   2 hours ago    Exited (1) 56 minutes ago               supermarket_sorting_server_route_m7
+5545e13b385b32e7914b2b256ae79596ba41a54f86ffc6c201710d2f83bb1a50   supermarket_sorting:client   "/usr/local/bin/supermarket-client-entrypoint sleep infinity"                                                        17 hours ago   Exited (137) 55 minutes ago             supermarket_sorting_client_m3

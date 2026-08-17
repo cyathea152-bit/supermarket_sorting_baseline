@@ -1,0 +1,25 @@
+Topic 信息：
+Type: std_msgs/msg/String
+
+Publisher count: 1
+
+Node name: MMK2_mujoco_node
+Node namespace: /
+Topic type: std_msgs/msg/String
+Endpoint type: PUBLISHER
+GID: 01.10.54.97.e8.5e.68.49.30.7e.e0.c3.00.00.26.03.00.00.00.00.00.00.00.00
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): KEEP_LAST (1)
+  Durability: TRANSIENT_LOCAL
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 0
+
+
+任务消息：
+data: '{"schema_version":1,"run_prefix":"run_54bed4349078","count":1,"targets":[{"id":"item_run_54bed4349078_32","kind":"kele"}]}'
+---

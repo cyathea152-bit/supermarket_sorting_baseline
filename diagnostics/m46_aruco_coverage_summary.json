@@ -1,0 +1,15 @@
+{
+  "observed_count": 5,
+  "validated_count": 5,
+  "observed_ids": [17, 28, 29, 32, 37],
+  "validated_ids": [17, 28, 29, 32, 37],
+  "missing_ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 31, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44],
+  "head_pan_range_manually_validated_by_joint_feedback": [-0.3, 0.3],
+  "head_tilt_range_manually_validated_by_joint_feedback": [-0.2, 0.16],
+  "attempted_observation_poses": ["shelf_c_public_1", "shelf_d_public_1"],
+  "rejected_candidate_goals": [
+    {"world_xy": [0.36, 1.58], "reason": "GOAL_OCCUPIED"},
+    {"world_xy": [2.23, 2.28], "reason": "GOAL_OCCUPIED"}
+  ],
+  "missing_reason": "NOT_OBSERVED_FROM_AVAILABLE_SAFE_PUBLIC_VIEWS; labels were occluded, outside the head field of view, or below the 12-pixel minimum edge; two lateral candidate goals were rejected by the live costmap as occupied"
+}

@@ -1,0 +1,15 @@
+M4 start audit
+Date: 2026-08-07
+Workspace: /mnt/data/4/supermarket_sorting_baseline
+Branch: v2.1
+HEAD: 3b5302cbd28608a02ea045c2f151675c562dc1a5
+M3 commits present: 5 (5213747, e9794e0, 902bd6d, e5becae, 3b5302c)
+M3 diagnostics present: 6 m3_* files
+Official Client: supermarket_sorting:client
+Official Client container: supermarket_sorting_client_m4_task
+ROS_DOMAIN_ID: 99
+Running containers at audit: supermarket_sorting_client_m4_task only
+
+The worktree was clean before M4 implementation.
+No official Server source, internal map truth, user image, weight, or old
+container was modified.

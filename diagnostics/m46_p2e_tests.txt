@@ -1,0 +1,11 @@
+M4.6-P2e full regression
+日期：2026-08-11（Asia/Shanghai）
+
+命令：
+docker run --rm -v /mnt/data/4/supermarket_sorting_baseline:/workspace/baseline:ro supermarket_sorting:client bash -lc 'cd /workspace/baseline && PYTHONPYCACHEPREFIX=/tmp/m46_p2e_full_pycache python3 -m pytest -q'
+
+结果：
+240 passed, 2 warnings in 7.88s
+
+两条 warning 仅来自只读挂载无法写入 `.pytest_cache`，没有失败、跳过或 xfail。
+retry9 Client/Server 均未用于测试；测试使用无 ROS 网络、无机器人动作的一次性 Client 容器。

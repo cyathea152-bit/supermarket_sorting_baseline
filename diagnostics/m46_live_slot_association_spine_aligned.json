@@ -1,0 +1,1306 @@
+{
+  "graspable": false,
+  "result": null,
+  "projection_history": [
+    {
+      "timestamp": 1786339702.4879184,
+      "object_world_pose": [
+        0.9214900163608294,
+        3.237270599518686,
+        0.9741985427870843
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339702.6139224,
+      "object_world_pose": [
+        0.92149001320869,
+        3.237270612309854,
+        0.9741985427007653
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339702.7377605,
+      "object_world_pose": [
+        0.92149001320869,
+        3.237270612309854,
+        0.9741985427007653
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339702.8628638,
+      "object_world_pose": [
+        0.92149001320869,
+        3.237270612309854,
+        0.9741985427007653
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339702.9932413,
+      "object_world_pose": [
+        0.9214900092685143,
+        3.2372706282988193,
+        0.9741985426025523
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339703.1128073,
+      "object_world_pose": [
+        0.9214900092685143,
+        3.2372706282988193,
+        0.9741985426025523
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339703.2379835,
+      "object_world_pose": [
+        0.9214900092685143,
+        3.2372706282988193,
+        0.9741985426025523
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339703.3629966,
+      "object_world_pose": [
+        0.9214900080864614,
+        3.2372706330955108,
+        0.9741985425750379
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339703.4875515,
+      "object_world_pose": [
+        0.9214900061163729,
+        3.237270641089996,
+        0.9741985425310582
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339703.613295,
+      "object_world_pose": [
+        0.9214900061163729,
+        3.237270641089996,
+        0.9741985425310582
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339703.7382607,
+      "object_world_pose": [
+        0.9214900061163729,
+        3.237270641089996,
+        0.9741985425310582
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339703.8625824,
+      "object_world_pose": [
+        0.9214900029642288,
+        3.2372706538811746,
+        0.9741985424653069
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339703.987868,
+      "object_world_pose": [
+        0.9214900029642288,
+        3.2372706538811746,
+        0.9741985424653069
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339704.1131465,
+      "object_world_pose": [
+        0.9214900021761923,
+        3.237270657078969,
+        0.9741985424497117
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339704.2381434,
+      "object_world_pose": [
+        0.9214899998120829,
+        3.237270666672355,
+        0.9741985424048404
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339704.362451,
+      "object_world_pose": [
+        0.9214899998120829,
+        3.237270666672355,
+        0.9741985424048404
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339704.4878998,
+      "object_world_pose": [
+        0.9214899998120829,
+        3.237270666672355,
+        0.9741985424048404
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339704.6130812,
+      "object_world_pose": [
+        0.9214899966599364,
+        3.2372706794635375,
+        0.9741985423492286
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339704.7378972,
+      "object_world_pose": [
+        0.9214899966599364,
+        3.2372706794635375,
+        0.9741985423492286
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339704.8625054,
+      "object_world_pose": [
+        0.9214899966599364,
+        3.2372706794635375,
+        0.9741985423492286
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339704.9880297,
+      "object_world_pose": [
+        0.9214899935077894,
+        3.2372706922547243,
+        0.9741985422980843
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339705.1130583,
+      "object_world_pose": [
+        0.9214899935077894,
+        3.2372706922547243,
+        0.9741985422980843
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339705.2378619,
+      "object_world_pose": [
+        0.9214899935077894,
+        3.2372706922547243,
+        0.9741985422980843
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339705.3629854,
+      "object_world_pose": [
+        0.9214899897646144,
+        3.237270707444267,
+        0.9741985422426596
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339705.4881213,
+      "object_world_pose": [
+        0.9214899895676054,
+        3.2372707082437167,
+        0.9741985422398927
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339705.6128883,
+      "object_world_pose": [
+        0.9214899895676054,
+        3.2372707082437167,
+        0.9741985422398927
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339705.7378683,
+      "object_world_pose": [
+        0.9214899895676054,
+        3.2372707082437167,
+        0.9741985422398927
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339705.8626323,
+      "object_world_pose": [
+        0.9214899864154575,
+        3.2372707210349114,
+        0.9741985421975314
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339705.9877586,
+      "object_world_pose": [
+        0.9214899864154575,
+        3.2372707210349114,
+        0.9741985421975314
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339706.1128175,
+      "object_world_pose": [
+        0.9214899860214391,
+        3.237270722633811,
+        0.9741985421924817
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339706.237584,
+      "object_world_pose": [
+        0.9214899832633092,
+        3.2372707338261084,
+        0.9741985421585739
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339706.362555,
+      "object_world_pose": [
+        0.9214899832633092,
+        3.2372707338261084,
+        0.9741985421585739
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339706.4883287,
+      "object_world_pose": [
+        0.9214899832633092,
+        3.2372707338261084,
+        0.9741985421585739
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339706.6132562,
+      "object_world_pose": [
+        0.9214899801111611,
+        3.2372707466173063,
+        0.9741985421227453
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339706.7378063,
+      "object_world_pose": [
+        0.9214899801111611,
+        3.2372707466173063,
+        0.9741985421227453
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339706.8630595,
+      "object_world_pose": [
+        0.9214899801111611,
+        3.2372707466173063,
+        0.9741985421227453
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339706.9879549,
+      "object_world_pose": [
+        0.9214899769590118,
+        3.2372707594085064,
+        0.9741985420897952
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339707.113074,
+      "object_world_pose": [
+        0.9214899769590118,
+        3.2372707594085064,
+        0.9741985420897952
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339707.2376223,
+      "object_world_pose": [
+        0.9214899769590118,
+        3.2372707594085064,
+        0.9741985420897952
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339707.3628583,
+      "object_world_pose": [
+        0.921489973806863,
+        3.2372707721997065,
+        0.9741985420594921
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339707.4883387,
+      "object_world_pose": [
+        0.921489973806863,
+        3.2372707721997065,
+        0.9741985420594921
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339707.6127894,
+      "object_world_pose": [
+        0.921489973806863,
+        3.2372707721997065,
+        0.9741985420594921
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339707.737879,
+      "object_world_pose": [
+        0.921489973806863,
+        3.2372707721997065,
+        0.9741985420594921
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339707.8630004,
+      "object_world_pose": [
+        0.9214899698666766,
+        3.237270788188711,
+        0.9741985420250139
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339707.9879606,
+      "object_world_pose": [
+        0.9214899698666766,
+        3.237270788188711,
+        0.9741985420250139
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339708.1136763,
+      "object_world_pose": [
+        0.9214899698666766,
+        3.237270788188711,
+        0.9741985420250139
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339708.2439466,
+      "object_world_pose": [
+        0.921489966714527,
+        3.2372708009799203,
+        0.9741985419999144
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339708.404163,
+      "object_world_pose": [
+        0.921489966714527,
+        3.2372708009799203,
+        0.9741985419999144
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339708.5297346,
+      "object_world_pose": [
+        0.9214899665175177,
+        3.237270801779371,
+        0.9741985419984143
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339708.6542287,
+      "object_world_pose": [
+        0.921489963562377,
+        3.237270813771131,
+        0.9741985419768318
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339708.7790885,
+      "object_world_pose": [
+        0.921489963562377,
+        3.237270813771131,
+        0.9741985419768318
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339708.9043562,
+      "object_world_pose": [
+        0.921489963562377,
+        3.237270813771131,
+        0.9741985419768318
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339709.0291102,
+      "object_world_pose": [
+        0.9214899604102271,
+        3.2372708265623427,
+        0.974198541955603
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339709.1542838,
+      "object_world_pose": [
+        0.9214899604102271,
+        3.2372708265623427,
+        0.974198541955603
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339709.2791803,
+      "object_world_pose": [
+        0.9214899604102271,
+        3.2372708265623427,
+        0.974198541955603
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339709.4043925,
+      "object_world_pose": [
+        0.9214899572580769,
+        3.2372708393535543,
+        0.9741985419360801
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339709.5291305,
+      "object_world_pose": [
+        0.9214899572580769,
+        3.2372708393535543,
+        0.9741985419360801
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339709.6540926,
+      "object_world_pose": [
+        0.9214899572580769,
+        3.2372708393535543,
+        0.9741985419360801
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339709.780256,
+      "object_world_pose": [
+        0.921489954105924,
+        3.2372708521447673,
+        0.9741985419181252
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339709.9043455,
+      "object_world_pose": [
+        0.921489954105924,
+        3.2372708521447673,
+        0.9741985419181252
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339710.0293808,
+      "object_world_pose": [
+        0.921489954105924,
+        3.2372708521447673,
+        0.9741985419181252
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339710.154171,
+      "object_world_pose": [
+        0.9214899501657315,
+        3.2372708681337845,
+        0.9741985418976962
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339710.2790706,
+      "object_world_pose": [
+        0.9214899501657315,
+        3.2372708681337845,
+        0.9741985418976962
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339710.404365,
+      "object_world_pose": [
+        0.9214899501657315,
+        3.2372708681337845,
+        0.9741985418976962
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339710.52922,
+      "object_world_pose": [
+        0.9214899497717122,
+        3.237270869732686,
+        0.9741985418957684
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339710.6542437,
+      "object_world_pose": [
+        0.9214899470135771,
+        3.2372708809249984,
+        0.974198541882825
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339710.779081,
+      "object_world_pose": [
+        0.9214899470135771,
+        3.2372708809249984,
+        0.974198541882825
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339710.904394,
+      "object_world_pose": [
+        0.9214899470135771,
+        3.2372708809249984,
+        0.974198541882825
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339711.0292623,
+      "object_world_pose": [
+        0.9214899438614228,
+        3.2372708937162153,
+        0.9741985418691479
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339711.1542137,
+      "object_world_pose": [
+        0.9214899438614228,
+        3.2372708937162153,
+        0.9741985418691479
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339711.2795327,
+      "object_world_pose": [
+        0.9214899438614228,
+        3.2372708937162153,
+        0.9741985418691479
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339711.4043546,
+      "object_world_pose": [
+        0.9214899407092684,
+        3.237270906507438,
+        0.9741985418565703
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339711.529227,
+      "object_world_pose": [
+        0.9214899407092684,
+        3.237270906507438,
+        0.9741985418565703
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339711.6541612,
+      "object_world_pose": [
+        0.9214899407092684,
+        3.237270906507438,
+        0.9741985418565703
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339711.7793987,
+      "object_world_pose": [
+        0.921489937557114,
+        3.2372709192986617,
+        0.9741985418450023
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339711.9043567,
+      "object_world_pose": [
+        0.921489937557114,
+        3.2372709192986617,
+        0.9741985418450023
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339712.0292714,
+      "object_world_pose": [
+        0.921489937557114,
+        3.2372709192986617,
+        0.9741985418450023
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339712.154311,
+      "object_world_pose": [
+        0.9214899355870173,
+        3.2372709272931752,
+        0.9741985418382499
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339712.2792256,
+      "object_world_pose": [
+        0.9214899344049591,
+        3.237270932089884,
+        0.9741985418343648
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339712.4042366,
+      "object_world_pose": [
+        0.9214899344049591,
+        3.237270932089884,
+        0.9741985418343648
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339712.5290923,
+      "object_world_pose": [
+        0.9214899338139301,
+        3.237270934488239,
+        0.9741985418324677
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339712.654202,
+      "object_world_pose": [
+        0.9214899304647657,
+        3.237270948078914,
+        0.974198541822261
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339712.7793663,
+      "object_world_pose": [
+        0.9214899304647657,
+        3.237270948078914,
+        0.974198541822261
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339712.9041636,
+      "object_world_pose": [
+        0.9214899304647657,
+        3.237270948078914,
+        0.974198541822261
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339713.0290637,
+      "object_world_pose": [
+        0.9214899273126104,
+        3.2372709608701378,
+        0.97419854181345
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339713.1541014,
+      "object_world_pose": [
+        0.9214899273126104,
+        3.2372709608701378,
+        0.97419854181345
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339713.2790663,
+      "object_world_pose": [
+        0.9214899273126104,
+        3.2372709608701378,
+        0.97419854181345
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339713.410346,
+      "object_world_pose": [
+        0.9214899241604555,
+        3.2372709736613623,
+        0.9741985418053491
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339713.5291164,
+      "object_world_pose": [
+        0.9214899241604555,
+        3.2372709736613623,
+        0.9741985418053491
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339713.6543326,
+      "object_world_pose": [
+        0.9214899241604555,
+        3.2372709736613623,
+        0.9741985418053491
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339713.7821128,
+      "object_world_pose": [
+        0.9214899210083002,
+        3.2372709864525864,
+        0.9741985417978962
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339713.9043043,
+      "object_world_pose": [
+        0.9214899210083002,
+        3.2372709864525864,
+        0.9741985417978962
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339714.029505,
+      "object_world_pose": [
+        0.9214899210083002,
+        3.2372709864525864,
+        0.9741985417978962
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339714.154132,
+      "object_world_pose": [
+        0.9214899180531554,
+        3.2372709984443615,
+        0.9741985417914545
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339714.2791789,
+      "object_world_pose": [
+        0.9214899178561453,
+        3.2372709992438127,
+        0.9741985417910426
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339714.4042552,
+      "object_world_pose": [
+        0.9214899178561453,
+        3.2372709992438127,
+        0.9741985417910426
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339714.5293078,
+      "object_world_pose": [
+        0.9214899178561453,
+        3.2372709992438127,
+        0.9741985417910426
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339714.6560786,
+      "object_world_pose": [
+        0.9214899147039903,
+        3.2372710120350456,
+        0.9741985417847383
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339714.7792237,
+      "object_world_pose": [
+        0.9214899147039903,
+        3.2372710120350456,
+        0.9741985417847383
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    },
+    {
+      "timestamp": 1786339714.9043324,
+      "object_world_pose": [
+        0.9214899147039903,
+        3.2372710120350456,
+        0.9741985417847383
+      ],
+      "valid": false,
+      "reason": "NO_TIME_ALIGNED_PUBLIC_MARKER",
+      "distance_m": Infinity,
+      "timestamp_skew_sec": Infinity,
+      "marker_id": null
+    }
+  ]
+}

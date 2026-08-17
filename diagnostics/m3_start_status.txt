@@ -1,0 +1,28 @@
+2026-08-07T14:16:36+08:00
+/mnt/data/4/supermarket_sorting_baseline
+?? diagnostics/m3_start_status.txt
+v2.1
+91fa044daea5fa4c027267b4ebb07e3e38213a2e
+91fa044 文档：记录M2随机障碍验证
+f065a27 导航：新增路径跟踪与重规划
+3fcea24 导航：新增滚动局部代价地图与A星规划
+dd1376b 安全：接入障碍感知速度覆盖
+78de96e 安全：新增激光扫描与传感器健康监测
+a0de920 docs: record official baseline and safety validation
+179fc34 refactor: route baseline velocity through safety supervisor
+28b5825 safety: add independent base command supervisor
+110bbba test: add deterministic baseline safety tests
+5e11f17 Update README.md
+m2_diagnostics_count: 45
+host_pytest: unavailable (/usr/bin/python3: No module named pytest)
+official_client_pytest:
+........................................................................ [100%]
+=============================== warnings summary ===============================
+../../usr/lib/python3/dist-packages/_pytest/cacheprovider.py:428
+  Warning: could not create cache path /workspace/baseline/.pytest_cache/v/cache/nodeids
+
+../../usr/lib/python3/dist-packages/_pytest/stepwise.py:49
+  Warning: could not create cache path /workspace/baseline/.pytest_cache/v/cache/stepwise
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+72 passed, 2 warnings in 6.47s

@@ -1,0 +1,57 @@
+[INFO] [1786074521.707159462] [base_command_supervisor]: base command supervisor ready: desired=/baseline/cmd_vel_desired output=/cmd_vel ttl=0.250s rate=50.0Hz
+[INFO] [1786074521.717325492] [m2_path_follower]: m2 path follower ready; goal=(1.920,-1.500)
+[INFO] [1786074522.503353915] [m2_path_follower]: plan accepted: plans=1 replans=0 points=17 expanded=32 planning_time=0.000152s map_version=3
+[INFO] [1786074525.503426250] [m2_path_follower]: plan accepted: plans=2 replans=1 points=17 expanded=32 planning_time=0.000155s map_version=16
+[INFO] [1786074531.353453507] [m2_path_follower]: plan accepted: plans=3 replans=2 points=16 expanded=30 planning_time=0.000199s map_version=50
+[INFO] [1786074534.353462261] [m2_path_follower]: plan accepted: plans=4 replans=3 points=15 expanded=28 planning_time=0.000162s map_version=68
+[INFO] [1786074537.403605391] [m2_path_follower]: plan accepted: plans=5 replans=4 points=15 expanded=28 planning_time=0.000228s map_version=86
+[INFO] [1786074540.453333215] [m2_path_follower]: plan accepted: plans=6 replans=5 points=15 expanded=28 planning_time=0.000136s map_version=104
+[INFO] [1786074543.503357048] [m2_path_follower]: plan accepted: plans=7 replans=6 points=14 expanded=26 planning_time=0.000131s map_version=122
+[INFO] [1786074546.503493662] [m2_path_follower]: plan accepted: plans=8 replans=7 points=14 expanded=26 planning_time=0.000152s map_version=138
+[INFO] [1786074549.503538941] [m2_path_follower]: plan accepted: plans=9 replans=8 points=14 expanded=26 planning_time=0.000150s map_version=154
+[WARN] [1786074552.266092813] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074552.803689970] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074553.386671250] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074553.903227873] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074554.453176574] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074554.953656198] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074555.503570426] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074556.014801294] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074556.553170549] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074557.053546964] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074557.603487780] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074558.153103113] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074558.703130573] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074559.203175153] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074559.753170281] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074560.303104283] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074560.803172741] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[INFO] [1786074561.353312482] [m2_path_follower]: plan accepted: plans=27 replans=9 points=14 expanded=14 planning_time=0.000076s map_version=218
+[WARN] [1786074564.353481038] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[INFO] [1786074564.853502188] [m2_path_follower]: plan accepted: plans=29 replans=10 points=13 expanded=24 planning_time=0.000143s map_version=236
+[INFO] [1786074567.885744430] [m2_path_follower]: plan accepted: plans=30 replans=11 points=13 expanded=24 planning_time=0.000113s map_version=254
+[INFO] [1786074569.439590750] [m2_path_follower]: plan accepted: plans=31 replans=12 points=12 expanded=16 planning_time=0.000113s map_version=262
+[WARN] [1786074569.953258202] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074570.453212893] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074570.953353367] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074571.453633731] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074571.967474768] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074572.503234714] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074573.003284473] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074573.553237256] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074574.103218301] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074574.653127061] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074575.203173395] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074575.718168671] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074576.253079185] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074576.753188535] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074577.303082995] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074577.803393987] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074578.303319406] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074578.803653784] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074579.381132109] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074579.903179422] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[WARN] [1786074580.491412449] [m2_path_follower]: planning failed: reason=START_OCCUPIED expanded=0
+[INFO] [1786074581.003272872] [m2_path_follower]: plan accepted: plans=53 replans=13 points=13 expanded=13 planning_time=0.000073s map_version=324
+[INFO] [1786074584.053289646] [m2_path_follower]: plan accepted: plans=54 replans=14 points=12 expanded=12 planning_time=0.000081s map_version=340
+[INFO] [1786074628.703743572] [m2_path_follower]: m2 path follower reached configured goal

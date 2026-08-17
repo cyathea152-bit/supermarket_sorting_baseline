@@ -1,0 +1,75 @@
+M3 official runtime validation evidence
+Date: 2026-08-07
+
+Official images and isolation
+-----------------------------
+Server image: supermarket_sorting:server
+Server image ID: sha256:eb0b58a600b85910c2e5392852e9268ca6a5aaca02385ab8a0f69981d833c4b2
+Client image: supermarket_sorting:client
+ROS_DOMAIN_ID: 99
+Network: host
+Official Server source was not modified. No Server-internal map or obstacle truth
+was read by M3 code or by the validation script.
+
+Relevant Server environment
+---------------------------
+SUPERMARKET_ENABLE_LIDAR=1
+SUPERMARKET_USE_GS=1
+SUPERMARKET_FIXED_BASELINE=1
+SUPERMARKET_RANDOMIZE=0
+SUPERMARKET_RANDOMIZE_OBSTACLES=0
+SUPERMARKET_TASKS=product_032
+
+Official Server task log
+------------------------
+[server] task published: {"schema_version":1,"run_prefix":"run_d4e03d0551e0","count":1,"targets":[{"id":"item_run_d4e03d0551e0_32","kind":"kele"}]}
+
+ROS graph observations
+----------------------
+- /slamware_ros_sdk_server_node/scan:
+  type sensor_msgs/msg/LaserScan; publisher count 1; publisher MMK2_mujoco_node.
+- During fixed-route motion, /cmd_vel:
+  type geometry_msgs/msg/Twist; publisher count 1; publisher base_command_supervisor;
+  subscriber count 1; subscriber MMK2_mujoco_node.
+- After the upper controller was stopped, one live /cmd_vel sample was exactly:
+  linear=(0.0, 0.0, 0.0), angular=(0.0, 0.0, 0.0).
+- The final Supervisor trace records RECOVERABLE_STOP / command_timeout and
+  published_linear_x=0.0, published_angular_z=0.0 before Supervisor shutdown.
+
+Live end-to-end M3 result
+-------------------------
+The initial static camera view produced an empty YOLO array. No location was
+invented. The already-regressed fixed controller was then run through
+BaseCommandSupervisor until a real product entered view. The diagnostic process
+did not create a publisher and never commanded robot motion.
+
+Command:
+python3 diagnostics/m3_official_validation.py --timeout-sec 180
+
+YOLO device:
+[YoloBackend] loaded /workspace/baseline/weights/kele.pt on cuda:0
+
+Machine-readable result:
+M3_OFFICIAL_VALIDATION={"bbox": [394.5, 404.0, 447.5, 480.0], "class_name": "kele", "confidence": 0.9548046588897705, "depth_valid_samples": 4104, "lidar_received": true, "navigation_manager_called": true, "object_instance": "kele-0001", "object_pose_world": [2.023251979996413, 3.2545597280141565, 0.9530249721985811], "plan_reason": "ok", "plan_success": true, "search_goal": [1.9819775072730157, 2.6559810632578813, 1.5019511680822584], "search_reason": "KNOWN_CANDIDATES", "target_kind": "kele", "target_status": "SEARCHING", "task_id": "run_d4e03d0551e0"}
+
+Interpretation
+--------------
+1. The live task message entered TaskManager; the target became SEARCHING.
+2. YOLO produced a real kele bbox and confidence 0.9548046588897705.
+3. ObjectPoseEstimator accepted 4104 finite in-range depth samples.
+4. A validated Detection with live bbox, timestamp, camera frame and 3-D pose
+   created SemanticMap instance kele-0001.
+5. SearchBehavior generated a 0.60 m relative approach SearchGoal from that
+   observed instance; it did not use a configured shelf/product coordinate.
+6. NavigationManager passed only goal_pose to the M2 AStarPlanner. The live
+   LaserScan-fed rolling costmap produced plan_success=true and reason=ok.
+
+Shutdown order
+--------------
+1. Stop upper fixed controller.
+2. Observe Supervisor TTL zero output and live /cmd_vel zero.
+3. Stop BaseCommandSupervisor.
+4. Stop perception process.
+5. Stop this round's official Server.
+
+The user's pre-existing stopped containers were not deleted or modified.

@@ -1,0 +1,12 @@
+MESA: error: Failed to query drm device.
+libGL error: glx: failed to create dri3 screen
+libGL error: failed to load driver: iris
+libGL error: failed to open /dev/dri/card1: No such file or directory
+libGL error: failed to load driver: iris
+/usr/local/lib/python3.10/dist-packages/torch/utils/cpp_extension.py:2356: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+[server] fixed layout (SUPERMARKET_RANDOMIZE=0)
+[server] randomized corridor obstacles (seed=1000005, attempts=8, path=5.32 m, detour=0.66 m, bands=5)
+mjcf found: /tmp/retail_competition_ros2_runtime.xml
+[server] task published: {"schema_version":1,"run_prefix":"run_905bb44087d8","count":1,"targets":[{"id":"item_run_905bb44087d8_32","kind":"kele"}]}

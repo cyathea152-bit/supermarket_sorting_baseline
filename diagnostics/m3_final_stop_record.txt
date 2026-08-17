@@ -1,0 +1,27 @@
+M3 final shutdown record
+Date: 2026-08-07
+
+Safe process shutdown order
+---------------------------
+1. Fixed upper controller stopped first.
+2. BaseCommandSupervisor enforced command TTL and published zero velocity.
+3. A live /cmd_vel sample confirmed all linear/angular components were zero.
+4. BaseCommandSupervisor stopped after the zero-output grace period.
+5. Perception process stopped.
+6. This round's official Server stopped and its --rm container was auto-removed.
+7. This round's Client stopped after final tests.
+
+Final docker ps (running containers)
+------------------------------------
+(empty)
+
+Relevant docker ps -a after stop
+--------------------------------
+supermarket_sorting_client_m3_task    Dead                    supermarket_sorting:client
+supermarket_sorting_server_failed     Exited (1), pre-existing supermarket_sorting:server
+supermarket_sorting_server_route_m7   Exited (1), pre-existing supermarket_sorting:server
+supermarket_sorting_client_m3         Exited (137), user old    supermarket_sorting:client
+supermarket_sorting_server_gs_m3      Exited (0), pre-existing supermarket_sorting:server
+
+No old container, Docker image, model weight or user file was deleted. The Dead
+M3 task Client was left in place rather than forcibly removed.

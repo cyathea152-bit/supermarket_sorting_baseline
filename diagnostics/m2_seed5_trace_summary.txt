@@ -1,0 +1,6 @@
+records 5007
+stop_reasons {'no_command': 2, 'RUNNING': 4982, 'command_timeout': 23}
+clamp_reasons {'scan_distance_slowdown': 4297}
+emergency_stop_records 0
+scan_stale_records 1
+max_abs_linear 0.21997125309589452

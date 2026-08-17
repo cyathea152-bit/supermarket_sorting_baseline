@@ -10,7 +10,7 @@ Subscribes:
   /slamware_ros_sdk_server_node/odom   (nav_msgs/Odometry)  base pose in world
   /joint_states                        (sensor_msgs/JointState) 17 joints
 Publishes:
-  /cmd_vel, /spine.../commands, /head.../commands,
+  /baseline/cmd_vel_desired, /spine.../commands, /head.../commands,
   /{left,right}_arm_forward_position_controller/commands
 """
 import math
@@ -18,8 +18,9 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import TwistStamped
 from std_msgs.msg import Float64MultiArray
 from collections import deque
 
@@ -28,6 +29,7 @@ from sensor_msgs.msg import JointState
 from vision_msgs.msg import Detection3DArray
 
 from common.control import step_func
+from core.kinematics_result import joint_positions_or_none, validate_ik_solutions
 from kinematics.mmk2_kdl import MMK2Kdl
 
 # ---- scene constants (world frame, +X east / +Y north). ----
@@ -49,10 +51,18 @@ GRASP_ROT = np.array([
     [ 0.0, 1.0, 0.0],
     [ 0.0, 0.0, 1.0],
 ])
-# Open-space deploy pose and creep stop are offsets from the vision-estimated
-# bottle center, not from any shelf slot coordinate.
-DEPLOY_OFFSET = np.array([-0.011, -0.220, -0.010]) # slightly higher than before, without pushing the wrist out of IK reach
-CREEP_STOP_DY = 0.035                             # close 3cm deeper than center so the fingers wrap the bottle
+# Open-space pregrasp and final insertion are expressed in the robot footprint
+# frame relative to the vision-estimated bottle center.  This keeps the target
+# valid when the fixed scene's base pose drifts slightly and avoids relying on
+# a world-axis offset.
+PREGRASP_FWD = 0.220
+FINAL_INSERT_FWD = 0.035
+GRASP_Z_OFFSET = -0.010
+# Arm-only feed waypoints, expressed as signed forward offsets from the object.
+# Small Cartesian increments avoid a large joint-space interpolation sweeping
+# the wrist through a shelf divider.
+ARM_FEED_FWD_OFFSETS = (-PREGRASP_FWD, -0.150, -0.090, -0.035, FINAL_INSERT_FWD)
+ARM_FEED_CART_TOL = DEPLOY_CART_TOL = 0.065
 
 # perception gating: no preset target fallback. The arm is posed only after vision
 # gives a stable reachable kele point.
@@ -62,7 +72,6 @@ REACH_FWD_MIN, REACH_FWD_MAX = 0.3, 1.5   # m ahead of base: plausible shelf dep
 REACH_LATERAL_MAX = 0.14         # m sideways: only accept a bottle directly ahead
 REACH_Z_MIN, REACH_Z_MAX = 0.70, 1.15     # reachable middle shelf band
 VISION_SURFACE_TO_CENTER_FWD = 0.0265     # kele radius: RGB-D point is on the visible front surface
-DEPLOY_CART_TOL = 0.065                   # m; allow small joint-controller residuals before creeping
 DEPLOY_JOINT_TOL = 0.080                  # rad; deploy is followed by straight base creep, not fine arm motion
 DEPLOY_ROT_TOL = 0.35                     # rad; wrist must be close to the upright grasp attitude
 CREEP_SPEED = 0.06                                # m/s forward while creeping into the shelf
@@ -129,6 +138,10 @@ class TaskOneClient(Node):
         self.OBJECT_WORLD = None
         self.DEPLOY_WORLD = None
         self.CREEP_STOP_Y = None
+        self.CREEP_TARGET_WORLD = None
+        self.creep_targets_world = []
+        self.creep_target_idx = 0
+        self.creep_arm_set = False
         self.det_buf = deque(maxlen=30)   # recent vision detections of the kele directly ahead (world xyz)
         self.target_locked = False
         self.last_wait_log = 0.0
@@ -137,7 +150,8 @@ class TaskOneClient(Node):
         # gains
         self.pos_tol, self.turn_tol = 0.06, 0.03
         self.max_lin, self.max_ang = 0.45, 1.2
-        # velocity ramping (acceleration limits) so /cmd_vel never jumps -> smooth motion
+        # velocity ramping keeps the desired command smooth; the independent
+        # supervisor is the final authority for acceleration and /cmd_vel.
         self.rate_hz = 50.0
         self.dt = 1.0 / self.rate_hz
         self.max_lin_acc, self.max_ang_acc = 0.8, 5.0   # m/s^2, rad/s^2
@@ -145,7 +159,9 @@ class TaskOneClient(Node):
         self.cur_lin = self.cur_ang = 0.0               # ramped (actually published)
 
         # io
-        self.cmd_vel_pub = self.create_publisher(Twist, "/cmd_vel", 5)
+        self.desired_cmd_pub = self.create_publisher(
+            TwistStamped, "/baseline/cmd_vel_desired", 5
+        )
         self.spine_pub = self.create_publisher(Float64MultiArray, "/spine_forward_position_controller/commands", 5)
         self.head_pub = self.create_publisher(Float64MultiArray, "/head_forward_position_controller/commands", 5)
         self.larm_pub = self.create_publisher(Float64MultiArray, "/left_arm_forward_position_controller/commands", 5)
@@ -178,12 +194,12 @@ class TaskOneClient(Node):
         Among all kele detections we keep the reachable one most directly ahead
         of the robot. This is the only source of the grasp target.
         """
-        if self.target_locked or self.base_xy is None:
+        if self.base_xy is None:
             return
         # Do not accumulate detections while driving to the shelf. With multiple
         # kele bottles visible, stale nav-time detections can otherwise lock a
         # bottle outside the current approach lane before the arm deploys.
-        if self.phase != DEPLOY or self.deploy_set:
+        if self.phase not in (DEPLOY, CREEP):
             return
         best, best_lat = None, REACH_LATERAL_MAX
         for det in msg.detections:
@@ -233,14 +249,72 @@ class TaskOneClient(Node):
             return False
 
         self.OBJECT_WORLD = self._vision_to_object_center(candidate)
-        self.DEPLOY_WORLD  = self.OBJECT_WORLD + DEPLOY_OFFSET
-        self.CREEP_STOP_Y  = self.OBJECT_WORLD[1] + CREEP_STOP_DY
+        object_fp = self.world_to_footprint(self.OBJECT_WORLD)
+        pregrasp_fp = object_fp.copy()
+        pregrasp_fp[0] -= PREGRASP_FWD
+        pregrasp_fp[2] += GRASP_Z_OFFSET
+        final_fp = object_fp.copy()
+        final_fp[0] += FINAL_INSERT_FWD
+        final_fp[2] += GRASP_Z_OFFSET
+        self.DEPLOY_WORLD = self.footprint_to_world(pregrasp_fp)
+        self.CREEP_TARGET_WORLD = self.footprint_to_world(final_fp)
+        self.CREEP_STOP_Y = self.CREEP_TARGET_WORLD[1]
         self.target_locked = True
         self.get_logger().info(
             f"[perception] kele locked from vision: "
             f"raw={np.round(candidate,3)} OBJECT={np.round(self.OBJECT_WORLD,3)}  "
-            f"CREEP_STOP_Y={self.CREEP_STOP_Y:.4f}  samples={len(self.det_buf)}")
+            f"pregrasp={np.round(self.DEPLOY_WORLD,3)} final={np.round(self.CREEP_TARGET_WORLD,3)} "
+            f"samples={len(self.det_buf)}")
         return True
+
+    def _refresh_final_grasp_target(self):
+        """Build a final insertion target from fresh visual detections.
+
+        The target is generated in the current footprint frame, then converted
+        to world coordinates solely for the existing IK interface.  No shelf or
+        product world coordinate is hard-coded.
+        """
+        if self.base_xy is None or len(self.det_buf) < DETECT_MIN_SAMPLES:
+            return False
+        candidate = np.median(np.asarray(list(self.det_buf)), axis=0)
+        fp = self.world_to_footprint(candidate)
+        if (fp[0] < REACH_FWD_MIN or fp[0] > REACH_FWD_MAX
+                or abs(fp[1]) > REACH_LATERAL_MAX
+                or candidate[2] < REACH_Z_MIN or candidate[2] > REACH_Z_MAX):
+            return False
+        object_world = self._vision_to_object_center(candidate)
+        object_fp = self.world_to_footprint(object_world)
+        targets = []
+        for fwd_offset in ARM_FEED_FWD_OFFSETS:
+            target_fp = object_fp.copy()
+            target_fp[0] += fwd_offset
+            target_fp[2] += GRASP_Z_OFFSET
+            targets.append(self.footprint_to_world(target_fp))
+        self.OBJECT_WORLD = object_world
+        self.creep_targets_world = targets
+        self.creep_target_idx = 0
+        self.CREEP_TARGET_WORLD = targets[-1]
+        self.get_logger().info(
+            f"[perception] fresh arm-feed target: raw={np.round(candidate,3)} "
+            f"object={np.round(object_world,3)} waypoints={len(targets)} "
+            f"final={np.round(self.CREEP_TARGET_WORLD,3)}")
+        return True
+
+    def creep_target_reached(self, target_world, dwell=0.35):
+        """Require measured Cartesian convergence before advancing a waypoint."""
+        if self.now() - self.state_t0 < dwell:
+            return False
+        cart_err = float(np.linalg.norm(self.ee_world() - target_world))
+        if cart_err < ARM_FEED_CART_TOL:
+            return True
+        if self.now() - self.last_deploy_wait_log > 1.0:
+            joint_err = np.max(np.abs(self.rarm_meas - self.tc[12:18]))
+            self.get_logger().info(
+                f"[arm-feed] waiting waypoint={self.creep_target_idx + 1}/"
+                f"{len(self.creep_targets_world)} cart_err={cart_err:.3f} "
+                f"joint_err={joint_err:.3f}")
+            self.last_deploy_wait_log = self.now()
+        return False
 
     @property
     def slide_meas(self):
@@ -271,14 +345,26 @@ class TaskOneClient(Node):
         ref = np.zeros(7)
         ref[0] = float(self.tc[2])
         ref[1:] = self.rarm_meas
-        sols = self.kdl.inverse_kinematics(T_left=None, T_right=T, ref_pos=ref, target_height=float(self.tc[2]))
-        if sols:
-            self.tc[12:18] = np.asarray(sols[0])[1:7]
+        sols = self.kdl.inverse_kinematics(
+            T_left=None,
+            T_right=T,
+            ref_pos=ref,
+            target_height=float(self.tc[2]),
+        )
+        joint_limits = [tuple(self.kdl.spine.joint_limits)] + [
+            tuple(limit) for limit in self.kdl.right_arm.dh.joints_limit
+        ]
+        result = validate_ik_solutions(sols, 7, joint_limits)
+        positions = joint_positions_or_none(result)
+        if positions is not None:
+            self.tc[12:18] = np.asarray(positions)[1:7]
             self.arm_target_set = True
             return True
-        else:
-            self.get_logger().warn(f"IK unreachable: world={np.round(world_pos, 3)} fp={np.round(fp, 3)} (arm holds)")
-            return False
+        self.get_logger().warn(
+            f"IK rejected: reason={result.reason} diagnostics={result.diagnostics} "
+            f"world={np.round(world_pos, 3)} fp={np.round(fp, 3)} (arm holds)"
+        )
+        return False
 
     def ee_footprint_pose(self):
         """Actual gripper endpoint pose in footprint via measured joints."""
@@ -307,10 +393,12 @@ class TaskOneClient(Node):
 
     # ---- publishing ----
     def publish(self):
-        tw = Twist()
-        tw.linear.x = float(self.tc[0])
-        tw.angular.z = float(self.tc[1])
-        self.cmd_vel_pub.publish(tw)
+        desired = TwistStamped()
+        desired.header.stamp = self.get_clock().now().to_msg()
+        desired.header.frame_id = "base_footprint"
+        desired.twist.linear.x = float(self.tc[0])
+        desired.twist.angular.z = float(self.tc[1])
+        self.desired_cmd_pub.publish(desired)
         self.spine_pub.publish(Float64MultiArray(data=[float(self.action[2])]))
         self.head_pub.publish(Float64MultiArray(data=[float(self.action[3]), float(self.action[4])]))
         self.larm_pub.publish(Float64MultiArray(data=[float(x) for x in self.action[5:11]] + [float(self.action[11])]))
@@ -322,7 +410,7 @@ class TaskOneClient(Node):
         self.des_ang = float(np.clip(ang, -self.max_ang, self.max_ang))
 
     def ramp_twist(self):
-        """Acceleration-limit the published velocity so /cmd_vel changes smoothly."""
+        """Acceleration-limit the desired velocity before safety supervision."""
         dl = np.clip(self.des_lin - self.cur_lin, -self.max_lin_acc * self.dt, self.max_lin_acc * self.dt)
         da = np.clip(self.des_ang - self.cur_ang, -self.max_ang_acc * self.dt, self.max_ang_acc * self.dt)
         self.cur_lin += dl
@@ -426,6 +514,10 @@ class TaskOneClient(Node):
                 self.OBJECT_WORLD = None
                 self.DEPLOY_WORLD = None
                 self.CREEP_STOP_Y = None
+                self.CREEP_TARGET_WORLD = None
+                self.creep_targets_world = []
+                self.creep_target_idx = 0
+                self.creep_arm_set = False
                 self.state_t0 = self.now()   # start the detection dwell window fresh
         elif self.phase == DEPLOY:
             # 在黄线附近把胳膊摆成抓取姿态,之后靠底盘直线 creep 完成进给
@@ -446,16 +538,34 @@ class TaskOneClient(Node):
                         self.target_locked = False
                         self.det_buf.clear()
             if self.deploy_set and self.deploy_done():
+                # Reacquire after the arm reaches pregrasp.  The next motion is
+                # arm-only; clear the old samples so this is a distinct visual
+                # confirmation window.
+                self.det_buf.clear()
+                self.creep_targets_world = []
+                self.creep_target_idx = 0
+                self.creep_arm_set = False
+                self.state_t0 = self.now()
                 self.phase = CREEP
         elif self.phase == CREEP:
-            # 保持胳膊不动,车直着往前开,把整个夹爪平移送到物体处
-            ee = self.ee_world()
-            if ee[1] < self.CREEP_STOP_Y:
-                self.set_twist(CREEP_SPEED, CREEP_YAW_KP * wrap_to_pi(GRASP_YAW - self.base_yaw))
-            else:
-                self.set_twist(0.0, 0.0)
-                self.phase = CLOSE
-                self.state_t0 = self.now()
+            # M2 safety remains authoritative: during manipulation the base is
+            # always stationary.  Advance the gripper with a second IK target
+            # derived from fresh detections instead of creeping the chassis.
+            self.set_twist(0.0, 0.0)
+            if not self.creep_arm_set:
+                if (self._refresh_final_grasp_target()
+                        and self.arm_to(self.creep_targets_world[0])):
+                    self.creep_arm_set = True
+                    self.state_t0 = self.now()
+            elif self.creep_target_reached(
+                    self.creep_targets_world[self.creep_target_idx]):
+                next_idx = self.creep_target_idx + 1
+                if next_idx >= len(self.creep_targets_world):
+                    self.phase = CLOSE
+                    self.state_t0 = self.now()
+                elif self.arm_to(self.creep_targets_world[next_idx]):
+                    self.creep_target_idx = next_idx
+                    self.state_t0 = self.now()
         elif self.phase == CLOSE:
             self.set_twist(0.0, 0.0)
             self.tc[18] = GRIP_CLOSE
@@ -503,11 +613,12 @@ def main():
     node = TaskOneClient()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == "__main__":

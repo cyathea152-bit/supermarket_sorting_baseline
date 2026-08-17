@@ -1,0 +1,30 @@
+base_command_supervisor:
+  ros__parameters:
+    # Matches the existing controller's 50 Hz command loop.
+    command_publish_hz: 50.0
+    # Allows normal scheduling jitter while stopping well before a 3 s inference stall.
+    command_ttl_sec: 0.25
+    # Existing baseline clamps: 0.45 m/s linear and 1.2 rad/s angular.
+    max_linear_velocity: 0.45
+    max_angular_velocity: 1.2
+    # Existing baseline ramps: 0.8 m/s^2 linear and 5.0 rad/s^2 angular.
+    max_linear_acceleration: 0.8
+    max_angular_acceleration: 5.0
+    zero_publish_count_on_shutdown: 5
+    log_path: /tmp/m1_cmd_vel_trace.jsonl
+    log_queue_capacity: 4096
+    front_sector_angle_deg: 60.0
+    side_sector_angle_deg: 50.0
+    rear_sector_angle_deg: 60.0
+    emergency_stop_distance: 0.55
+    slowdown_start_distance: 1.20
+    side_stop_distance: 0.50
+    rear_stop_distance: 0.50
+    minimum_valid_points: 8
+    minimum_obstacle_cluster_points: 3
+    # The measured official scan period is about 0.38 s, max observed gap 0.534 s.
+    scan_timeout_sec: 1.10
+    scan_recovery_frames: 3
+    odom_timeout_sec: 0.30
+    tf_timeout_sec: 0.30
+    sensor_startup_grace_sec: 2.0

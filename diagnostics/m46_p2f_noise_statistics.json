@@ -1,0 +1,131 @@
+{
+  "schema": "m46_p2f_noise_statistics/v1",
+  "generated_at": "2026-08-11T15:43:39+08:00",
+  "git_head": "a1ea56cc3cf7ce3739d31d0d427ca2de4dcbe297",
+  "run_prefix": "run_0e6d81fe3318",
+  "marker_id": 28,
+  "object_displacement_guard_m": 0.025,
+  "STATIC": {
+    "status": "FAILED",
+    "gate_passed": false,
+    "duration_sec": 6.016487858003529,
+    "joined_sample_count": 0,
+    "qualified_sample_count": 0,
+    "partial_object_sample_count": 49,
+    "object_camera": {
+      "count": 49,
+      "mean": [
+        0.48649633636277306,
+        0.4220209182905988,
+        1.1240000000000008
+      ],
+      "std": [
+        2.220446049250313e-16,
+        2.7755575615628914e-16,
+        6.661338147750939e-16
+      ],
+      "mad": [0.0, 0.0, 0.0],
+      "range": [0.0, 0.0, 0.0]
+    },
+    "object_camera_sigma": [
+      2.220446049250313e-16,
+      2.7755575615628914e-16,
+      6.661338147750939e-16
+    ],
+    "object_world": {
+      "count": 49,
+      "mean": [
+        0.9156201970755188,
+        3.2398684113173353,
+        0.9777874439813486
+      ],
+      "std": [
+        1.4542623899509053e-7,
+        8.002451483666281e-9,
+        1.4638834433911594e-15
+      ],
+      "mad": [
+        1.235304548652394e-7,
+        6.7975847173329385e-9,
+        8.881784197001252e-16
+      ],
+      "range": [
+        4.882392499183652e-7,
+        2.686661826345471e-8,
+        4.6629367034256575e-15
+      ]
+    },
+    "object_world_sigma": [
+      1.4542623899509053e-7,
+      8.002451483666281e-9,
+      1.4638834433911594e-15
+    ],
+    "marker_camera_sigma": null,
+    "marker_world_sigma": null,
+    "slot_relative_sigma": null,
+    "T_marker_object_available": false,
+    "depth": {
+      "median_m": 1.124,
+      "mad_m": 0.025000000000000133,
+      "p10_m": 1.099,
+      "p50_m": 1.124,
+      "p90_m": 1.3860000000000001,
+      "p10_p90_spread_m": 0.28700000000000014,
+      "valid_count": 1760,
+      "valid_ratio": 1.0,
+      "median_std_m": 2.220446049250313e-16,
+      "median_mad_m": 0.0,
+      "median_range_m": 0.0
+    },
+    "bbox": {
+      "xywh": [569.0, 456.0, 51.0, 45.0],
+      "center_px": [594.5, 478.5],
+      "std": [0.0, 0.0, 0.0, 0.0],
+      "mad": [0.0, 0.0, 0.0, 0.0],
+      "range": [0.0, 0.0, 0.0, 0.0],
+      "truncation": 0.0
+    },
+    "timestamp": {
+      "full_five_stream_maximum_skew_sec": null,
+      "full_five_stream_reason": "NO_JOINED_MARKER_SAMPLE",
+      "rgb_depth_skew_sec": {
+        "minimum": 0.0301969051361084,
+        "maximum": 0.04911041259765625,
+        "mean": 0.04147253717694964
+      }
+    },
+    "ObservationQuality": {
+      "valid": false,
+      "classification": "OBSERVATION_UNCERTAIN",
+      "invalid_reasons": [
+        "OCCLUDED",
+        "PUBLIC_MARKER_SAMPLE_MISSING"
+      ],
+      "occlusion_indicator": true
+    },
+    "marker_refresh_count": 0,
+    "marker_refreshed_each_sample": false,
+    "reason": "NO_SIMULTANEOUS_HIGH_QUALITY_OBJECT_AND_FRESH_MARKER_28_WINDOW"
+  },
+  "SPINE_MOVE": {
+    "status": "NOT_RUN_STATIC_GATE_FAILED",
+    "object_world_delta": null,
+    "marker_world_delta": null,
+    "slot_relative_delta": null
+  },
+  "ARM_SAFE_PREGRASP": {
+    "status": "NOT_RUN_STATIC_GATE_FAILED",
+    "object_camera_delta": null,
+    "object_world_delta": null,
+    "marker_world_delta": null,
+    "slot_relative_delta": null,
+    "depth_quality_change": null,
+    "bbox_change": null
+  },
+  "retry10_allowed": false,
+  "evidence": [
+    "diagnostics/m46_p2f_static_object_only_partial.json",
+    "diagnostics/m46_p2f_fresh_slot_association.json",
+    "diagnostics/m46_p2f_close_full_aruco_scan.json"
+  ]
+}

@@ -1,0 +1,4 @@
+命令: PYTHONPYCACHEPREFIX=/tmp/m1_pycache python3 -m compileall -q .
+compileall_ok
+命令: 导入所有新增核心模块及ROS节点
+all_new_modules_import_ok

@@ -1,0 +1,30 @@
+m2_path_follower:
+  ros__parameters:
+    # Public navigation acceptance target; no Server layout or obstacle truth is read.
+    goal_x: 1.92
+    goal_y: -1.50
+    linear_speed: 0.22
+    max_angular_speed: 1.0
+    heading_kp: 2.0
+    lookahead_distance: 0.35
+    goal_tolerance: 0.15
+    path_deviation_threshold: 0.50
+    no_progress_timeout_sec: 8.0
+    minimum_progress_distance: 0.05
+    obstacle_stop_replan_count: 2
+    replan_cooldown_sec: 1.0
+    planning_timeout_sec: 0.20
+    resolution: 0.10
+    width: 6.0
+    height: 6.0
+    robot_radius: 0.22
+    inflation_radius: 0.18
+    obstacle_ttl_sec: 2.0
+    occupied_threshold: 1
+    minimum_valid_points: 8
+    minimum_obstacle_cluster_points: 3
+    scan_timeout_sec: 1.10
+    scan_recovery_frames: 3
+    odom_timeout_sec: 0.30
+    tf_timeout_sec: 0.30
+    sensor_startup_grace_sec: 2.0
