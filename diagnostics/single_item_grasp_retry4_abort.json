@@ -1,0 +1,1409 @@
+{
+  "state": "GRASP_ABORTED",
+  "reason": "TARGET_DISPLACED_DURING_FEED:0.0312",
+  "task_id": "item_run_69bb75c704e0_32",
+  "kind": "kele",
+  "measured_slide_m": 0.3653131747760237,
+  "measured_right_arm_joints_rad": [
+    -0.06403242292352464,
+    -1.463573531207174,
+    1.1166367346049233,
+    -1.6516361557302368,
+    -0.6095583422802768,
+    0.12165628565217171
+  ],
+  "measured_gripper": 0.9994181804124651,
+  "base_translation_drift_m": 4.494748434177238e-05,
+  "base_yaw_drift_rad": 0.001075345840092982,
+  "target_displacement_m": 0.03412644190111132,
+  "target_trace": [
+    {
+      "stamp": 1786700606.2289286,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646347,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853381608816,
+        3.223680299508942,
+        0.9019841120847334
+      ],
+      "anchor_displacement_m": 0.007706406773024628,
+      "world_residual_m": 0.007706406773024628,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.2702847,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646347,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853381608816,
+        3.223680299508942,
+        0.9019841120847334
+      ],
+      "anchor_displacement_m": 0.007706406773024628,
+      "world_residual_m": 0.007706406773024628,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.3121533,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646347,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853381608816,
+        3.223680299508942,
+        0.9019841120847334
+      ],
+      "anchor_displacement_m": 0.007706406773024628,
+      "world_residual_m": 0.007706406773024628,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.3544066,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646354,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853377820073,
+        3.223680295443728,
+        0.9019841120847332
+      ],
+      "anchor_displacement_m": 0.007706406930119348,
+      "world_residual_m": 0.007706406930119348,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.3956985,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646354,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853369484843,
+        3.2236802865002616,
+        0.9019841120847332
+      ],
+      "anchor_displacement_m": 0.007706407275734681,
+      "world_residual_m": 0.007706407275734681,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.4445112,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646354,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853369484843,
+        3.2236802865002616,
+        0.9019841120847332
+      ],
+      "anchor_displacement_m": 0.007706407275734681,
+      "world_residual_m": 0.007706407275734681,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.4920104,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646354,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853369484843,
+        3.2236802865002616,
+        0.9019841120847332
+      ],
+      "anchor_displacement_m": 0.007706407275734681,
+      "world_residual_m": 0.007706407275734681,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.5204623,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646354,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853369484843,
+        3.2236802865002616,
+        0.9019841120847332
+      ],
+      "anchor_displacement_m": 0.007706407275734681,
+      "world_residual_m": 0.007706407275734681,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.5624175,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646354,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853369484843,
+        3.2236802865002616,
+        0.9019841120847332
+      ],
+      "anchor_displacement_m": 0.007706407275734681,
+      "world_residual_m": 0.007706407275734681,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.604403,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646354,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853369484843,
+        3.2236802865002616,
+        0.9019841120847332
+      ],
+      "anchor_displacement_m": 0.007706407275734681,
+      "world_residual_m": 0.007706407275734681,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.6455562,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646354,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853369484843,
+        3.2236802865002616,
+        0.9019841120847332
+      ],
+      "anchor_displacement_m": 0.007706407275734681,
+      "world_residual_m": 0.007706407275734681,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.687624,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646354,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853369484843,
+        3.2236802865002616,
+        0.9019841120847332
+      ],
+      "anchor_displacement_m": 0.007706407275734681,
+      "world_residual_m": 0.007706407275734681,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.728744,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646354,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.020985336342285,
+        3.223680279995923,
+        0.9019841120847332
+      ],
+      "anchor_displacement_m": 0.007706407527097786,
+      "world_residual_m": 0.007706407527097786,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.7755673,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646364,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853357360865,
+        3.2236802734915853,
+        0.9019841120847333
+      ],
+      "anchor_displacement_m": 0.007706407778466316,
+      "world_residual_m": 0.007706407778466316,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.8124669,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646364,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853357360865,
+        3.2236802734915853,
+        0.9019841120847333
+      ],
+      "anchor_displacement_m": 0.007706407778466316,
+      "world_residual_m": 0.007706407778466316,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.8536704,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646364,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853357360865,
+        3.2236802734915853,
+        0.9019841120847333
+      ],
+      "anchor_displacement_m": 0.007706407778466316,
+      "world_residual_m": 0.007706407778466316,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "WAIT_INPUT"
+    },
+    {
+      "stamp": 1786700606.8955936,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646364,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853357360865,
+        3.2236802734915853,
+        0.9019841120847333
+      ],
+      "anchor_displacement_m": 0.007706407778466316,
+      "world_residual_m": 0.007706407778466316,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "PREGRASP"
+    },
+    {
+      "stamp": 1786700606.9375744,
+      "surface_base_m": [
+        0.866252882824596,
+        0.008138932608646364,
+        0.8998630143701225
+      ],
+      "surface_odom_m": [
+        2.0209853357360865,
+        3.2236802734915853,
+        0.9019841120847333
+      ],
+      "anchor_displacement_m": 0.007706407778466316,
+      "world_residual_m": 0.007706407778466316,
+      "valid_depth_pixels": 8326,
+      "source": "ANCHORED_RGBD",
+      "state": "PREGRASP"
+    },
+    {
+      "stamp": 1786700606.9793172,
+      "surface_base_m": [
+        0.8662639511491487,
+        0.008188631525823824,
+        0.8997129238752387
+      ],
+      "surface_odom_m": [
+        2.020944472296584,
+        3.2236918633252962,
+        0.9018432417551433
+      ],
+      "anchor_displacement_m": 0.007844125614052894,
+      "world_residual_m": 0.007844125614052894,
+      "valid_depth_pixels": 8314,
+      "source": "ANCHORED_RGBD",
+      "state": "PREGRASP"
+    },
+    {
+      "stamp": 1786700607.0205724,
+      "surface_base_m": [
+        0.8662639786206001,
+        0.00818632830662444,
+        0.8995975726070085
+      ],
+      "surface_odom_m": [
+        2.0209551133231587,
+        3.2236906594706936,
+        0.9017273535021099
+      ],
+      "anchor_displacement_m": 0.007960366187515291,
+      "world_residual_m": 0.007960366187515291,
+      "valid_depth_pixels": 8314,
+      "source": "ANCHORED_RGBD",
+      "state": "PREGRASP"
+    },
+    {
+      "stamp": 1786700607.0721676,
+      "surface_base_m": [
+        0.8662639786206001,
+        0.00818632830662444,
+        0.8995975726070085
+      ],
+      "surface_odom_m": [
+        2.0209551133231587,
+        3.2236906594706936,
+        0.9017273535021099
+      ],
+      "anchor_displacement_m": 0.007960366187515291,
+      "world_residual_m": 0.007960366187515291,
+      "valid_depth_pixels": 8314,
+      "source": "ANCHORED_RGBD",
+      "state": "PREGRASP"
+    },
+    {
+      "stamp": 1786700607.1044464,
+      "surface_base_m": [
+        0.8662639786206001,
+        0.00818632830662444,
+        0.8995975726070085
+      ],
+      "surface_odom_m": [
+        2.0209551133231587,
+        3.2236906594706936,
+        0.9017273535021099
+      ],
+      "anchor_displacement_m": 0.007960366187515291,
+      "world_residual_m": 0.007960366187515291,
+      "valid_depth_pixels": 8314,
+      "source": "ANCHORED_RGBD",
+      "state": "PREGRASP"
+    },
+    {
+      "stamp": 1786700607.1454277,
+      "surface_base_m": [
+        0.8662639786206001,
+        0.00818632830662444,
+        0.8995975726070085
+      ],
+      "surface_odom_m": [
+        2.0209551133231587,
+        3.2236906594706936,
+        0.9017273535021099
+      ],
+      "anchor_displacement_m": 0.007960366187515291,
+      "world_residual_m": 0.007960366187515291,
+      "valid_depth_pixels": 8314,
+      "source": "ANCHORED_RGBD",
+      "state": "PREGRASP"
+    },
+    {
+      "stamp": 1786700607.1873832,
+      "surface_base_m": [
+        0.8662639786206001,
+        0.00818632830662444,
+        0.8995975726070085
+      ],
+      "surface_odom_m": [
+        2.0209551133231587,
+        3.2236906594706936,
+        0.9017273535021099
+      ],
+      "anchor_displacement_m": 0.007960366187515291,
+      "world_residual_m": 0.007960366187515291,
+      "valid_depth_pixels": 8314,
+      "source": "ANCHORED_RGBD",
+      "state": "PREGRASP"
+    },
+    {
+      "stamp": 1786700607.229067,
+      "surface_base_m": [
+        0.8663606771615411,
+        0.008174285224286575,
+        0.8998653710123193
+      ],
+      "surface_odom_m": [
+        2.0210062674962863,
+        3.2237852988797218,
+        0.9019826655073772
+      ],
+      "anchor_displacement_m": 0.0077051976840186755,
+      "world_residual_m": 0.0077051976840186755,
+      "valid_depth_pixels": 8351,
+      "source": "ANCHORED_RGBD",
+      "state": "PREGRASP"
+    },
+    {
+      "stamp": 1786700607.2734027,
+      "surface_base_m": [
+        0.8654842144766166,
+        0.008530250762802505,
+        0.9005001842329234
+      ],
+      "surface_odom_m": [
+        2.0205904543775572,
+        3.222945640115799,
+        0.902608652130627
+      ],
+      "anchor_displacement_m": 0.007142378909798501,
+      "world_residual_m": 0.007142378909798501,
+      "valid_depth_pixels": 8299,
+      "source": "ANCHORED_RGBD",
+      "state": "PREGRASP"
+    },
+    {
+      "stamp": 1786700607.3126612,
+      "surface_base_m": [
+        0.8654842144766166,
+        0.008530250762802505,
+        0.9005001842329234
+      ],
+      "surface_odom_m": [
+        2.0205904543775572,
+        3.222945640115799,
+        0.902608652130627
+      ],
+      "anchor_displacement_m": 0.007142378909798501,
+      "world_residual_m": 0.007142378909798501,
+      "valid_depth_pixels": 8299,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.3542044,
+      "surface_base_m": [
+        0.8654842144766166,
+        0.008530250762802505,
+        0.9005001842329234
+      ],
+      "surface_odom_m": [
+        2.0205904543775572,
+        3.222945640115799,
+        0.902608652130627
+      ],
+      "anchor_displacement_m": 0.007142378909798501,
+      "world_residual_m": 0.007142378909798501,
+      "valid_depth_pixels": 8299,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.3957467,
+      "surface_base_m": [
+        0.8654842144766166,
+        0.008530250762802505,
+        0.9005001842329234
+      ],
+      "surface_odom_m": [
+        2.0205904543775572,
+        3.222945640115799,
+        0.902608652130627
+      ],
+      "anchor_displacement_m": 0.007142378909798501,
+      "world_residual_m": 0.007142378909798501,
+      "valid_depth_pixels": 8299,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.437488,
+      "surface_base_m": [
+        0.8654842144766166,
+        0.008530250762802505,
+        0.9005001842329234
+      ],
+      "surface_odom_m": [
+        2.0205904543775572,
+        3.222945640115799,
+        0.902608652130627
+      ],
+      "anchor_displacement_m": 0.007142378909798501,
+      "world_residual_m": 0.007142378909798501,
+      "valid_depth_pixels": 8299,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.4789484,
+      "surface_base_m": [
+        0.8654842387135224,
+        0.008531000834179212,
+        0.900473087884401
+      ],
+      "surface_odom_m": [
+        2.0205915287547582,
+        3.2229457936763675,
+        0.9025815188331239
+      ],
+      "anchor_displacement_m": 0.007169189632198979,
+      "world_residual_m": 0.007169189632198979,
+      "valid_depth_pixels": 8299,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.5205564,
+      "surface_base_m": [
+        0.8663058364226377,
+        0.008834352178237997,
+        0.8990339849562649
+      ],
+      "surface_odom_m": [
+        2.0211653989926,
+        3.2236845872541267,
+        0.9011641938945676
+      ],
+      "anchor_displacement_m": 0.008535686113789421,
+      "world_residual_m": 0.008535686113789421,
+      "valid_depth_pixels": 8359,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.5625253,
+      "surface_base_m": [
+        0.8663053937366377,
+        0.008834764821825481,
+        0.89895612788921
+      ],
+      "surface_odom_m": [
+        2.021232312120218,
+        3.223678204875268,
+        0.9010860245314015
+      ],
+      "anchor_displacement_m": 0.008619043769781646,
+      "world_residual_m": 0.008619043769781646,
+      "valid_depth_pixels": 8359,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.6037693,
+      "surface_base_m": [
+        0.8663053937366377,
+        0.008834764821825481,
+        0.89895612788921
+      ],
+      "surface_odom_m": [
+        2.021232312120218,
+        3.223678204875268,
+        0.9010860245314015
+      ],
+      "anchor_displacement_m": 0.008619043769781646,
+      "world_residual_m": 0.008619043769781646,
+      "valid_depth_pixels": 8359,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.6454554,
+      "surface_base_m": [
+        0.8663053937366377,
+        0.008834764821825481,
+        0.89895612788921
+      ],
+      "surface_odom_m": [
+        2.021232312120218,
+        3.223678204875268,
+        0.9010860245314015
+      ],
+      "anchor_displacement_m": 0.008619043769781646,
+      "world_residual_m": 0.008619043769781646,
+      "valid_depth_pixels": 8359,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.687544,
+      "surface_base_m": [
+        0.8663053937366377,
+        0.008834764821825481,
+        0.89895612788921
+      ],
+      "surface_odom_m": [
+        2.021232312120218,
+        3.223678204875268,
+        0.9010860245314015
+      ],
+      "anchor_displacement_m": 0.008619043769781646,
+      "world_residual_m": 0.008619043769781646,
+      "valid_depth_pixels": 8359,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.7294705,
+      "surface_base_m": [
+        0.8663053937366377,
+        0.008834764821825481,
+        0.89895612788921
+      ],
+      "surface_odom_m": [
+        2.021232312120218,
+        3.223678204875268,
+        0.9010860245314015
+      ],
+      "anchor_displacement_m": 0.008619043769781646,
+      "world_residual_m": 0.008619043769781646,
+      "valid_depth_pixels": 8359,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.7706788,
+      "surface_base_m": [
+        0.8663053937366377,
+        0.008834764821825481,
+        0.89895612788921
+      ],
+      "surface_odom_m": [
+        2.021232312120218,
+        3.223678204875268,
+        0.9010860245314015
+      ],
+      "anchor_displacement_m": 0.008619043769781646,
+      "world_residual_m": 0.008619043769781646,
+      "valid_depth_pixels": 8359,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.8125536,
+      "surface_base_m": [
+        0.866305304317539,
+        0.008835015076694187,
+        0.8989061900625684
+      ],
+      "surface_odom_m": [
+        2.0212605463726927,
+        3.223675526006268,
+        0.9010365055183214
+      ],
+      "anchor_displacement_m": 0.008670806507138478,
+      "world_residual_m": 0.008670806507138478,
+      "valid_depth_pixels": 8359,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.8537047,
+      "surface_base_m": [
+        0.865456411652485,
+        0.010057749184630024,
+        0.8995183252761891
+      ],
+      "surface_odom_m": [
+        2.0215120115173684,
+        3.2227503410390024,
+        0.9016722354975922
+      ],
+      "anchor_displacement_m": 0.008157047051764005,
+      "world_residual_m": 0.008157047051764005,
+      "valid_depth_pixels": 8318,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.8953574,
+      "surface_base_m": [
+        0.8654561587962354,
+        0.01003326385114945,
+        0.8994458277652073
+      ],
+      "surface_odom_m": [
+        2.021590188584021,
+        3.222753472445663,
+        0.9015888616308804
+      ],
+      "anchor_displacement_m": 0.00824802836169001,
+      "world_residual_m": 0.00824802836169001,
+      "valid_depth_pixels": 8318,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.9485307,
+      "surface_base_m": [
+        0.8654561587962354,
+        0.01003326385114945,
+        0.8994458277652073
+      ],
+      "surface_odom_m": [
+        2.021590188584021,
+        3.222753472445663,
+        0.9015888616308804
+      ],
+      "anchor_displacement_m": 0.00824802836169001,
+      "world_residual_m": 0.00824802836169001,
+      "valid_depth_pixels": 8318,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700607.9788826,
+      "surface_base_m": [
+        0.8654561587962354,
+        0.01003326385114945,
+        0.8994458277652073
+      ],
+      "surface_odom_m": [
+        2.021590188584021,
+        3.222753472445663,
+        0.9015888616308804
+      ],
+      "anchor_displacement_m": 0.00824802836169001,
+      "world_residual_m": 0.00824802836169001,
+      "valid_depth_pixels": 8318,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700608.020988,
+      "surface_base_m": [
+        0.8654561587962354,
+        0.01003326385114945,
+        0.8994458277652073
+      ],
+      "surface_odom_m": [
+        2.021590188584021,
+        3.222753472445663,
+        0.9015888616308804
+      ],
+      "anchor_displacement_m": 0.00824802836169001,
+      "world_residual_m": 0.00824802836169001,
+      "valid_depth_pixels": 8318,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700608.0628135,
+      "surface_base_m": [
+        0.8654561587962354,
+        0.01003326385114945,
+        0.8994458277652073
+      ],
+      "surface_odom_m": [
+        2.021590188584021,
+        3.222753472445663,
+        0.9015888616308804
+      ],
+      "anchor_displacement_m": 0.00824802836169001,
+      "world_residual_m": 0.00824802836169001,
+      "valid_depth_pixels": 8318,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700608.103902,
+      "surface_base_m": [
+        0.8663614276835665,
+        0.010150728504554361,
+        0.8985380484578676
+      ],
+      "surface_odom_m": [
+        2.0223655336098387,
+        3.2236025193557554,
+        0.9006701731323282
+      ],
+      "anchor_displacement_m": 0.009194502279253456,
+      "world_residual_m": 0.009194502279253456,
+      "valid_depth_pixels": 8419,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700608.1462588,
+      "surface_base_m": [
+        0.8659236700484401,
+        0.01325115323658288,
+        0.9077345850770827
+      ],
+      "surface_odom_m": [
+        2.0193733990098,
+        3.223450101929492,
+        0.9098584271131724
+      ],
+      "anchor_displacement_m": 0.0013012738118133315,
+      "world_residual_m": 0.0013012738118133315,
+      "valid_depth_pixels": 7911,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700608.2007165,
+      "surface_base_m": [
+        0.8659236700484401,
+        0.01325115323658288,
+        0.9077345850770827
+      ],
+      "surface_odom_m": [
+        2.0193733990098,
+        3.223450101929492,
+        0.9098584271131724
+      ],
+      "anchor_displacement_m": 0.0013012738118133315,
+      "world_residual_m": 0.0013012738118133315,
+      "valid_depth_pixels": 7911,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700608.2294507,
+      "surface_base_m": [
+        0.8659236700484401,
+        0.01325115323658288,
+        0.9077345850770827
+      ],
+      "surface_odom_m": [
+        2.0193733990098,
+        3.223450101929492,
+        0.9098584271131724
+      ],
+      "anchor_displacement_m": 0.0013012738118133315,
+      "world_residual_m": 0.0013012738118133315,
+      "valid_depth_pixels": 7911,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700608.271276,
+      "surface_base_m": [
+        0.8659236700484401,
+        0.01325115323658288,
+        0.9077345850770827
+      ],
+      "surface_odom_m": [
+        2.0193733990098,
+        3.223450101929492,
+        0.9098584271131724
+      ],
+      "anchor_displacement_m": 0.0013012738118133315,
+      "world_residual_m": 0.0013012738118133315,
+      "valid_depth_pixels": 7911,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700608.3123155,
+      "surface_base_m": [
+        0.8659236700484401,
+        0.01325115323658288,
+        0.9077345850770827
+      ],
+      "surface_odom_m": [
+        2.0193733990098,
+        3.223450101929492,
+        0.9098584271131724
+      ],
+      "anchor_displacement_m": 0.0013012738118133315,
+      "world_residual_m": 0.0013012738118133315,
+      "valid_depth_pixels": 7911,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700608.3545914,
+      "surface_base_m": [
+        0.8659232894214911,
+        0.013235407342311701,
+        0.9076507674404587
+      ],
+      "surface_odom_m": [
+        2.0193054184250885,
+        3.223460943184584,
+        0.9097690813906464
+      ],
+      "anchor_displacement_m": 0.0013478829639878905,
+      "world_residual_m": 0.0013478829639878905,
+      "valid_depth_pixels": 7918,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700608.3959827,
+      "surface_base_m": [
+        0.8668986470901316,
+        0.02219800210682368,
+        0.9367825200503896
+      ],
+      "surface_odom_m": [
+        2.0095645994545857,
+        3.2253149684691462,
+        0.9388993675205856
+      ],
+      "anchor_displacement_m": 0.031245041453383412,
+      "world_residual_m": 0.031245041453383412,
+      "valid_depth_pixels": 5501,
+      "source": "ANCHORED_RGBD",
+      "state": "FEED"
+    },
+    {
+      "stamp": 1786700608.438281,
+      "surface_base_m": [
+        0.8668986470901316,
+        0.02219800210682368,
+        0.9367825200503896
+      ],
+      "surface_odom_m": [
+        2.0095645994545857,
+        3.2253149684691462,
+        0.9388993675205856
+      ],
+      "anchor_displacement_m": 0.031245041453383412,
+      "world_residual_m": 0.031245041453383412,
+      "valid_depth_pixels": 5501,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.4795604,
+      "surface_base_m": [
+        0.8668986470901316,
+        0.02219800210682368,
+        0.9367825200503896
+      ],
+      "surface_odom_m": [
+        2.0095645994545857,
+        3.2253149684691462,
+        0.9388993675205856
+      ],
+      "anchor_displacement_m": 0.031245041453383412,
+      "world_residual_m": 0.031245041453383412,
+      "valid_depth_pixels": 5501,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.5212562,
+      "surface_base_m": [
+        0.8668986470901316,
+        0.02219800210682368,
+        0.9367825200503896
+      ],
+      "surface_odom_m": [
+        2.0095645994545857,
+        3.2253149684691462,
+        0.9388993675205856
+      ],
+      "anchor_displacement_m": 0.031245041453383412,
+      "world_residual_m": 0.031245041453383412,
+      "valid_depth_pixels": 5501,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.5625226,
+      "surface_base_m": [
+        0.8668986470901316,
+        0.02219800210682368,
+        0.9367825200503896
+      ],
+      "surface_odom_m": [
+        2.0095645994545857,
+        3.2253149684691462,
+        0.9388993675205856
+      ],
+      "anchor_displacement_m": 0.031245041453383412,
+      "world_residual_m": 0.031245041453383412,
+      "valid_depth_pixels": 5501,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.6040606,
+      "surface_base_m": [
+        0.8668986470901316,
+        0.02219800210682368,
+        0.9367825200503896
+      ],
+      "surface_odom_m": [
+        2.0095645994545857,
+        3.2253149684691462,
+        0.9388993675205856
+      ],
+      "anchor_displacement_m": 0.031245041453383412,
+      "world_residual_m": 0.031245041453383412,
+      "valid_depth_pixels": 5501,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.6454604,
+      "surface_base_m": [
+        0.8668988252040827,
+        0.02219260741635661,
+        0.9367630595269881
+      ],
+      "surface_odom_m": [
+        2.009476536892664,
+        3.225321416972777,
+        0.9388792459126731
+      ],
+      "anchor_displacement_m": 0.031257511701948466,
+      "world_residual_m": 0.031257511701948466,
+      "valid_depth_pixels": 5501,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.6873908,
+      "surface_base_m": [
+        0.8678543742466052,
+        0.022177487943298817,
+        0.9420744842117806
+      ],
+      "surface_odom_m": [
+        2.0088083832192574,
+        3.2263379533718295,
+        0.944185682908208
+      ],
+      "anchor_displacement_m": 0.036525095599628424,
+      "world_residual_m": 0.036525095599628424,
+      "valid_depth_pixels": 5057,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.7294488,
+      "surface_base_m": [
+        0.8678547372258614,
+        0.022167345158044045,
+        0.9420388830456473
+      ],
+      "surface_odom_m": [
+        2.0087508661456512,
+        3.226345335478448,
+        0.9441491658655724
+      ],
+      "anchor_displacement_m": 0.03650957059447456,
+      "world_residual_m": 0.03650957059447456,
+      "valid_depth_pixels": 5057,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.7705455,
+      "surface_base_m": [
+        0.8678547372258614,
+        0.022167345158044045,
+        0.9420388830456473
+      ],
+      "surface_odom_m": [
+        2.0087508661456512,
+        3.226345335478448,
+        0.9441491658655724
+      ],
+      "anchor_displacement_m": 0.03650957059447456,
+      "world_residual_m": 0.03650957059447456,
+      "valid_depth_pixels": 5057,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.8126101,
+      "surface_base_m": [
+        0.8678547372258614,
+        0.022167345158044045,
+        0.9420388830456473
+      ],
+      "surface_odom_m": [
+        2.0087508661456512,
+        3.226345335478448,
+        0.9441491658655724
+      ],
+      "anchor_displacement_m": 0.03650957059447456,
+      "world_residual_m": 0.03650957059447456,
+      "valid_depth_pixels": 5057,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.8542655,
+      "surface_base_m": [
+        0.8678547372258614,
+        0.022167345158044045,
+        0.9420388830456473
+      ],
+      "surface_odom_m": [
+        2.0087508661456512,
+        3.226345335478448,
+        0.9441491658655724
+      ],
+      "anchor_displacement_m": 0.03650957059447456,
+      "world_residual_m": 0.03650957059447456,
+      "valid_depth_pixels": 5057,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.8961325,
+      "surface_base_m": [
+        0.8678547372258614,
+        0.022167345158044045,
+        0.9420388830456473
+      ],
+      "surface_odom_m": [
+        2.0087508661456512,
+        3.226345335478448,
+        0.9441491658655724
+      ],
+      "anchor_displacement_m": 0.03650957059447456,
+      "world_residual_m": 0.03650957059447456,
+      "valid_depth_pixels": 5057,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.9376187,
+      "surface_base_m": [
+        0.8678547789580665,
+        0.022169339367776417,
+        0.9418486017309713
+      ],
+      "surface_odom_m": [
+        2.008463890395599,
+        3.226381500021274,
+        0.9439544117603962
+      ],
+      "anchor_displacement_m": 0.03642207451151042,
+      "world_residual_m": 0.03642207451151042,
+      "valid_depth_pixels": 5057,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700608.9797142,
+      "surface_base_m": [
+        0.867374710091985,
+        0.021184785112602026,
+        0.9389692951500199
+      ],
+      "surface_odom_m": [
+        2.009295697233292,
+        3.2258281938180673,
+        0.9410734444663394
+      ],
+      "anchor_displacement_m": 0.0334011345274842,
+      "world_residual_m": 0.0334011345274842,
+      "valid_depth_pixels": 5339,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700609.020587,
+      "surface_base_m": [
+        0.867374710091985,
+        0.021184785112602026,
+        0.9389692951500199
+      ],
+      "surface_odom_m": [
+        2.009295697233292,
+        3.2258281938180673,
+        0.9410734444663394
+      ],
+      "anchor_displacement_m": 0.0334011345274842,
+      "world_residual_m": 0.0334011345274842,
+      "valid_depth_pixels": 5339,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700609.0629795,
+      "surface_base_m": [
+        0.867374710091985,
+        0.021184785112602026,
+        0.9389692951500199
+      ],
+      "surface_odom_m": [
+        2.009295697233292,
+        3.2258281938180673,
+        0.9410734444663394
+      ],
+      "anchor_displacement_m": 0.0334011345274842,
+      "world_residual_m": 0.0334011345274842,
+      "valid_depth_pixels": 5339,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700609.104464,
+      "surface_base_m": [
+        0.867374710091985,
+        0.021184785112602026,
+        0.9389692951500199
+      ],
+      "surface_odom_m": [
+        2.009295697233292,
+        3.2258281938180673,
+        0.9410734444663394
+      ],
+      "anchor_displacement_m": 0.0334011345274842,
+      "world_residual_m": 0.0334011345274842,
+      "valid_depth_pixels": 5339,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700609.1452816,
+      "surface_base_m": [
+        0.8673742861372091,
+        0.02119860869892423,
+        0.9389204168181685
+      ],
+      "surface_odom_m": [
+        2.0092818958795955,
+        3.2258290690536655,
+        0.9410245658493395
+      ],
+      "anchor_displacement_m": 0.03335987985374402,
+      "world_residual_m": 0.03335987985374402,
+      "valid_depth_pixels": 5339,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700609.1876152,
+      "surface_base_m": [
+        0.8675259180236414,
+        0.02125166438990761,
+        0.9396118340252988
+      ],
+      "surface_odom_m": [
+        2.008968848528473,
+        3.226016479560821,
+        0.9417166638979856
+      ],
+      "anchor_displacement_m": 0.03412644190111132,
+      "world_residual_m": 0.03412644190111132,
+      "valid_depth_pixels": 5291,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700609.233514,
+      "surface_base_m": [
+        0.8675259180236414,
+        0.02125166438990761,
+        0.9396118340252988
+      ],
+      "surface_odom_m": [
+        2.008968848528473,
+        3.226016479560821,
+        0.9417166638979856
+      ],
+      "anchor_displacement_m": 0.03412644190111132,
+      "world_residual_m": 0.03412644190111132,
+      "valid_depth_pixels": 5291,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700609.2705712,
+      "surface_base_m": [
+        0.8675259180236414,
+        0.02125166438990761,
+        0.9396118340252988
+      ],
+      "surface_odom_m": [
+        2.008968848528473,
+        3.226016479560821,
+        0.9417166638979856
+      ],
+      "anchor_displacement_m": 0.03412644190111132,
+      "world_residual_m": 0.03412644190111132,
+      "valid_depth_pixels": 5291,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700609.3121624,
+      "surface_base_m": [
+        0.8675259180236414,
+        0.02125166438990761,
+        0.9396118340252988
+      ],
+      "surface_odom_m": [
+        2.008968848528473,
+        3.226016479560821,
+        0.9417166638979856
+      ],
+      "anchor_displacement_m": 0.03412644190111132,
+      "world_residual_m": 0.03412644190111132,
+      "valid_depth_pixels": 5291,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700609.3542416,
+      "surface_base_m": [
+        0.8675259180236414,
+        0.02125166438990761,
+        0.9396118340252988
+      ],
+      "surface_odom_m": [
+        2.008968848528473,
+        3.226016479560821,
+        0.9417166638979856
+      ],
+      "anchor_displacement_m": 0.03412644190111132,
+      "world_residual_m": 0.03412644190111132,
+      "valid_depth_pixels": 5291,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    },
+    {
+      "stamp": 1786700609.395709,
+      "surface_base_m": [
+        0.8675259180236414,
+        0.02125166438990761,
+        0.9396118340252988
+      ],
+      "surface_odom_m": [
+        2.008968848528473,
+        3.226016479560821,
+        0.9417166638979856
+      ],
+      "anchor_displacement_m": 0.03412644190111132,
+      "world_residual_m": 0.03412644190111132,
+      "valid_depth_pixels": 5291,
+      "source": "ANCHORED_RGBD",
+      "state": "FAILED_HOLD"
+    }
+  ],
+  "vision_carry_verification": "NOT_RUN",
+  "grasp_confirmed": false
+}

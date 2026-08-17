@@ -1,0 +1,40 @@
+{
+  "state": "CLOSE_RANGE_ANCHORED_3D_LOCKED",
+  "task_id": "item_run_7619219f564f_32",
+  "kind": "kele",
+  "source_anchor": "R1_5_P_ODOM",
+  "P_camera_close": [
+    0.040226736898152385,
+    0.2007321471896007,
+    0.619
+  ],
+  "P_base_close": [
+    0.8285557347222938,
+    -0.004276217139926632,
+    0.9280143948250884
+  ],
+  "P_odom_close": [
+    2.020599493221726,
+    3.224547271439849,
+    0.9301548590281621
+  ],
+  "sample_count": 5,
+  "position_std_m": [
+    1.3638366880286672e-09,
+    1.0963263541441395e-08,
+    1.6000964110185478e-05
+  ],
+  "max_jump_m": 4.000241981029411e-05,
+  "maximum_world_residual_m": 0.018562109429073125,
+  "rgb_stamp": 1786692830.5572083,
+  "depth_stamp": 1786692830.5155776,
+  "joint_stamp": 1786692830.5572083,
+  "odom_stamp": 1786692830.5572083,
+  "base_stationary": true,
+  "task_match": true,
+  "prediction_only": false,
+  "manipulation_allowed": true,
+  "failure_counts": {
+    "INPUT_NOT_READY": 22
+  }
+}

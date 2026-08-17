@@ -85,6 +85,10 @@ class TargetObservation:
 class TargetLockResult:
     kind: str
     confidence: float
+    bbox_xyxy: tuple[float, float, float, float]
+    rgb_stamp: float
+    depth_stamp: float
+    joint_stamp: float
     sample_count: int
     camera_xyz_m: tuple[float, float, float]
     base_xyz_m: tuple[float, float, float]
@@ -196,6 +200,20 @@ class MultiFrameTargetLock:
         self.result = TargetLockResult(
             kind=self.target_kind,
             confidence=float(np.median([item.confidence for item in samples])),
+            bbox_xyxy=tuple(
+                map(
+                    float,
+                    np.median(
+                        np.asarray([item.bbox_xyxy for item in samples], dtype=float),
+                        axis=0,
+                    ),
+                )
+            ),
+            # The lock is completed by the newest unique synchronized RGB frame.
+            # Keep that frame's complete source-stamp triplet for provenance.
+            rgb_stamp=float(samples[-1].rgb_stamp),
+            depth_stamp=float(samples[-1].depth_stamp),
+            joint_stamp=float(samples[-1].joint_stamp),
             sample_count=len(samples),
             camera_xyz_m=tuple(map(float, np.median(camera, axis=0))),
             base_xyz_m=tuple(map(float, np.median(base, axis=0))),

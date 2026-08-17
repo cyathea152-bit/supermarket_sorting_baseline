@@ -1,0 +1,134 @@
+{
+  "stage": "R1.5_OVERVIEW_TO_NEAR_RELOCK",
+  "seed": 32,
+  "randomize_objects": true,
+  "randomize_obstacles": false,
+  "task_id": "item_run_19dfcb194925_01",
+  "kind": "sanmingzhi",
+  "overview_lock": {
+    "P_base_object_old_m": [6.381218860661889, 0.7800034625225969, 1.2646142786218446],
+    "P_odom_object_m": [1.139973473566695, 3.210401311393238, 1.2728103402971056],
+    "confidence": 0.923782,
+    "sample_count": 5,
+    "position_std_m": [0.00012636658142035627, 0.0006276024552312354, 0.00363528944916105],
+    "max_jump_m": 0.009228,
+    "old_base_lock_valid_after_motion": false,
+    "old_base_lock_invalid_reason": "BASE_MOVED_AFTER_OVERVIEW_LOCK"
+  },
+  "v2_1_reference": {
+    "used_as_reference_not_copied": true,
+    "validated_scan_thresholds_m": {
+      "front_emergency": 0.55,
+      "front_slowdown_start": 1.2,
+      "side_stop": 0.5,
+      "rear_stop": 0.5
+    },
+    "minimum_valid_points": 8,
+    "minimum_contiguous_obstacle_points": 3,
+    "validated_detection_distance_before_final_standoff_m": 1.25,
+    "adaptation_for_seed32": "sandwich required 2.00 m overview-scale aisle view"
+  },
+  "approach": {
+    "selected_observation_point": "target_aligned_midrange",
+    "selection_basis": "laser-validated open aisle lane plus random target odom snapshot",
+    "configured_xy_m": [1.8, 1.3224487207796956],
+    "settled_base_pose_odom": [1.8118361119474824, 1.3756654357060873, 1.930359],
+    "target_relative_distance_config_m": 2.0,
+    "head_yaw_rad": 0.2,
+    "head_pitch_rad": 0.16,
+    "base_settle_sec": 0.75,
+    "base_settle_pass": true,
+    "laser_final_m": {
+      "front": 2.1116836071014404,
+      "left": 1.195841670036316,
+      "right": 0.7156481742858887,
+      "rear": 1.0175966024398804,
+      "front_emergency": false
+    }
+  },
+  "observation_validation": [
+    {
+      "pose": "legacy_shelf_approach_0.79m",
+      "result": "TARGET_REACQUISITION_FAILED",
+      "reason": "full target visible but YOLO had zero detections down to confidence 0.01"
+    },
+    {
+      "pose": "legacy_aisle_fixed_yaw",
+      "result": "TARGET_REACQUISITION_FAILED",
+      "reason": "target outside measured head yaw workspace"
+    },
+    {
+      "pose": "target_normal_0.96m",
+      "result": "TARGET_REACQUISITION_FAILED",
+      "reason": "target visible but sandwich near-domain YOLO failure"
+    },
+    {
+      "pose": "target_normal_1.40m",
+      "result": "TARGET_REACQUISITION_FAILED",
+      "reason": "shelf side wall occlusion"
+    },
+    {
+      "pose": "open_aisle_1.40m",
+      "result": "TARGET_REACQUISITION_FAILED",
+      "reason": "full shelf visible but sandwich still outside trained scale"
+    },
+    {
+      "pose": "open_aisle_2.00m",
+      "result": "NEAR_FIELD_TARGET_LOCKED",
+      "reason": "full shelf visible and formal nine-class model recovered task detection"
+    }
+  ],
+  "near_field_lock": {
+    "P_base_object_new_m": [1.9572233622141975, -0.027373614549642995, 1.247906554466384],
+    "P_odom_object_new_m": [1.1478522940882068, 3.216103530781403, 1.2508291380918446],
+    "confidence": 0.6691642999649048,
+    "bbox_xyxy": [443.0, 239.0, 475.0, 273.0],
+    "rgb_stamp": 1786682510.5830572,
+    "depth_stamp": 1786682510.5830572,
+    "joint_stamp": 1786682510.5830572,
+    "sample_count": 5,
+    "position_std_m": [6.565744984143862e-07, 4.2337000105982515e-05, 8.903164587792389e-08],
+    "max_jump_m": 0.00010585546144034974,
+    "overview_world_residual_m": 0.02403672958514808,
+    "evidence_image": "diagnostics/r1_5_seed32_near_lock.png"
+  },
+  "process_stability": {
+    "confirmed_crash_cause": "rclpy dynamic logger severity at one source callsite",
+    "logger_callsite_fix_runtime_transition": "PASS_TO_LASER_SLOW_WITHOUT_EXIT",
+    "laser_scale_compounding_fix": "PASS",
+    "no_target_timeout_fix": "PASS",
+    "controller_alive_at_final_lock": true,
+    "independent_supervisor_alive_at_final_lock": true,
+    "server_restarted_during_fix": false,
+    "gui_server_left_running": true
+  },
+  "publisher_audit": {
+    "cmd_vel_publisher": "base_command_supervisor",
+    "desired_cmd_publisher": "random_target_search_r1",
+    "desired_cmd_topic": "/baseline/cmd_vel_desired",
+    "final_cmd_vel": {"linear_x": 0.0, "angular_z": 0.0},
+    "right_arm_publisher_count": 0,
+    "left_arm_publisher_count": 0,
+    "spine_publisher_count": 0,
+    "arm_motion_allowed": false
+  },
+  "tests": {
+    "passed": 83,
+    "failed": 0,
+    "syntax_compile": "PASS"
+  },
+  "final_gate": {
+    "WORLD_TARGET_SNAPSHOT": "PASS",
+    "BASE_APPROACH": "PASS",
+    "OLD_BASE_LOCK_INVALIDATION": "PASS",
+    "NEAR_FIELD_SEARCH": "PASS",
+    "WORLD_TARGET_REASSOCIATION": "PASS",
+    "NEAR_FIELD_3D_LOCK": "PASS",
+    "NO_ARM_COMMAND_DURING_R1_5": "PASS"
+  },
+  "final_state": "NEAR_FIELD_TARGET_LOCKED",
+  "R1_5_TARGET_APPROACH_RELOCK": "PASS",
+  "R2_SAFE_PREGRASP_ALLOWED": false,
+  "failure_reason": "TARGET_STILL_OUTSIDE_ARM_REACH",
+  "next_stage": "R2_A_SAFE_PREGRASP_REQUIRES_SEPARATE_CLOSER_PERCEPTION_STRATEGY"
+}

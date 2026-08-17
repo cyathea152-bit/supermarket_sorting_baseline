@@ -98,6 +98,10 @@ class MultiFrameTargetLockTests(unittest.TestCase):
         self.assertLess(result.max_jump_m, 0.04)
         self.assertTrue(np.all(np.asarray(result.position_std_m) < 0.02))
         self.assertAlmostEqual(result.depth_valid_ratio, 0.75)
+        self.assertEqual(result.bbox_xyxy, (10.0, 20.0, 40.0, 80.0))
+        self.assertEqual(result.rgb_stamp, 5.0)
+        self.assertEqual(result.depth_stamp, 5.0)
+        self.assertEqual(result.joint_stamp, 5.0)
 
     def test_same_rgb_frame_is_counted_only_once(self):
         self.assertTrue(self.lock.observe(observation(1)))

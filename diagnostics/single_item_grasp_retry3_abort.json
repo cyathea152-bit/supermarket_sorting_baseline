@@ -1,0 +1,22 @@
+{
+  "state": "GRASP_ABORTED",
+  "reason": "TARGET_NOT_FRESH_BEFORE_FEED_1",
+  "task_id": "item_run_69bb75c704e0_32",
+  "kind": "kele",
+  "measured_slide_m": 0.361989744941575,
+  "measured_right_arm_joints_rad": [
+    -0.09352008179396401,
+    -1.3083249387470197,
+    0.9372575444079061,
+    -1.670049435323776,
+    -0.8083377385050753,
+    0.13557981356567547
+  ],
+  "measured_gripper": 0.9998854294888964,
+  "base_translation_drift_m": 1.3344940514354578e-05,
+  "base_yaw_drift_rad": 0.0010248549396621807,
+  "target_displacement_m": null,
+  "target_trace": [],
+  "vision_carry_verification": "NOT_RUN",
+  "grasp_confirmed": false
+}
